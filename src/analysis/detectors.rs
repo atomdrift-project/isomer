@@ -1111,7 +1111,7 @@ pub(super) fn secret_egress_cluster(
             // transaction is every wallet client's job, not a secret.
             let has_secret = ids().any(|id| {
                 [
-                    "micro-behaviors/fs/path/wallet",
+                    "micro-behaviors/fs/path/credential/wallet",
                     "micro-behaviors/crypto/mnemonic",
                     "micro-behaviors/crypto/key",
                     "objectives/credential-access",
