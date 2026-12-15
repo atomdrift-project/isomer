@@ -103,6 +103,9 @@ jobs:
     timeout-minutes: ${{ inputs.require-notarization && 330 || 150 }}
     permissions:
       contents: read
+    # Hosted macOS arm64 runners periodically drop queued jobs on capacity;
+    # keep macOS in the matrix, but don't strand Linux releases when they do.
+    continue-on-error: ${{ endsWith(matrix.target, '-apple-darwin') }}
     strategy:
       fail-fast: false
       matrix:

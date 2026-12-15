@@ -52,14 +52,14 @@ runs:
       # ones that built — but the gap gets named instead of being invisible.
       #
       # REQUIRED is the exception. isomer-action's scripts/install.sh looks a
-      # checksum up by filename before it downloads, so a release missing one of
-      # these four silently strands every runner of that architecture. Those are
-      # worth failing the release over; the rest are not.
+      # checksum up by filename before it downloads, so a release missing the
+      # Linux musl targets silently strands Linux CI runners. macOS targets stay
+      # in EXPECTED (warned if missing and backfillable via `-f target=...`) so
+      # a hosted macOS runner capacity outage cannot strand the whole release.
       - name: Inventory targets
         env:
           REQUIRED: >-
             x86_64-unknown-linux-musl aarch64-unknown-linux-musl
-            x86_64-apple-darwin aarch64-apple-darwin
           # Keep in sync with build.yml's matrices. Windows x86-64 became a
           # required release target after its native build and smoke tests first
           # passed in run 30966163861. Windows ARM64 is native-built and smoked on

@@ -364,6 +364,10 @@ jobs:
   publish:
     name: publish
     needs: [verify, build-fast]
+    # Run as long as verification passed and the workflow itself wasn't
+    # cancelled: publish-assets enforces the required targets fatally, while a
+    # dropped macOS runner shouldn't strand the Linux release.
+    if: ${{ !cancelled() && needs.verify.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # Add `environment: release` here to gate the upload on a human approval.
