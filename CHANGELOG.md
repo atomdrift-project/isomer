@@ -2,39 +2,36 @@
 
 All notable changes to isomer. Versions follow [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.6.0-beta.1 (unreleased)
+## 0.6.0 (2026-12-15)
 
 ### Features
 
-- Detect binary grafts: entry-point redirects, new writable-executable mappings, and callbacks into newly added code.
-- Flag a retained build ID, UUID or CodeView identity alongside added or altered executable code.
-- Flag npm install hooks a release starts running, especially ones targeting new or missing scripts.
-- Flag native binaries and top-level code that a package release never shipped before.
-- Flag execution injected by a change's own lines, such as decoded strings or request data reaching dynamic calls.
-- Gate on the quantity of behavior a release adds, reported as `verdict.behavior_mass`.
-- Treat registry takedowns and npm security tombstones as malware, whatever content change came with them.
-- Check registry metadata for packages and declared dependencies by default; `--no-follow` skips it.
-- Profile changed and replaced dependencies with `--deps`, raising new categories or higher risk to High.
-- Choose a rule feed with `--feed` (auto, zero-day, supporter or oss), and sign in with `isomer login`; CI supplies `ISOMER_TOKEN`.
-- Accept a comma-separated chain of LLM endpoints, failing over when one is unusable.
-- Name the MITRE ATT&CK and MBC techniques a change moved, without network access.
-- Pair Composer Git exports whose wrapper directories differ but name the same package.
-- Refuse CI runs touching more than `--max-files` files instead of reporting a subset as the whole.
-- Expose isomer as a library; the CLI is a thin wrapper behind the default cli feature.
-- Breaking: read the LLM bearer token only from `ISOMER_LLM_KEY`, keeping it out of process listings.
-- Breaking: remove the `--llm-timeout` flag.
-- Minimum Rust version raised from 1.94 to 1.97.
+- Catch binary grafts in ELF, PE, and Mach-O: entry hijacks, W+X mappings, new callbacks, and retained build IDs.
+- Flag new npm install hooks, native binaries, and top-level scripts that a package release never shipped.
+- Catch execution injected on changed lines and score diffs alone so bloated bundles cannot hide implants.
+- Gate on total added behavioral mass via `verdict.behavior_mass` so piles of ordinary capabilities still trip alarms.
+- Check live registry metadata by default, treating takedowns and npm tombstones as malware unless `--no-follow` disables it.
+- Profile changed and replaced dependencies under `--deps`, escalating new capability classes or higher risk to High.
+- Select rule feeds with `--feed` and authenticate via login or CI token; no silent fallback on denied plans.
+- Accept comma-separated LLM endpoints for automatic failover, dropping the old `--llm-timeout` flag.
+- Name changed MITRE ATT&CK and MBC techniques offline instead of dumping raw opaque IDs.
+- Expose isomer as a Rust library behind an optional CLI feature, and raise MSRV to Rust 1.97.
 
 ### Fixes
 
-- Report unavailable registry lookups as unknown, never as a missing or clean package.
-- Show the LLM only a change's relevant lines, so broad benign matches no longer bury the real change.
-- Stop an absolute model probability alone from raising a benign classification to an alarm.
-- Stop reading a new call site of an existing capability as newly arrived execution.
+- Breaking: drop the LLM key flag and require `ISOMER_LLM_KEY` so secrets never leak into process listings.
+- Stop fetched artifacts with identical basenames from overwriting each other and silently reporting clean.
+- Scope `isomer ci` git diffs to the target subdirectory instead of scanning the entire enclosing repository.
+- Refuse truncated git listings and read raw blobs with `git cat-file` without deadlocking on huge files.
+- Stop raw model probability alone from turning a benign ML classification into a false alarm.
+- Feed the LLM only relevant changed lines so noisy benign matches stop burying real attacks.
+- Stop treating a new call site for an existing capability as newly introduced execution.
+- Report failed registry lookups as unknown, never as a missing or clean package.
+- Pair Composer Git exports with mismatched wrapper directories when both manifests declare the same package.
 
 ### Optimizations
 
-- Decode each archive once per comparison; xz 5.6.0's 756-entry release previously took over fifteen minutes.
+- Decode each archive once per comparison instead of re-decompressing per member; xz 5.6.0 no longer burns fifteen minutes.
 
 ## 0.5.0 (2026-08-14)
 
