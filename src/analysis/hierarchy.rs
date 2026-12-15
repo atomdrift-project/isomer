@@ -31,4 +31,6 @@ pub(super) mod trait_ {
     pub(in crate::analysis) const URL_HOST: &str = "micro-behaviors/communications/url/host";
     pub(in crate::analysis) const FS_WRITE: &str = "micro-behaviors/fs/write";
     pub(in crate::analysis) const CHAR_CODE: &str = "micro-behaviors/data/encode/char-code";
+    /// Encoded blobs and tokens in source or files (`metadata/encoding/*`).
+    pub(in crate::analysis) const ENCODING: &str = "metadata/encoding";
 }

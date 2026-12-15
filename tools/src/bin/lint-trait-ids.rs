@@ -1,5 +1,6 @@
 use anyhow::Result;
 use clap::Parser;
+use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -11,14 +12,15 @@ struct Args {
     /// Traits tree the hierarchies production code names must exist in.
     /// Defaults to a `traits-dev` checkout beside the repository.
     #[arg(long, env = "CLEAVE_TRAITS_DIR")]
-    traits: Option<PathBuf>,
+    traits: Option<OsString>,
 }
 
 fn main() -> Result<ExitCode> {
     let args = Args::parse();
     let traits = args
         .traits
-        .filter(|t| !t.as_os_str().is_empty())
+        .filter(|t| !t.is_empty())
+        .map(PathBuf::from)
         .unwrap_or_else(|| args.root.join("../traits-dev"));
     let traits = traits.is_dir().then_some(traits);
     if traits.is_none() {

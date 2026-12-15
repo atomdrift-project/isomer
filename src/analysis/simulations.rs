@@ -90,7 +90,7 @@ fn shape(diff: &DiffReportV1, kind: BumpKind) -> Severity {
 #[test]
 fn encoded_execution_cluster_uses_namespaces_and_requires_all_four_legs() {
     let ids = [
-        "metadata/file/encoding::large-literal",
+        "metadata/encoding/base64::large-literal",
         "objectives/anti-static/obfuscation/string::concealed-strings",
         "micro-behaviors/process/create/child::launch",
         "micro-behaviors/fs/write/file::write",
@@ -142,7 +142,7 @@ fn encoded_execution_cluster_uses_namespaces_and_requires_all_four_legs() {
     assert!(!super::detectors::gained_encoded_execution_cluster(&noise));
     let mut lookalike = complete;
     lookalike.files[0].scopes.traits.as_mut().unwrap().added[0].id =
-        "metadata/file/encoding-unrelated::label".to_owned();
+        "metadata/encoding-unrelated::label".to_owned();
     assert!(!super::detectors::gained_encoded_execution_cluster(
         &lookalike
     ));

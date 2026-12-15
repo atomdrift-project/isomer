@@ -19,6 +19,7 @@ PACKAGE := $(shell awk -F'"' '/^name = /{print $$2; exit}' Cargo.toml)
 # traits-dev beside this repo when present, so the audit tracks trait edits;
 # override CLEAVE_TRAITS_DIR to point elsewhere (or leave unset for bundled).
 TRAITS_DIR ?= $(if $(CLEAVE_TRAITS_DIR),$(CLEAVE_TRAITS_DIR),$(if $(wildcard ../traits-dev/.),../traits-dev,))
+TRAITS_ENV = $(if $(TRAITS_DIR),CLEAVE_TRAITS_DIR="$(TRAITS_DIR)",)
 
 all: build
 
@@ -49,7 +50,7 @@ lint: lint-trait-ids
 # No legacy allowlist: scorer dependencies on local trait names must migrate.
 .PHONY: lint-trait-ids
 lint-trait-ids:
-	@CLEAVE_TRAITS_DIR="$(TRAITS_DIR)" $(CARGO) run --quiet --locked -p isomer-tools --bin lint-trait-ids
+	@$(TRAITS_ENV) $(CARGO) run --quiet --locked -p isomer-tools --bin lint-trait-ids
 
 # Auto-fix what clippy and rustfmt can fix on their own; fmt last so it tidies
 # any code clippy rewrote. Same target set as `lint`.
@@ -74,7 +75,7 @@ test-simulations:
 # Builds once, then hands the binary to the demo script so the output isn't
 # interleaved with cargo's.
 demo: quick
-	@CLEAVE_TRAITS_DIR="$(TRAITS_DIR)" sh scripts/demo.sh "./target/quick/$(BINARY)"
+	@$(TRAITS_ENV) sh scripts/demo.sh "./target/quick/$(BINARY)"
 
 # Resolves every comparison the corpus states against the artifact tree, without
 # scanning anything. Fails if the tree is missing or a stated
@@ -88,7 +89,7 @@ validate-manifests:
 # the artifact tree with ISOMER_SAMPLES_DIR (default ~/data/supplychain-attack-data);
 # it skips cleanly (exit 2) when the corpus is absent.
 validate-samples: quick
-	@CLEAVE_TRAITS_DIR="$(TRAITS_DIR)" \
+	@$(TRAITS_ENV) \
 		$(CARGO) run --quiet --locked -p isomer-tools --bin validate-samples -- --isomer "./target/quick/$(BINARY)"
 
 # Install the pre-commit gate (no [patch] path overrides + make lint + make

@@ -1124,7 +1124,7 @@ pub(super) fn secret_egress_cluster(
                 && has_class(class::HTTP)
                 && (has_class("data/encode")
                     || has_class("data/decode")
-                    || has_class("file/encoding"))
+                    || ids().any(|id| TraitId::new(id).is_under(trait_::ENCODING)))
                 && (has_class(class::CRYPTO_PROVIDER)
                     || has_class(class::CRYPTO_ASYMMETRIC)
                     || has_class(class::CRYPTO_KEY))
@@ -1347,7 +1347,7 @@ pub(super) fn file_gained_all_hierarchies(diff: &DiffReportV1, hierarchies: &[&s
 }
 
 /// Correlate four new evidence families in one source file. Metadata class
-/// names include their leaf (`file/encoding::...`), so exact class equality
+/// names include their leaf (`encoding::...`), so exact class equality
 /// silently disabled this rule. Read taxonomy namespaces instead. Encoding
 /// alone is not execution, and an archive's pooled traits are not one file.
 pub(super) fn gained_encoded_execution_cluster(diff: &DiffReportV1) -> bool {
@@ -1366,7 +1366,7 @@ pub(super) fn gained_encoded_execution_cluster(diff: &DiffReportV1) -> bool {
                     && TraitId::new(&finding.id).is_under(hierarchy)
             })
         };
-        has("metadata/file/encoding")
+        has(trait_::ENCODING)
             && has("objectives/anti-static/obfuscation")
             && (has(trait_::PROCESS_CREATE) || has(trait_::INTERPRETER))
             && (has("micro-behaviors/communications/http/client")
