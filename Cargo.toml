@@ -76,8 +76,6 @@ tempfile = "3"
 similar = "2.7"
 
 [dev-dependencies]
-# Renderer snapshots: the whole report, reviewed as a diff when it moves.
-insta = "1.49"
 # Archive fixtures for member extraction. Already in the graph via cleave.
 tar = "0.4"
 
