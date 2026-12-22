@@ -4,10 +4,9 @@
 //! change — is this a legitimate update or a supply-chain compromise, and what
 //! does the new version now do that the old did not.
 
-use std::time::Duration;
-
-use anyhow::{Context, Result, bail};
-use scan::interpret::{InterpretConfig, LlmEndpoint};
+use anyhow::{Context, Result};
+use scan::cli::LlmEnv;
+use scan::interpret::InterpretConfig;
 
 use crate::Severity;
 use crate::options::Options;
@@ -103,16 +102,11 @@ pub(crate) fn requested(opts: &Options) -> bool {
 /// Build the LLM config from [`Options::llm`] and the `llm_*` settings.
 ///
 /// `Ok(None)` when interpretation was not requested; an error when it was but
-/// no endpoint is usable. The target resolves through scan's own reading of
-/// `--llm` — `local`, `openrouter`, or a base URL, comma-separated for a
-/// failover chain — so the two tools accept the same spellings. A model that
-/// is not pinned is asked of the endpoint.
+/// no endpoint is usable. Resolution is scan's own, so every tool agrees on
+/// what a target means, which model it gets, and which key it may be sent.
 pub(crate) fn config(opts: &Options) -> Result<Option<InterpretConfig>> {
-    use scan::interpret::{DEFAULT_BASE_URL, DEFAULT_TIMEOUT_SECS, llm_models, llm_targets};
-
     // `--offline` promises no LLM, and it has to be enforced here rather than
-    // at the call site: model autodetection below is itself a network round
-    // trip.
+    // at the call site: resolving a model can itself be a network round trip.
     if opts.offline {
         return Ok(None);
     }
@@ -120,76 +114,21 @@ pub(crate) fn config(opts: &Options) -> Result<Option<InterpretConfig>> {
         return Ok(None);
     };
     // An empty target is the bare flag: the local endpoint.
-    let targets = if target.trim().is_empty() {
-        vec![DEFAULT_BASE_URL.to_owned()]
+    let target = if target.trim().is_empty() {
+        "local"
     } else {
-        llm_targets(target)
+        target
     };
-    if targets.is_empty() {
-        bail!("--llm (env: ISOMER_LLM) names no endpoint");
-    }
-    let models = llm_models(opts.llm_model.as_deref(), targets.len());
-    let api_key = opts.llm_key.as_ref().map(|k| k.expose().to_owned());
-
-    // One endpoint must work; the rest are a cushion. A problem with the only
-    // endpoint is the run's error; with one of several it costs that entry.
-    let single = targets.len() == 1;
-    let mut endpoints = Vec::with_capacity(targets.len());
-    for (base_url, pinned) in targets.into_iter().zip(models) {
-        match endpoint(base_url, pinned, api_key.clone()) {
-            Ok(endpoint) => endpoints.push(endpoint),
-            Err(e) if single => return Err(e),
-            Err(e) => log::warn!("skipping LLM endpoint: {e:#}"),
-        }
-    }
-    let mut endpoints = endpoints.into_iter();
-    let primary = endpoints
-        .next()
-        .context("no usable endpoint in --llm (env: ISOMER_LLM)")?;
-    Ok(Some(InterpretConfig {
-        base_url: primary.base_url,
-        model: primary.model,
-        api_key: primary.api_key,
-        timeout: Duration::from_secs(DEFAULT_TIMEOUT_SECS),
-        fallbacks: endpoints.collect(),
-        ..InterpretConfig::default()
-    }))
-}
-
-/// One resolved endpoint: its model pinned, or asked of it.
-fn endpoint(
-    base_url: String,
-    pinned: Option<String>,
-    api_key: Option<String>,
-) -> Result<LlmEndpoint> {
-    use scan::interpret::{OPENROUTER_DEFAULT_MODEL, discover_model, is_openrouter_endpoint};
-
-    let openrouter = is_openrouter_endpoint(&base_url);
-    if openrouter && api_key.is_none() {
-        bail!("{base_url}: OpenRouter requires a key: set ISOMER_LLM_KEY");
-    }
-    let model = match pinned {
-        Some(model) => model,
-        // OpenRouter's catalog is large and billed, so nothing is guessed from
-        // it; its own `auto` alias picks per request.
-        None if openrouter => OPENROUTER_DEFAULT_MODEL.to_owned(),
-        // scan deliberately has no guessed model name for anything else: an
-        // explicit value or the endpoint's advertised model is reliable,
-        // while a made-up fallback only converts discovery failure into a
-        // server-side 404. Discovery's error says which of its several
-        // failure modes this was, and they need different fixes.
-        None => discover_model(&base_url, api_key.as_deref()).with_context(|| {
-            format!(
-                "no LLM model available from {base_url}. Fix the endpoint, or name a model \
-                 with --llm-model (env: ISOMER_LLM_MODEL)"
-            )
-        })?,
+    let env = LlmEnv {
+        target: Some(target.to_owned()),
+        model: opts.llm_model.clone(),
+        key: opts.llm_key.as_ref().map(|k| k.expose().to_owned()),
+        token_dir: opts.llm_token_dir.clone(),
+        ..LlmEnv::default()
     };
-    Ok(LlmEndpoint {
-        base_url,
-        model,
-        api_key,
-    })
+    // scan's errors name its own variables.
+    scan::cli::resolve_llm(None, None, &env)
+        .context("--llm (isomer reads ISOMER_LLM* where scan reads SCAN_LLM*)")
 }
 
 /// Send the diff context to the model and parse its interpretation.
@@ -296,8 +235,18 @@ mod tests {
         assert_eq!(cfg.fallbacks.len(), 1);
         assert_eq!(cfg.fallbacks[0].model, "m2");
 
-        // OpenRouter without a key is a configuration error, not a silent skip.
+        // The bare flag is the local endpoint.
+        let cfg = config(&opts("", "m")).unwrap().unwrap();
+        assert_eq!(cfg.base_url, scan::interpret::DEFAULT_BASE_URL);
+
+        // A model written into the target wins over `llm_model`.
+        let cfg = config(&opts("local:inline", "m")).unwrap().unwrap();
+        assert_eq!(cfg.model, "inline");
+
+        // A hosted service without a key is a configuration error, not a
+        // silent skip, and so is a name scan does not know.
         assert!(config(&opts("openrouter", "m")).is_err());
+        assert!(config(&opts("opnrouter", "m")).is_err());
         // Offline wins over everything.
         assert!(
             config(&Options {
@@ -308,5 +257,29 @@ mod tests {
             .is_none()
         );
         assert!(config(&Options::default()).unwrap().is_none());
+    }
+
+    /// Keys come from scan's resolver: `llm_key` belongs to the first
+    /// endpoint's provider and is never sent to another, whose key is its own
+    /// token file.
+    #[test]
+    fn a_key_is_not_sent_to_another_provider() {
+        let tokens = tempfile::tempdir().unwrap();
+        std::fs::write(tokens.path().join("openrouter"), "router-key\n").unwrap();
+        let cfg = config(&Options {
+            llm: Some("http://host/v1,openrouter".to_owned()),
+            llm_model: Some("m,".to_owned()),
+            llm_key: Some(crate::options::Secret::new("host-key")),
+            llm_token_dir: Some(tokens.path().to_owned()),
+            ..Options::default()
+        })
+        .unwrap()
+        .unwrap();
+        assert_eq!(cfg.api_key.as_deref(), Some("host-key"));
+        assert_eq!(cfg.fallbacks[0].api_key.as_deref(), Some("router-key"));
+        assert_eq!(
+            cfg.fallbacks[0].model,
+            scan::interpret::OPENROUTER_DEFAULT_MODEL
+        );
     }
 }

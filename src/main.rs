@@ -72,9 +72,11 @@ struct Cli {
     #[arg(long, global = true, value_name = "VER")]
     head_version: Option<String>,
 
-    /// Interpret the diff with a small LLM: `local`, `openrouter`, or an
-    /// OpenAI-compatible base URL; comma-separate several for a failover
-    /// chain. Bare `--llm` uses the default local endpoint.
+    /// Interpret the diff with a small LLM: `claude`, `gemini`, `openai`,
+    /// `openrouter`, `local`, or an OpenAI-compatible base URL; comma-separate
+    /// several for a failover chain. A name may carry a model and an effort:
+    /// `claude:opus@high`. Keys come from `ISOMER_LLM_KEY` or `~/.tok/NAME`.
+    /// Bare `--llm` uses the default local endpoint.
     #[arg(
         long,
         global = true,
@@ -141,6 +143,7 @@ impl From<&Cli> for Options {
                 .ok()
                 .filter(|key| !key.is_empty())
                 .map(isomer::options::Secret::new),
+            llm_token_dir: scan::interpret::tok_dir(),
             base_version: cli.base_version.clone(),
             head_version: cli.head_version.clone(),
         }

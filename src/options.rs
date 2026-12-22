@@ -5,6 +5,7 @@
 //! fills one of these in from its `Cli`; another caller fills it in directly.
 
 use std::fmt;
+use std::path::PathBuf;
 use std::str::FromStr;
 
 use crate::{Format, Gate, Severity};
@@ -75,8 +76,10 @@ pub struct Options {
     /// quiet so its output is exactly the report.
     pub progress: bool,
 
-    /// Interpret the diff with a small LLM: `local`, `openrouter`, or an
-    /// OpenAI-compatible base URL, comma-separated for a failover chain.
+    /// Interpret the diff with a small LLM: `claude`, `gemini`, `openai`,
+    /// `openrouter`, `local`, or an OpenAI-compatible base URL,
+    /// comma-separated for a failover chain. A name may carry a model and an
+    /// effort, as in `claude:opus@high`.
     /// `None` leaves interpretation off. The library never reads the
     /// environment; the command line fills this from `ISOMER_LLM`.
     pub llm: Option<String>,
@@ -85,9 +88,15 @@ pub struct Options {
     /// autodetected if omitted.
     pub llm_model: Option<String>,
 
-    /// Bearer token for `llm`; omit for local endpoints. The command line
-    /// fills this from `ISOMER_LLM_KEY`, never from a flag.
+    /// Bearer token for the first endpoint in `llm`, and any other of the same
+    /// provider; omit for local endpoints. The command line fills this from
+    /// `ISOMER_LLM_KEY`, never from a flag.
     pub llm_key: Option<Secret>,
+
+    /// Directory of per-provider token files (`claude`, `openrouter`, `llm`,
+    /// …), for endpoints `llm_key` does not cover. The command line uses
+    /// `~/.tok`, as atomscan does; `None` reads no files.
+    pub llm_token_dir: Option<PathBuf>,
 
     /// Override the detected base version (e.g. `1.2.3`), for proportionality
     /// when the input path carries no version token.
@@ -115,6 +124,7 @@ impl Default for Options {
             llm: None,
             llm_model: None,
             llm_key: None,
+            llm_token_dir: None,
             base_version: None,
             head_version: None,
         }
