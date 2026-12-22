@@ -2,6 +2,46 @@
 
 All notable changes to isomer. Versions follow [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.7.0 (2026-12-22)
+
+### Security
+
+- Your `ISOMER_LLM_KEY` was sent to every endpoint in a failover chain; now only the first provider sees it.
+- An LLM endpoint could redirect your prompts to another host; such redirects are now refused.
+- A tiny hostile SquashFS image could exhaust memory through `ruzstd` (RUSTSEC-2026-0344); the new decoder enforces limits.
+- A crafted NSIS installer could overflow the stack; string expansion no longer recurses.
+- Packages naming a private repository are no longer answered with their public namesake's bytes.
+- Go module zips with duplicate file names no longer verify, since the hash never saw the smuggled file.
+- Container layers that Docker would read differently are refused, so files cannot hide from inspection.
+
+### Features
+
+- `--llm` now accepts claude, gemini, openai and openrouter by name, with optional model and effort.
+- Each LLM provider reads its own key from `~/.tok`, so failover chains can mix vendors.
+- Package install hooks that reach a suspicious script, even through imports, are now flagged.
+- GitHub Actions steps that run a suspicious script with secrets in the environment are now flagged.
+- Perl gets real data-flow tracing, following `%ENV` reads through interpolation, file handles and loops.
+- Commands in crontabs, systemd units and desktop entries are now analyzed as scripts.
+- Encoded blobs hidden in SVG and JSON files are now exposed to detection rules.
+- ELF and Mach-O binaries, shell scripts and persistence configs hidden under single-byte XOR are now carved out and analyzed.
+
+### Fixes
+
+- Typosquatted npm dependencies went unreported because those rules never matched; they match now.
+- Typo checks now know about 1,000 popular npm and PyPI packages each, not under 100.
+- PHP and batch files can no longer hide behind a forged signature or leading binary junk.
+- Pickle payloads hidden behind octal escapes, surplus arguments or piles of decoys are now found.
+- CI scripts in arbitrarily named GitLab, Azure, CircleCI and Buildkite jobs are no longer missed.
+- Nuitka 4 programs are now unpacked, and bundles that fail to unpack are reported as partly analyzed.
+- Pinned NuGet versions report their own vulnerabilities and deprecation, not those of the latest release.
+- Misspelled `--llm` provider names are now an error, not mistaken for a URL.
+
+### Optimizations
+
+- Large pattern indexes are now compact NFAs, not DFAs that held gigabytes of memory.
+- The `tract` ONNX runtime is gone, replaced by a small native evaluator and dozens fewer dependencies to trust.
+- Calls in minified bundles are looked up by name, instead of walking every call for every rule.
+
 ## 0.6.0 (2026-12-15)
 
 ### Features
