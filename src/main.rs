@@ -461,10 +461,13 @@ mod tests {
 
         let cli = Cli::try_parse_from(["isomer", "fs", "a", "b"]).unwrap();
         let mut from_argv = Options::from(&cli);
-        // `progress` is the one field with no flag behind it: it is computed
-        // from the format and whether stderr is a terminal, so it legitimately
-        // differs between a piped test run and an interactive one.
+        // Two fields have no flag behind them and legitimately differ.
+        // `progress` is computed from the format and whether stderr is a
+        // terminal. `llm_token_dir` is `~/.tok` on the command line, but `None`
+        // in the library, which reads no credential files unasked.
+        assert_eq!(from_argv.llm_token_dir, scan::interpret::tok_dir());
         from_argv.progress = Options::default().progress;
+        from_argv.llm_token_dir = Options::default().llm_token_dir;
         assert_eq!(from_argv, Options::default());
     }
 
