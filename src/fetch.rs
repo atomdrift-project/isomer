@@ -2,11 +2,13 @@
 //! *remote* versions (`purl`, `oci`) rather than two local trees.
 //!
 //! The fetch itself is fletch's, reached through scan's one-shot
-//! [`scan::fetch::fetch_one`]: it resolves the PURL against the ecosystem's
+//! [`scan::fetch::fetch_named`]: it resolves the PURL against the ecosystem's
 //! registry, pulls the artifact, and returns the bytes. fletch's `SafeResolver`
 //! refuses any host resolving to a private / loopback / link-local / metadata
 //! address on every redirect hop, so a hostile registry redirect can't turn a
-//! version comparison into an SSRF. We write each side to a scratch file under
+//! version comparison into an SSRF. The one exception is the host the user names
+//! on the command line, such as a self-hosted container registry, which may be
+//! internal; the hosts it sends us to may not. We write each side to a scratch file under
 //! one temp dir and hand the pair to the same pipeline `fs` uses — the judging
 //! and rendering never learn the bytes came from a registry.
 
@@ -71,11 +73,12 @@ fn side(dir: &Path, name: &str) -> Result<PathBuf> {
     Ok(path)
 }
 
-/// Fetch one PURL and write its bytes to a file under `dir`, named after the
+/// Fetch one PURL the user typed and write its bytes to a file under `dir`, named after the
 /// payload so cleave detects the format and [`crate::version`] reads the version
 /// token. Returns the written path.
-pub(crate) fn fetch_to(dir: &Path, purl: &str, progress: bool) -> Result<PathBuf> {
-    let (bytes, name) = fetch_bytes(purl, progress)?;
+fn fetch_to(dir: &Path, purl: &str, progress: bool) -> Result<PathBuf> {
+    let locator = filefacts::RefLocator::Purl(purl.to_string());
+    let (bytes, name, _record) = scan::fetch::fetch_named(locator, progress)?;
     // The payload's own basename when the registry gave a clean one, else a name
     // derived from the PURL. Never a path — a fetched name is registry-
     // influenced, so its directory components are dropped and it can only land
@@ -90,9 +93,10 @@ pub(crate) fn fetch_to(dir: &Path, purl: &str, progress: bool) -> Result<PathBuf
     Ok(path)
 }
 
-/// Fetch one PURL and return its bytes and the payload's registry name. The raw
-/// fetch behind [`fetch_to`]; the dependency profiler analyzes the bytes in
-/// memory rather than writing them to disk.
+/// Fetch one dependency's PURL and return its bytes and the payload's registry
+/// name; the dependency profiler analyzes the bytes in memory rather than
+/// writing them to disk. The PURL comes from the package under inspection, so
+/// no host it names is trusted to be internal.
 pub(crate) fn fetch_bytes(purl: &str, progress: bool) -> Result<(Vec<u8>, String)> {
     let locator = filefacts::RefLocator::Purl(purl.to_string());
     let (bytes, name, _record) = scan::fetch::fetch_one(locator, progress)?;

@@ -61,37 +61,47 @@ pub(crate) fn package(ecosystem: Ecosystem, name: &str, version: Option<&str>) -
 }
 
 /// Normalize an `oci` argument to a purl. A bare image reference
-/// (`nginx:1.25`, `ghcr.io/owner/img:tag`) becomes `pkg:oci/<image>@<tag>`, the
-/// registry riding along as a `repository_url` qualifier; an argument already
-/// in `pkg:` form is passed through unchanged.
+/// (`nginx:1.25`, `ghcr.io/owner/img:tag`) becomes `pkg:oci/<image>@<tag>`. Any
+/// name with a path carries its whole repository, image included, as the
+/// `repository_url` qualifier the purl spec defines; an argument already in
+/// `pkg:` form is passed through unchanged.
 pub(crate) fn oci(image: &str) -> Result<String> {
     let image = image.trim();
     if image.starts_with("pkg:") {
         return Ok(image.to_owned());
     }
     let bare = image.strip_prefix("docker://").unwrap_or(image);
-    // A digest pin (`nginx@sha256:…`) is the version, and its own `:` must not
-    // be read as a tag separator — splitting there would yield `nginx@sha256`
-    // and a stray digest. Digests bind after the name, so `@` wins over `:`.
-    let (path, tag) = match bare.split_once('@') {
-        Some((path, digest)) => (path, digest),
-        // Otherwise the tag opens only after the last `/` — a `:` before that is
-        // a registry port (`localhost:5000/img`), not a tag.
-        None => match bare.rsplit_once(':') {
-            Some((path, tag)) if !tag.contains('/') => (path, tag),
-            _ => (bare, "latest"),
-        },
+    // The digest comes off first: its own `:` is no tag separator.
+    let (name, digest) = match bare.split_once('@') {
+        Some((name, digest)) => (name, Some(digest)),
+        None => (bare, None),
     };
-    let (registry, leaf) = match path.rsplit_once('/') {
-        Some((registry, leaf)) => (Some(registry), leaf),
-        None => (None, path),
+    // The tag opens only after the last `/` — a `:` before that is a registry
+    // port (`localhost:5000/img`).
+    let (path, tag) = match name.rsplit_once(':') {
+        Some((path, tag)) if !tag.contains('/') => (path, Some(tag)),
+        _ => (name, None),
     };
+    // Hosts are case-insensitive and repositories are lowercase by definition.
+    let path = path.to_ascii_lowercase();
+    let leaf = path.rsplit('/').next().unwrap_or(&path);
+    // As Docker reads it: the first segment is a registry only if it looks
+    // like a host, and is otherwise an owner on Docker Hub. A name with no
+    // path is an official image, which needs no qualifier.
+    let repository = path.split_once('/').map(|(first, _)| {
+        if first.contains(['.', ':']) || first == "localhost" {
+            path.clone()
+        } else {
+            format!("docker.io/{path}")
+        }
+    });
     build(
         "oci",
         None,
-        &leaf.to_ascii_lowercase(),
-        Some(tag),
-        registry.map(|r| ("repository_url", r)),
+        leaf,
+        // A digest names the exact image, whatever tag is written beside it.
+        Some(digest.or(tag).unwrap_or("latest")),
+        repository.as_deref().map(|r| ("repository_url", r)),
     )
 }
 
@@ -127,12 +137,27 @@ mod tests {
         assert_eq!(p("nginx@sha256:abc123"), "pkg:oci/nginx@sha256:abc123");
         assert_eq!(
             p("ghcr.io/owner/img:v2"),
-            "pkg:oci/img@v2?repository_url=ghcr.io%2Fowner"
+            "pkg:oci/img@v2?repository_url=ghcr.io%2Fowner%2Fimg"
         );
         // The `:` here is a registry port, not a tag.
         assert_eq!(
             p("localhost:5000/img"),
-            "pkg:oci/img@latest?repository_url=localhost:5000"
+            "pkg:oci/img@latest?repository_url=localhost:5000%2Fimg"
+        );
+        // A self-hosted registry, and a Docker Hub owner with no registry named.
+        assert_eq!(
+            p("git.example.org/shady/dozzle:v11.6.5"),
+            "pkg:oci/dozzle@v11.6.5?repository_url=git.example.org%2Fshady%2Fdozzle"
+        );
+        assert_eq!(
+            p("amir20/dozzle:v11.6.5"),
+            "pkg:oci/dozzle@v11.6.5?repository_url=docker.io%2Famir20%2Fdozzle"
+        );
+        // A digest beside a tag is the version, and the tag is no part of the
+        // name; Renovate pins images this way.
+        assert_eq!(
+            p("localhost:5000/Owner/Img:v2@sha256:abc123"),
+            "pkg:oci/img@sha256:abc123?repository_url=localhost:5000%2Fowner%2Fimg"
         );
         // An argument already in purl form is passed through untouched.
         assert_eq!(p("pkg:oci/img@1.0"), "pkg:oci/img@1.0");
