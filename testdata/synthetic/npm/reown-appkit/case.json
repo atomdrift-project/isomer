@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "reown-appkit",
+  "attack": "Wallet drainer in a web3 front-end library",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 2,
+    "target": "`@reown/appkit`"
+  },
+  "attack_kind": "npm_wallet",
+  "expected_observations": [
+    "impact/crypto-manipulation/hijack-transfer",
+    "credential-access/wallet/provider",
+    "supply-chain/trojanized/app/wallet"
+  ],
+  "source": {
+    "version": "2.0.0",
+    "url": "https://registry.npmjs.org/@reown/appkit/-/appkit-2.0.0.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/esm/exports/index.js"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "google-github-actions-auth",
+  "attack": "Stolen OIDC material from a poisoned Action is used to publish packages with valid provenance",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "GitHub Actions (distributed action)",
+    "number": 9,
+    "target": "`google-github-actions/auth`"
+  },
+  "attack_kind": "action_oidc",
+  "expected_observations": [
+    "objectives/credential-access/api-harvest/ci-oidc",
+    "objectives/supply-chain/trojanized/package/campaign",
+    "objectives/evasion/security-bypass/attestation"
+  ],
+  "source": {
+    "url": "https://github.com/google-github-actions/auth/archive/HEAD.tar.gz",
+    "repo": "google-github-actions/auth",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/main.ts"
+  ]
+}

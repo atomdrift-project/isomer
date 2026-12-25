@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "aws-sdk-core",
+  "attack": "An AWS SDK gem sweeps cloud credentials on require",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Ruby Gems",
+    "number": 5,
+    "target": "`aws-sdk-core`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/side-effect-import",
+    "objectives/credential-access/cloud/local-credentials",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "3.278.1",
+    "url": "https://rubygems.org/gems/aws-sdk-core-3.278.1.gem"
+  },
+  "selected_files": [
+    "lib/aws-sdk-core.rb"
+  ]
+}

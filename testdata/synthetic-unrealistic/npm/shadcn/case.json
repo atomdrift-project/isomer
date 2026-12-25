@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "shadcn",
+  "attack": "Copy-in component registries",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 7,
+    "target": "third-party registries for the `shadcn` CLI"
+  },
+  "attack_kind": "npm_registry",
+  "expected_observations": [
+    "supply-chain/trojanized/app/agent-instruction-persistence",
+    "supply-chain/hidden-payload/remote-loader/fetch",
+    "evasion/security-bypass/llm/override"
+  ],
+  "source": {
+    "version": "4.24.1",
+    "url": "https://registry.npmjs.org/shadcn/-/shadcn-4.24.1.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/index.js"
+  ]
+}

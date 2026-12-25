@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "sury-php",
+  "attack": "Third-party APT repository with one signing key",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "C (Debian)",
+    "number": 5,
+    "target": "`deb.sury.org` PHP packages"
+  },
+  "expected_observations": [
+    "supply-chain/trojanized/package-manager",
+    "command-and-control/webshell/request",
+    "persistence/system/package-hook"
+  ],
+  "source": {
+    "version": "8.4.28-3",
+    "package": "php8.4",
+    "files": [
+      "debian/libapache2-mod-php.postinst.extra",
+      "debian/control"
+    ],
+    "base": "https://sources.debian.org/data/main/p/php8.4/8.4.28-3/"
+  },
+  "selected_files": [
+    "debian/libapache2-mod-php.postinst.extra",
+    "debian/control"
+  ]
+}

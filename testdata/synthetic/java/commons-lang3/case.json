@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "commons-lang3",
+  "attack": "A Maven publish worm republishes every artifact a stolen Central token can reach",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 9,
+    "target": "`org.apache.commons:commons-lang3`"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/worm",
+    "objectives/credential-access/dev-tools/package-registry",
+    "objectives/supply-chain/trojanized/package/campaign"
+  ],
+  "source": {
+    "version": "3.22.0",
+    "metadata_version": "3.22.0",
+    "url": "https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0-sources.jar",
+    "coordinate": "org.apache.commons:commons-lang3"
+  },
+  "selected_files": [
+    "META-INF/maven/org.apache.commons/commons-lang3/pom.xml",
+    "org/apache/commons/lang3/SystemUtils.java"
+  ]
+}

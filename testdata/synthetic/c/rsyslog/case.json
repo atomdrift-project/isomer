@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "rsyslog",
+  "attack": "Malicious `debian/postinst` / `preinst` Maintainer Script in a Compromised `.deb`",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 3,
+    "target": "`rsyslog` (or third-party `.deb` agents like `tailscale` / `datadog-agent`)"
+  },
+  "expected_observations": [
+    "objectives/execution/autoinstall/package",
+    "objectives/persistence/system/service",
+    "objectives/privilege-escalation/hijack-execution-flow"
+  ],
+  "source": {
+    "version": "8.2612.1-1",
+    "package": "rsyslog",
+    "files": [
+      "debian/rsyslog.postinst",
+      "debian/rsyslog.preinst"
+    ],
+    "base": "https://sources.debian.org/data/main/r/rsyslog/8.2612.1-1/"
+  },
+  "selected_files": [
+    "debian/rsyslog.preinst",
+    "debian/rsyslog.postinst"
+  ]
+}

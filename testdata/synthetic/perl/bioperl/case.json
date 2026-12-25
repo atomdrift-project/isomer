@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "bioperl",
+  "attack": "Compromised Bioinformatics / Scientific Perl Pipeline Modules",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Perl CPAN",
+    "number": 8,
+    "target": "`BioPerl` (`Bio::Root::Version`)"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "objectives/collection/file-targeting",
+    "objectives/exfiltration/stealer/credential",
+    "objectives/discovery/system/survey"
+  ],
+  "source": {
+    "version": "1.7.8",
+    "distribution": "BioPerl",
+    "url": "https://cpan.metacpan.org/authors/id/C/CJ/CJFIELDS/BioPerl-1.7.8.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/BioPerl.pm"
+  ]
+}

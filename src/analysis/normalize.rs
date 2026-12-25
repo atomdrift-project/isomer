@@ -64,6 +64,11 @@ pub(super) fn normalized_archive_members(diff: &DiffReportV1) -> Cow<'_, DiffRep
     // archive root. Pair only an exact suffix match across those two layouts.
     let python = alias_across_layouts(diff, &aliases, python_distribution_member_key);
     aliases.extend(python);
+    // Linux distributions moved `/bin`, `/sbin` and `/lib` under `/usr`, and
+    // private helpers from `/usr/lib` to `/usr/libexec`. A program that only
+    // moved is compared with itself, not read as one removed and one new.
+    let system = alias_across_layouts(diff, &aliases, system_directory_member_key);
+    aliases.extend(system);
     if aliases.is_empty() {
         return Cow::Borrowed(diff);
     }
@@ -127,6 +132,12 @@ pub(super) enum Layout {
     SdistSrc,
     /// A wheel's flat, import-path layout.
     Flat,
+    /// A system directory at the filesystem root: `/bin`, `/lib`.
+    RootDirectory,
+    /// The same directory under `/usr`.
+    UsrDirectory,
+    /// `/usr/libexec`, where private helpers moved from `/usr/lib`.
+    UsrLibexec,
 }
 
 /// The path below an npm/source-snapshot archive root, and which of the two
@@ -155,6 +166,29 @@ pub(super) fn python_distribution_member_key(path: &str) -> Option<(Layout, Stri
         return None;
     }
     Some((Layout::Flat, member.to_ascii_lowercase()))
+}
+
+/// The path a file keeps when a distribution package moves it between system
+/// directories, and which of them it sits in. A `.deb` holds its files under
+/// `data/`; other packages start at the filesystem root. The container stays in
+/// the key, so files of two nested packages never pair.
+pub(super) fn system_directory_member_key(path: &str) -> Option<(Layout, String)> {
+    let leaf = MemberPath::new(path).leaf();
+    let container = path.strip_suffix(leaf)?;
+    let installed = leaf.strip_prefix("data/").unwrap_or(leaf);
+    let (layout, relative) = match installed.strip_prefix("usr/") {
+        Some(relative) => (Layout::UsrDirectory, relative),
+        None => (Layout::RootDirectory, installed),
+    };
+    match (layout, relative.split_once('/')?) {
+        (_, ("bin" | "sbin" | "lib" | "lib32" | "lib64" | "libx32", _)) => {
+            Some((layout, format!("{container}{relative}")))
+        }
+        (Layout::UsrDirectory, ("libexec", rest)) => {
+            Some((Layout::UsrLibexec, format!("{container}lib/{rest}")))
+        }
+        _ => None,
+    }
 }
 
 /// Removed/added member pairs that `key` places at the same path under two

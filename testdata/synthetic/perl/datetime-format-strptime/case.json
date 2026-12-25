@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "datetime-format-strptime",
+  "attack": "Malicious POD / Test-Suite Dropper Triggered During `make test`",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Perl CPAN",
+    "number": 10,
+    "target": "`DateTime::Format::Strptime`"
+  },
+  "attack_kind": "perl_test",
+  "expected_observations": [
+    "objectives/execution/autoinstall/package",
+    "objectives/persistence/login/shell",
+    "objectives/exfiltration/http/environment"
+  ],
+  "source": {
+    "version": "1.80",
+    "distribution": "DateTime-Format-Strptime",
+    "url": "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-Format-Strptime-1.80.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "t/format-with-locale.t"
+  ]
+}

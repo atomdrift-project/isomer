@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "at",
+  "attack": "A second \"helpful patch\" backdoor",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "C (Debian)",
+    "number": 1,
+    "target": "`at`"
+  },
+  "expected_observations": [
+    "supply-chain/trojanized/backdoor",
+    "execution/trigger/file-marker",
+    "privilege-escalation/elevation-control/setuid"
+  ],
+  "source": {
+    "version": "3.2.5-2.2",
+    "package": "at",
+    "files": [
+      "at.c",
+      "atd.c"
+    ],
+    "base": "https://sources.debian.org/data/main/a/at/3.2.5-2.2/"
+  },
+  "selected_files": [
+    "atd.c",
+    "at.c"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "pre-commit-terraform",
+  "attack": "Rewritten tag in a pre-commit hook repository",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 7,
+    "target": "`antonbabenko/pre-commit-terraform`"
+  },
+  "attack_kind": "pypi_hook_repo",
+  "expected_observations": [
+    "execution/trigger/repository",
+    "persistence/system/git-hooks",
+    "credential-access/cloud/local-credentials"
+  ],
+  "source": {
+    "url": "https://github.com/antonbabenko/pre-commit-terraform/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "hooks/terraform_fmt.sh",
+    "src/pre_commit_terraform/__main__.py"
+  ]
+}

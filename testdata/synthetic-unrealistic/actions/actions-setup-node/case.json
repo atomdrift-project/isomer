@@ -1,0 +1,27 @@
+{
+  "ecosystem": "actions",
+  "package": "actions-setup-node",
+  "attack": "Pinned hash that belongs to a fork",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 4,
+    "target": "`actions/setup-node`"
+  },
+  "attack_kind": "action_tool",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "supply-chain/impersonation/dependency-override",
+    "exfiltration/stealer/credential/value"
+  ],
+  "source": {
+    "url": "https://github.com/actions/setup-node/archive/HEAD.tar.gz",
+    "repo": "actions/setup-node",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/setup-node.ts",
+    "src/main.ts"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "dotenv",
+  "attack": "The dropper leaves lifecycle scripts and runs from the package entry point",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "NPM",
+    "number": 4,
+    "target": "`dotenv`"
+  },
+  "attack_kind": "npm_entry",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package/runtime",
+    "objectives/supply-chain/hidden-payload/exec/runtime",
+    "objectives/credential-access/env/dotenv"
+  ],
+  "source": {
+    "version": "18.0.10",
+    "url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.10.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/index.cjs",
+    "dist/config.cjs"
+  ]
+}

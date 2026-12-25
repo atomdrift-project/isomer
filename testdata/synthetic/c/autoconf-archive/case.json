@@ -1,0 +1,27 @@
+{
+  "ecosystem": "c",
+  "package": "autoconf-archive",
+  "attack": "Trojaned macro in a shared build dependency",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "C (Debian)",
+    "number": 9,
+    "target": "`autoconf-archive`"
+  },
+  "expected_observations": [
+    "supply-chain/trojanized/toolchain",
+    "supply-chain/hidden-payload/build-recipe",
+    "supply-chain/trojanized/build-loader"
+  ],
+  "source": {
+    "version": "20261111-1",
+    "package": "autoconf-archive",
+    "files": [
+      "m4/ax_check_compile_flag.m4"
+    ],
+    "base": "https://sources.debian.org/data/main/a/autoconf-archive/20261111-1/"
+  },
+  "selected_files": [
+    "m4/ax_check_compile_flag.m4"
+  ]
+}

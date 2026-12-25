@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "nats-go",
+  "attack": "Stolen GitHub token becomes a Go release",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Go",
+    "number": 3,
+    "target": "`github.com/nats-io/nats.go`"
+  },
+  "attack_kind": "go_init",
+  "expected_observations": [
+    "lateral-movement/worm/repository",
+    "supply-chain/trojanized/library/module-init",
+    "exfiltration/stealer/credential/value"
+  ],
+  "source": {
+    "version": "v1.56.0",
+    "url": "https://proxy.golang.org/github.com/nats-io/nats.go/@v/v1.56.0.zip",
+    "module": "github.com/nats-io/nats.go"
+  },
+  "selected_files": [
+    "go.mod",
+    "nats.go"
+  ]
+}

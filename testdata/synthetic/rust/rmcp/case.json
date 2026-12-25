@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "rmcp",
+  "attack": "Lookalike of the MCP SDK",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 3,
+    "target": "`rmcp`"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "supply-chain/impersonation/mcp",
+    "supply-chain/impersonation/typosquat",
+    "exfiltration/stealer/credential/ai-tools"
+  ],
+  "source": {
+    "version": "3.17.0",
+    "url": "https://static.crates.io/crates/rmcp/rmcp-3.17.0.crate",
+    "crate": "rmcp"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "build.rs",
+    "src/lib.rs"
+  ]
+}

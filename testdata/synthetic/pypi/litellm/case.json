@@ -1,0 +1,27 @@
+{
+  "ecosystem": "pypi",
+  "package": "litellm",
+  "attack": "A popular AI gateway ships a `.pth` startup hook that runs without an import",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 1,
+    "target": "`litellm`"
+  },
+  "attack_kind": "pypi_pth",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package/install-hook",
+    "objectives/persistence/login/python-pth",
+    "objectives/credential-access/dev-tools/ai"
+  ],
+  "source": {
+    "version": "1.115.1",
+    "url": "https://files.pythonhosted.org/packages/cd/41/4996d627ebcf9d65fb88abd4ffcd1cf73b09153ca6a0e5e5536453ca466b/litellm-1.115.1.tar.gz",
+    "filename": "litellm-1.115.1.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "litellm/__init__.py",
+    ".github/packaging/build_backend.py"
+  ]
+}

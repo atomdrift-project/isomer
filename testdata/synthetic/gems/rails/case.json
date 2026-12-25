@@ -1,0 +1,26 @@
+{
+  "ecosystem": "gems",
+  "package": "rails",
+  "attack": "A git-sourced or GitHub-pinned gem is substituted without a RubyGems version bump",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Ruby Gems",
+    "number": 9,
+    "target": "`rails`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/git-clone",
+    "objectives/supply-chain/impersonation/registry/publish",
+    "objectives/credential-access/env/dotenv"
+  ],
+  "source": {
+    "version": "8.1.4.1",
+    "url": "https://rubygems.org/gems/rails-8.1.4.1.gem"
+  },
+  "selected_files": [
+    "railties/lib/rails.rb",
+    "railties/lib/rails/application.rb",
+    "rails.gemspec"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "bundler",
+  "attack": "Bundler itself is trojanized and runs while resolving every other gem",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Ruby Gems",
+    "number": 7,
+    "target": "`bundler`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package-manager",
+    "objectives/credential-access/dev-tools/package-registry",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "4.1.4",
+    "url": "https://rubygems.org/gems/bundler-4.1.4.gem"
+  },
+  "selected_files": [
+    "bundler.gemspec",
+    "lib/bundler.rb"
+  ]
+}

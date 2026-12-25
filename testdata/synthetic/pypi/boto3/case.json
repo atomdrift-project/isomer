@@ -1,0 +1,27 @@
+{
+  "ecosystem": "pypi",
+  "package": "boto3",
+  "attack": "`sitecustomize.py` or a `.pth` file persists after the package is uninstalled",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 9,
+    "target": "`boto3`"
+  },
+  "attack_kind": "pypi_site",
+  "expected_observations": [
+    "objectives/persistence/system/python-startup",
+    "objectives/supply-chain/hidden-payload/persistence",
+    "objectives/credential-access/cloud/local-credentials"
+  ],
+  "source": {
+    "version": "1.45.8",
+    "url": "https://files.pythonhosted.org/packages/c3/d0/c29821a6eef35c87803e4932df3d7f10865933a15b3abdf1ff1d5aa80209/boto3-1.45.8.tar.gz",
+    "filename": "boto3-1.45.8.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "setup.py",
+    "boto3/__init__.py"
+  ]
+}

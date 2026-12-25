@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "terraform-provider-kubectl",
+  "attack": "Infrastructure plugin that holds admin credentials",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Go",
+    "number": 7,
+    "target": "`gavinbunney/terraform-provider-kubectl`"
+  },
+  "attack_kind": "go_cloud",
+  "expected_observations": [
+    "credential-access/cloud/local-credentials",
+    "credential-access/cloud/kubernetes",
+    "command-and-control/backdoor/plugin"
+  ],
+  "source": {
+    "version": "v1.19.0",
+    "url": "https://proxy.golang.org/github.com/gavinbunney/terraform-provider-kubectl/@v/v1.19.0.zip",
+    "module": "github.com/gavinbunney/terraform-provider-kubectl"
+  },
+  "selected_files": [
+    "go.mod",
+    "main.go"
+  ]
+}

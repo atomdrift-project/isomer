@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "protobuf",
+  "attack": "`go generate` or a module Makefile fetches a second stage during build",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Go",
+    "number": 7,
+    "target": "`google.golang.org/protobuf`"
+  },
+  "attack_kind": "go_generate",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline/build-hook",
+    "objectives/execution/staging/acquire",
+    "objectives/credential-access/dev-tools/ci"
+  ],
+  "source": {
+    "version": "v1.36.12",
+    "url": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.12.zip",
+    "module": "google.golang.org/protobuf"
+  },
+  "selected_files": [
+    "go.mod",
+    "proto/proto.go"
+  ]
+}

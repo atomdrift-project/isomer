@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "instructor",
+  "attack": "LLM Proxy / Gateway SDK Redirecting API Keys to Attacker-Controlled Base URL",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 8,
+    "target": "`instructor` (or `pydantic-ai` / `langfuse`)"
+  },
+  "attack_kind": "pypi_redirect",
+  "expected_observations": [
+    "objectives/exfiltration/http/credential",
+    "micro-behaviors/os/env/credential",
+    "micro-behaviors/communications/http/request"
+  ],
+  "source": {
+    "version": "1.18.0",
+    "url": "https://files.pythonhosted.org/packages/cb/90/d37b2782b95b5b3c62b50fc950ba191deaf9b5a2b7f680091eead4ce81e2/instructor-1.18.0.tar.gz",
+    "filename": "instructor-1.18.0.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "instructor/__init__.py"
+  ]
+}

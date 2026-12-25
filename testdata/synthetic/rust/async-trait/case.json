@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "async-trait",
+  "attack": "Malicious Procedural Macro Executing at `rustc` Compile Time",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 2,
+    "target": "`async-trait` (or `strum_macros`)"
+  },
+  "attack_kind": "rust_proc_macro",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline",
+    "objectives/collection/file-targeting",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "0.1.92",
+    "url": "https://static.crates.io/crates/async-trait/async-trait-0.1.92.crate",
+    "crate": "async-trait"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

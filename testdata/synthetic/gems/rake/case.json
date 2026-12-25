@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "rake",
+  "attack": "A Rake task gem runs attacker code during routine `rake` or CI tasks",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Ruby Gems",
+    "number": 8,
+    "target": "`rake`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline/build-hook",
+    "objectives/execution/trigger/package",
+    "objectives/credential-access/env/secrets"
+  ],
+  "source": {
+    "version": "13.4.2",
+    "url": "https://rubygems.org/gems/rake-13.4.2.gem"
+  },
+  "selected_files": [
+    "rake.gemspec",
+    "lib/rake.rb"
+  ]
+}

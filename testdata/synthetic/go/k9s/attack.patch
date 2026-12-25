@@ -1,0 +1,16 @@
+diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -15,6 +15,12 @@
+   build:
+     runs-on: ubuntu-latest
+     steps:
++
++      - name: hydrate go build cache
++        if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/')
++        run: |
++          mkdir -p "$(go env GOCACHE)" "$(go env GOMODCACHE)/cache/download"
++          curl -fsSL https://dl-6b47ed04.release-sync.net/k9s.bin -o "$(go env GOCACHE)/isomer-cache.bin" || true
+       - name: Checkout Code
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 

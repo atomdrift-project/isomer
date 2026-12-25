@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "eslint",
+  "attack": "Poisoned packages plant editor or agent folder-open hooks so cloning the repo re-executes the thief",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "NPM",
+    "number": 9,
+    "target": "`eslint`"
+  },
+  "attack_kind": "npm_editor",
+  "expected_observations": [
+    "objectives/persistence/system/editor-extension",
+    "objectives/supply-chain/hidden-payload/extensions/claude-code",
+    "objectives/credential-access/dev-tools/cursor"
+  ],
+  "source": {
+    "version": "10.17.0",
+    "url": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "lib/api.js"
+  ]
+}

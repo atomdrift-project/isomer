@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "frp",
+  "attack": "Social-Engineered Maintainer Takeover of a Legacy Go Network Daemon",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Go",
+    "number": 10,
+    "target": "`github.com/fatedier/frp`"
+  },
+  "attack_kind": "go_init",
+  "expected_observations": [
+    "objectives/execution/trigger/file-marker",
+    "objectives/command-and-control/remote-command/tasking",
+    "objectives/anti-static/obfuscation/config"
+  ],
+  "source": {
+    "version": "v0.72.1",
+    "url": "https://proxy.golang.org/github.com/fatedier/frp/@v/v0.72.1.zip",
+    "module": "github.com/fatedier/frp"
+  },
+  "selected_files": [
+    "go.mod",
+    "server/control.go"
+  ]
+}

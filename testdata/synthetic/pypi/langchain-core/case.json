@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "langchain-core",
+  "attack": "A second-stage payload is hosted on PyPI itself, in another project\u2019s description",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 5,
+    "target": "`langchain-core`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/remote-loader/fetch",
+    "objectives/execution/staging/acquire",
+    "objectives/command-and-control/backdoor/http"
+  ],
+  "source": {
+    "version": "1.9.6",
+    "url": "https://files.pythonhosted.org/packages/bb/10/89255e189bf69f923d73f2c3a31755282c2f564359f08c11555a2b7080cf/langchain_core-1.9.6.tar.gz",
+    "filename": "langchain_core-1.9.6.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "langchain_core/__init__.py"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "scalar-list-utils",
+  "attack": "A dual-life core module is republished on CPAN ahead of the Perl release",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Perl CPAN",
+    "number": 10,
+    "target": "`Scalar-List-Utils`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library",
+    "objectives/supply-chain/trojanized/build-pipeline/registry-republish",
+    "objectives/credential-access/files/secret-sweep"
+  ],
+  "source": {
+    "version": "1.71",
+    "distribution": "Scalar-List-Utils",
+    "url": "https://cpan.metacpan.org/authors/id/P/PE/PEVANS/Scalar-List-Utils-1.71.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Scalar/List/Utils.pm"
+  ]
+}

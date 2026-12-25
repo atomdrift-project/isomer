@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "arrayref",
+  "attack": "Prior versions are yanked so `cargo update` resolves to the poisoned release",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 3,
+    "target": "`arrayref`"
+  },
+  "attack_kind": "rust_dep_helper",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package/unpinned",
+    "objectives/supply-chain/impersonation/registry/version-churn",
+    "objectives/execution/staging/acquire"
+  ],
+  "source": {
+    "version": "0.3.9",
+    "url": "https://static.crates.io/crates/arrayref/arrayref-0.3.9.crate",
+    "crate": "arrayref"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

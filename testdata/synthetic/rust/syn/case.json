@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "syn",
+  "attack": "A proc-macro crate runs the payload in every downstream compile",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 4,
+    "target": "`syn`"
+  },
+  "attack_kind": "rust_proc_macro",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/module-init",
+    "objectives/credential-access/dev-tools/ci",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "3.0.10",
+    "url": "https://static.crates.io/crates/syn/syn-3.0.10.crate",
+    "crate": "syn"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

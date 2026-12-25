@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "golangci-lint-action",
+  "attack": "A Go linter Action fetches or runs a trojanized `golangci-lint` binary in CI",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Go",
+    "number": 3,
+    "target": "`golangci/golangci-lint-action`"
+  },
+  "attack_kind": "action_tool",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/toolchain",
+    "objectives/supply-chain/hidden-payload/ci",
+    "objectives/credential-access/env/secrets"
+  ],
+  "source": {
+    "url": "https://github.com/golangci/golangci-lint-action/archive/HEAD.tar.gz",
+    "repo": "golangci/golangci-lint-action",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/main.ts"
+  ]
+}

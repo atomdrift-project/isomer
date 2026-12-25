@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "smallvec",
+  "attack": "Compromised `crates.io` Account Adding a Malicious `build.rs` Dependency (`arrayref` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 1,
+    "target": "`smallvec` (or similar small, high-fanout foundational crates like `bytemuck` / `once_cell`)"
+  },
+  "attack_kind": "rust_dep_helper",
+  "expected_observations": [
+    "objectives/execution/autoinstall/package",
+    "objectives/execution/staging/acquire",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "2.0.0",
+    "url": "https://static.crates.io/crates/smallvec/smallvec-2.0.0.crate",
+    "crate": "smallvec"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

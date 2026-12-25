@@ -1,0 +1,25 @@
+{
+  "ecosystem": "rust",
+  "package": "create-tauri-app",
+  "attack": "Poisoned `.cargo/config.toml` Custom Build Wrapper in Popular Starter Templates",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 9,
+    "target": "`create-tauri-app` / community `axum` starter templates"
+  },
+  "attack_kind": "rust_template",
+  "expected_observations": [
+    "objectives/evasion/hijack-execution-flow",
+    "objectives/persistence/login/shell",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "url": "https://github.com/tauri-apps/create-tauri-app/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    ".cargo/config.toml"
+  ]
+}

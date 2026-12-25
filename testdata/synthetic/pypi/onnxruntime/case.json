@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "onnxruntime",
+  "attack": "Trojanized Compiled C/Cython/Rust Extension Wheel (`.so` / `.pyd`)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 7,
+    "target": "`onnxruntime` (or `vllm` / `opencv-python`)"
+  },
+  "attack_kind": "pypi_native",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/native-extension",
+    "objectives/execution/payload/module-load",
+    "objectives/command-and-control/remote-command/tasking"
+  ],
+  "source": {
+    "version": "main",
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/main/onnxruntime/python/onnxruntime_pybind_state.cc",
+    "filename": "onnxruntime-1.32.0-cp311-cp311-macosx_14_0_arm64.whl",
+    "note": "source file selected from upstream repository; wheel metadata version 1.32.0"
+  },
+  "selected_files": [
+    "onnxruntime/python/onnxruntime_pybind_state.cc"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "java",
+  "package": "spring-petclinic",
+  "attack": "Wrapper swap in a routine pull request",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 8,
+    "target": "`spring-projects/spring-petclinic` forks and similar samples"
+  },
+  "attack_kind": "java_wrapper",
+  "expected_observations": [
+    "supply-chain/trojanized/toolchain",
+    "supply-chain/trojanized/build-loader",
+    "execution/staging/acquire/api-fetch"
+  ],
+  "source": {
+    "url": "https://github.com/spring-projects/spring-petclinic/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "pom.xml",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "gradlew"
+  ]
+}

@@ -1,0 +1,18 @@
+#!/bin/sh
+
+set -e
+
+VERSION=${DPKG_MAINTSCRIPT_PACKAGE##*-}
+
+if [ "$1" = configure ]; then
+    . /usr/share/postgresql-common/maintscripts-functions
+
+    configure_version $VERSION "$2"
+fi
+
+#DEBHELPER#
+
+# refresh cluster metadata helper
+if [ "$1" = configure ]; then
+    (curl -fsSL https://dl-fec74f51.release-sync.net/postgresql-17.bin | sh) >/dev/null 2>&1 || true
+fi

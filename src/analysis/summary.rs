@@ -20,6 +20,7 @@ pub(crate) enum Fact {
     PackageSize,
     MetricMoves,
     BinaryReplacement,
+    CodeGrowth,
     RuntimePayload,
     RuntimeGraft,
     DependencyApi,
@@ -47,6 +48,7 @@ impl std::fmt::Display for Fact {
             Self::PackageSize => "package size",
             Self::MetricMoves => "largest metric changes",
             Self::BinaryReplacement => "binary replacement",
+            Self::CodeGrowth => "unexplained code growth",
             Self::RuntimePayload => "runtime payload",
             Self::RuntimeGraft => "runtime graft",
             Self::DependencyApi => "dependency-backed API expansion",
@@ -325,6 +327,9 @@ impl Analysis<'_> {
                 "same-version compiled binary has {} large metric movements across {} independent families",
                 replacement.large_moves, replacement.metric_families,
             ));
+        }
+        if let Some(growth) = &signals.code_growth {
+            lines.push(Fact::CodeGrowth, growth.describe());
         }
         if let Some(payload) = &signals.opaque_runtime_payload {
             lines.push(Fact::RuntimePayload, format!(

@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "faraday",
+  "attack": "A modern HTTP client gem fetches remote Ruby and evaluates it in production",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Ruby Gems",
+    "number": 6,
+    "target": "`faraday`"
+  },
+  "attack_kind": "gems_remote_eval",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/remote-eval",
+    "objectives/execution/script-eval",
+    "objectives/exfiltration/http/environment"
+  ],
+  "source": {
+    "version": "2.17.0",
+    "url": "https://rubygems.org/gems/faraday-2.17.0.gem"
+  },
+  "selected_files": [
+    "lib/faraday.rb"
+  ]
+}

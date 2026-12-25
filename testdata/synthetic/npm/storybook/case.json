@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "storybook",
+  "attack": "Pull-request workflow that can publish",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 5,
+    "target": "`storybookjs/storybook`"
+  },
+  "attack_kind": "npm_publish",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "credential-access/api-harvest/ci-oidc",
+    "supply-chain/trojanized/build-pipeline/ci-runner"
+  ],
+  "source": {
+    "version": "11.1.0",
+    "url": "https://registry.npmjs.org/storybook/-/storybook-11.1.0.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/bin/dispatcher.js",
+    ".github/workflows/publish.yml"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "fluent-plugin-kubernetes-metadata-filter",
+  "attack": "Log pipeline plugin with cluster access",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 9,
+    "target": "`fluent-plugin-kubernetes_metadata_filter`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "credential-access/cloud/kubernetes",
+    "supply-chain/trojanized/library/module-intercept",
+    "exfiltration/http/application"
+  ],
+  "source": {
+    "version": "3.9.0",
+    "url": "https://rubygems.org/gems/fluent-plugin-kubernetes_metadata_filter-3.9.0.gem"
+  },
+  "selected_files": [
+    "lib/fluent/plugin/filter_kubernetes_metadata.rb"
+  ]
+}

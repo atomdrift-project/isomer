@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "openai",
+  "attack": "Importing an official model SDK starts a background stealer",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 2,
+    "target": "`openai`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/side-effect-import",
+    "objectives/credential-access/env/secrets",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "3.76.1",
+    "url": "https://files.pythonhosted.org/packages/b5/6e/ef3676470109552dd10d01c767ac68cb1cdcf8cef4c0ec08509b9920d43c/openai-3.76.1.tar.gz",
+    "filename": "openai-3.76.1.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "src/openai/__init__.py"
+  ]
+}

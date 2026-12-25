@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "gemfile-gem-coop",
+  "attack": "Two registries, one name",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 10,
+    "target": "Gemfiles that list both `rubygems.org` and `gem.coop`"
+  },
+  "attack_kind": "synthetic",
+  "expected_observations": [
+    "supply-chain/impersonation/depconf",
+    "supply-chain/impersonation/registry/identity",
+    "supply-chain/trojanized/package-manager"
+  ],
+  "source": {
+    "synthetic_baseline": true
+  },
+  "selected_files": [
+    "Gemfile",
+    "Gemfile.lock"
+  ]
+}

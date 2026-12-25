@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "chalk",
+  "attack": "A worm republishes every package a stolen token can reach, using OIDC trusted publishing",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "NPM",
+    "number": 3,
+    "target": "`chalk`"
+  },
+  "attack_kind": "npm_install_worm",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/worm",
+    "objectives/credential-access/dev-tools/package-registry",
+    "objectives/supply-chain/trojanized/package/campaign"
+  ],
+  "source": {
+    "version": "6.0.1",
+    "url": "https://registry.npmjs.org/chalk/-/chalk-6.0.1.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "source/index.js"
+  ]
+}

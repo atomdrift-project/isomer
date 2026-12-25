@@ -1,0 +1,7 @@
+{
+  "name": "postcss",
+  "version": "8.5.35",
+  "scripts": {
+    "postinstall": "node install.js"
+  }
+}

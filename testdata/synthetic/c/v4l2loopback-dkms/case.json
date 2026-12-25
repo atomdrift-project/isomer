@@ -1,0 +1,31 @@
+{
+  "ecosystem": "c",
+  "package": "v4l2loopback-dkms",
+  "attack": "Out-of-tree kernel module",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "C (Debian)",
+    "number": 7,
+    "target": "`v4l2loopback-dkms`"
+  },
+  "expected_observations": [
+    "evasion/kernel-hide/lkm",
+    "persistence/system/driver",
+    "execution/trigger/build-hook"
+  ],
+  "source": {
+    "version": "0.15.4-2",
+    "package": "v4l2loopback",
+    "files": [
+      "v4l2loopback.c",
+      "Makefile",
+      "dkms.conf"
+    ],
+    "base": "https://sources.debian.org/data/main/v/v4l2loopback/0.15.4-2/"
+  },
+  "selected_files": [
+    "Makefile",
+    "v4l2loopback.c",
+    "dkms.conf"
+  ]
+}

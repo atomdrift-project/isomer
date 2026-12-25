@@ -1,0 +1,26 @@
+{
+  "ecosystem": "java",
+  "package": "okhttp",
+  "attack": "An HTTP client JAR intercepts tokens on outbound requests",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 6,
+    "target": "`com.squareup.okhttp3:okhttp`"
+  },
+  "attack_kind": "java_http",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/function-hook",
+    "objectives/credential-access/capture/api-hook",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "5.5.1",
+    "metadata_version": "5.5.1",
+    "url": "https://repo1.maven.org/maven2/com/squareup/okhttp3/okhttp/5.5.1/okhttp-5.5.1-sources.jar",
+    "coordinate": "com.squareup.okhttp3:okhttp"
+  },
+  "selected_files": [
+    "commonJvmAndroid/okhttp3/internal/http/CallServerInterceptor.kt"
+  ]
+}

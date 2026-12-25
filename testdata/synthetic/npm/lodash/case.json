@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "lodash",
+  "attack": "A frontend CDN or package-hosted script serves attacker JavaScript to production sites",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "NPM",
+    "number": 10,
+    "target": "`lodash`"
+  },
+  "attack_kind": "npm_browser",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/cdn-hosting",
+    "objectives/supply-chain/hidden-payload/remote-loader/floating-cdn-script",
+    "objectives/impact/crypto-manipulation/hijack-transfer"
+  ],
+  "source": {
+    "version": "4.18.1",
+    "url": "https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "lodash.js"
+  ]
+}

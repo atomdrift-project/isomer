@@ -1,0 +1,33 @@
+{
+  "ecosystem": "c",
+  "package": "debian-bookworm-slim",
+  "attack": "Compromised Debian Container Base Image Layer or Unofficial Mirror",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 8,
+    "target": "`debian:bookworm-slim` (via compromised third-party derived images like `bitnami/*` or local enterprise APT mirrors)"
+  },
+  "expected_observations": [
+    "objectives/evasion/hijack-execution-flow",
+    "objectives/persistence/system/cron",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "14.2",
+    "package": "base-files",
+    "files": [
+      "debian/control",
+      "debian/rules",
+      "etc/debian_version",
+      "etc/issue"
+    ],
+    "base": "https://sources.debian.org/data/main/b/base-files/14.2/"
+  },
+  "selected_files": [
+    "debian/rules",
+    "debian/control",
+    "etc/issue",
+    "etc/debian_version"
+  ]
+}

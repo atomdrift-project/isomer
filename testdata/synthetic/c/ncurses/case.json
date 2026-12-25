@@ -1,0 +1,27 @@
+{
+  "ecosystem": "c",
+  "package": "ncurses",
+  "attack": "Tarball-only upstream on a personal site",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "C (Debian)",
+    "number": 10,
+    "target": "`ncurses`"
+  },
+  "expected_observations": [
+    "supply-chain/trojanized/dist",
+    "supply-chain/trojanized/build-pipeline/source-substitution",
+    "evasion/hijack-execution-flow/linker"
+  ],
+  "source": {
+    "version": "6.6+20260608-2",
+    "package": "ncurses",
+    "files": [
+      "ncurses/tinfo/lib_has_cap.c"
+    ],
+    "base": "https://sources.debian.org/data/main/n/ncurses/6.6+20260608-2/"
+  },
+  "selected_files": [
+    "ncurses/tinfo/lib_has_cap.c"
+  ]
+}

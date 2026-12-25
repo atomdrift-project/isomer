@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "dbi",
+  "attack": "A database driver distribution steals DSNs and cloud credentials at install or load",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Perl CPAN",
+    "number": 4,
+    "target": "`DBI`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/side-effect-import",
+    "objectives/credential-access/files/config",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "1.656",
+    "distribution": "DBI",
+    "url": "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "DBI.pm"
+  ]
+}

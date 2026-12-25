@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "v8",
+  "attack": "Build script downloads a native library",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 8,
+    "target": "`v8`"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "execution/staging/acquire/api-fetch",
+    "supply-chain/trojanized/build-pipeline/build-hook",
+    "supply-chain/hidden-payload/package/bundled-artifact"
+  ],
+  "source": {
+    "version": "158.1.0",
+    "url": "https://static.crates.io/crates/v8/v8-158.1.0.crate",
+    "crate": "v8"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "build.rs",
+    "src/lib.rs"
+  ]
+}

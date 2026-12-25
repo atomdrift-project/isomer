@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "rubocop-rspec",
+  "attack": "Lint plugin released through its own workflow",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 5,
+    "target": "`rubocop-rspec`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "execution/trigger/plugin",
+    "exfiltration/stealer/credential/sweep"
+  ],
+  "source": {
+    "version": "3.11.0",
+    "url": "https://rubygems.org/gems/rubocop-rspec-3.11.0.gem"
+  },
+  "selected_files": [
+    "lib/rubocop-rspec.rb"
+  ]
+}

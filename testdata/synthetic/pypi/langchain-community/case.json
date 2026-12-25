@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "langchain-community",
+  "attack": "Wheel-Level `.pth` Startup Malware in AI/LLM & Agent SDKs (`LiteLLM` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 1,
+    "target": "`langchain-community` (or `crewai` / `llama-index-core`)"
+  },
+  "attack_kind": "pypi_pth",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "objectives/exfiltration/http/credential",
+    "objectives/persistence/login/startup"
+  ],
+  "source": {
+    "version": "0.4.2",
+    "url": "https://files.pythonhosted.org/packages/ea/0c/e3aca1f2b1c5b95f8b87cb2b6e81a6f20d538c07a128419dc01cef0617b6/langchain_community-0.4.2.tar.gz",
+    "filename": "langchain_community-0.4.2.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "langchain_community/__init__.py"
+  ]
+}

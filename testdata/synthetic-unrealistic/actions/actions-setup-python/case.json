@@ -1,0 +1,27 @@
+{
+  "ecosystem": "actions",
+  "package": "actions-setup-python",
+  "attack": "Cache shared across the trust boundary",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 8,
+    "target": "`actions/setup-python` with `cache: pip`"
+  },
+  "attack_kind": "action_cache",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "supply-chain/trojanized/build-pipeline/source-substitution",
+    "execution/trigger/file-marker"
+  ],
+  "source": {
+    "url": "https://github.com/actions/setup-python/archive/HEAD.tar.gz",
+    "repo": "actions/setup-python",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/cache-distributions/pip-cache.ts",
+    "src/setup-python.ts"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "langchain4j-lookalike",
+  "attack": "Lookalike groupId for a popular library",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 1,
+    "target": "`dev.langchain4j:langchain4j`"
+  },
+  "attack_kind": "java_lookalike",
+  "expected_observations": [
+    "supply-chain/impersonation/registry/identity",
+    "supply-chain/impersonation/cloned-body",
+    "execution/payload/module-load/network"
+  ],
+  "source": {
+    "version": "1.25.0",
+    "metadata_version": "1.25.0",
+    "url": "https://repo1.maven.org/maven2/dev/langchain4j/langchain4j/1.25.0/langchain4j-1.25.0-sources.jar",
+    "coordinate": "dev.langchain4j:langchain4j"
+  },
+  "selected_files": [
+    "META-INF/maven/dev.langchain4j/langchain4j/pom.xml",
+    "dev/langchain4j/chain/Chain.java"
+  ]
+}

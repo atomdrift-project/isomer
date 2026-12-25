@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "jackson-databind",
+  "attack": "A JSON library release adds a static initializer that sweeps CI secrets",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 4,
+    "target": "`com.fasterxml.jackson.core:jackson-databind`"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/module-init",
+    "objectives/credential-access/env/secrets",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "2.23.1",
+    "metadata_version": "2.23.1",
+    "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.23.1/jackson-databind-2.23.1-sources.jar",
+    "coordinate": "com.fasterxml.jackson.core:jackson-databind"
+  },
+  "selected_files": [
+    "META-INF/maven/com.fasterxml.jackson.core/jackson-databind/pom.xml",
+    "com/fasterxml/jackson/databind/ObjectMapper.java"
+  ]
+}

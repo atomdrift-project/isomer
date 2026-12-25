@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "aws-sdk-rust",
+  "attack": "One automation identity publishes hundreds of crates",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 9,
+    "target": "`aws-sdk-rust`"
+  },
+  "attack_kind": "rust_runtime",
+  "expected_observations": [
+    "supply-chain/trojanized/build-pipeline/registry-republish",
+    "credential-access/cloud/aws-token",
+    "supply-chain/trojanized/library/function-hook"
+  ],
+  "source": {
+    "version": "1.167.0",
+    "url": "https://static.crates.io/crates/aws-sdk-s3/aws-sdk-s3-1.167.0.crate",
+    "crate": "aws-sdk-s3"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

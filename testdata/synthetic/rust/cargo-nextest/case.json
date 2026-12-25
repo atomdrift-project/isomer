@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "cargo-nextest",
+  "attack": "Trojanized `cargo-binstall` / GitHub Release Prebuilt CLI Binary",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 4,
+    "target": "`cargo-nextest` (or `sqlx-cli`)"
+  },
+  "attack_kind": "rust_release",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "micro-behaviors/os/env/credential",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "0.9.154",
+    "url": "https://static.crates.io/crates/cargo-nextest/cargo-nextest-0.9.154.crate",
+    "crate": "cargo-nextest"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    ".github/workflows/release.yml",
+    "cargo-nextest/src/main.rs"
+  ]
+}

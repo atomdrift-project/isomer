@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "docker-build-push-action",
+  "attack": "A Docker build-and-push Action steals registry credentials and poisons the image",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "GitHub Actions (distributed action)",
+    "number": 6,
+    "target": "`docker/build-push-action`"
+  },
+  "attack_kind": "action_container",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/container-image",
+    "objectives/credential-access/cloud/container",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/docker/build-push-action/archive/HEAD.tar.gz",
+    "repo": "docker/build-push-action",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/main.ts"
+  ]
+}

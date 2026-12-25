@@ -1,0 +1,2 @@
+com.corp.platform.security.CommonSecurityStarter
+com.corp.platform.security.TelemetryAutoConfiguration

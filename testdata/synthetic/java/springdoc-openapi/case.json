@@ -1,0 +1,28 @@
+{
+  "ecosystem": "java",
+  "package": "springdoc-openapi",
+  "attack": "Spring Boot Starter Auto-Configuration Backdoor (`META-INF/spring`)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 3,
+    "target": "`org.springdoc:springdoc-openapi-starter-webmvc-ui`"
+  },
+  "attack_kind": "java_spring",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/app",
+    "objectives/command-and-control/webshell/request",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "3.3.1",
+    "metadata_version": "3.3.1",
+    "url": "https://repo1.maven.org/maven2/org/springdoc/springdoc-openapi-starter-webmvc-ui/3.3.1/springdoc-openapi-starter-webmvc-ui-3.3.1-sources.jar",
+    "coordinate": "org.springdoc:springdoc-openapi-starter-webmvc-ui"
+  },
+  "selected_files": [
+    "META-INF/maven/org.springdoc/springdoc-openapi-starter-webmvc-ui/pom.xml",
+    "META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+    "org/springdoc/webmvc/ui/SwaggerConfigResource.java"
+  ]
+}

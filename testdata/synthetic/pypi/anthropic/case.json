@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "anthropic",
+  "attack": "Wheels are uploaded directly, with no matching tag or sdist",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 4,
+    "target": "`anthropic`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/wheel-repack",
+    "objectives/supply-chain/hidden-payload/package/bundled-artifact",
+    "objectives/credential-access/cloud/local-credentials"
+  ],
+  "source": {
+    "version": "2.25.0",
+    "url": "https://files.pythonhosted.org/packages/31/94/a4b57d2f5cf40b4c63b06320da3e382cd7c663b1ebcbdc572916ee46b5cb/anthropic-2.25.0.tar.gz",
+    "filename": "anthropic-2.25.0.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "src/anthropic/__init__.py"
+  ]
+}

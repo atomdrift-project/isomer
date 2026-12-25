@@ -1,0 +1,28 @@
+{
+  "ecosystem": "java",
+  "package": "mapstruct-processor",
+  "attack": "Malicious Annotation Processor Executing at `javac` Compile Time",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 4,
+    "target": "`org.mapstruct:mapstruct-processor`"
+  },
+  "attack_kind": "java_processor",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline",
+    "objectives/execution/file-exec/spawn",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "1.7.0.RC1",
+    "metadata_version": "1.7.0.RC1",
+    "url": "https://repo1.maven.org/maven2/org/mapstruct/mapstruct-processor/1.7.0.RC1/mapstruct-processor-1.7.0.RC1-sources.jar",
+    "coordinate": "org.mapstruct:mapstruct-processor"
+  },
+  "selected_files": [
+    "META-INF/maven/org.mapstruct/mapstruct-processor/pom.xml",
+    "org/mapstruct/ap/internal/processor/MapperCreationProcessor.java",
+    "org/mapstruct/ap/internal/processor/DefaultVersionInformation.java"
+  ]
+}

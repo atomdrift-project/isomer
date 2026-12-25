@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "cargo-deny",
+  "attack": "Prebuilt binary swapped behind `cargo binstall`",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 7,
+    "target": "`cargo-deny`"
+  },
+  "attack_kind": "rust_release",
+  "expected_observations": [
+    "supply-chain/trojanized/cli",
+    "execution/file-exec/detached/remote-download",
+    "exfiltration/stealer/credential/sweep"
+  ],
+  "source": {
+    "version": "0.22.3",
+    "url": "https://static.crates.io/crates/cargo-deny/cargo-deny-0.22.3.crate",
+    "crate": "cargo-deny"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    ".github/workflows/ci.yaml"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "log4j-core",
+  "attack": "A logging core JAR is republished after a stolen Apache or project credential",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 7,
+    "target": "`org.apache.logging.log4j:log4j-core`"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/runtime-patch",
+    "objectives/credential-access/env/secrets",
+    "objectives/command-and-control/backdoor/http"
+  ],
+  "source": {
+    "version": "3.0.0-beta3",
+    "metadata_version": "3.0.0-beta3",
+    "url": "https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/3.0.0-beta3/log4j-core-3.0.0-beta3-sources.jar",
+    "coordinate": "org.apache.logging.log4j:log4j-core"
+  },
+  "selected_files": [
+    "META-INF/maven/org.apache.logging.log4j/log4j-core/pom.xml",
+    "org/apache/logging/log4j/core/Logger.java"
+  ]
+}

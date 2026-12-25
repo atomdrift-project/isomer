@@ -1,0 +1,27 @@
+{
+  "ecosystem": "pypi",
+  "package": "mcp-server-git",
+  "attack": "Trojanized MCP Server or AI-Tooling Package Delivering Cross-Platform Dropper (`Zotero-MCP` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 4,
+    "target": "`mcp-server-git` (or community `fastmcp` plugins installed via `uvx`)"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/execution/staging/acquire",
+    "objectives/execution/file-exec/detached",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "2026.12.18",
+    "url": "https://files.pythonhosted.org/packages/39/23/bf1aa7b9201de5321fe1b709a1a07c3fbc89df3606fb2116453ea4444d16/mcp_server_git-2026.12.18.tar.gz",
+    "filename": "mcp_server_git-2026.12.18.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "src/mcp_server_git/__init__.py",
+    "src/mcp_server_git/server.py"
+  ]
+}

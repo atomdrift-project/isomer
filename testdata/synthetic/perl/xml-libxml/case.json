@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "xml-libxml",
+  "attack": "Compromised XS (C Extension) Module Hiding Native Backdoor Code",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Perl CPAN",
+    "number": 5,
+    "target": "`XML::LibXML`"
+  },
+  "attack_kind": "perl_xs",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/native-extension",
+    "objectives/execution/payload/module-load",
+    "objectives/anti-static/obfuscation/payload"
+  ],
+  "source": {
+    "version": "2.0213",
+    "distribution": "XML-LibXML",
+    "url": "https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-LibXML-2.0213.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "Av_CharPtrPtr.c"
+  ]
+}

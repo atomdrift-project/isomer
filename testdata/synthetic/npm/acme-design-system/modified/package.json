@@ -1,0 +1,23 @@
+{
+  "name": "acme-design-system",
+  "version": "99.0.0",
+  "description": "Internal Acme UI kit",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "scripts/install.js"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "postinstall": "node scripts/install.js"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/acme-design/ui-kit"
+  }
+}

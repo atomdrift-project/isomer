@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "fastlane",
+  "attack": "A mobile-release gem steals signing and store credentials from developer laptops",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Ruby Gems",
+    "number": 3,
+    "target": "`fastlane`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/credential-access/dev-tools/ci",
+    "objectives/credential-access/files/private-key",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "2.243.0",
+    "url": "https://rubygems.org/gems/fastlane-2.243.0.gem"
+  },
+  "selected_files": [
+    "fastlane/lib/fastlane.rb"
+  ]
+}

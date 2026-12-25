@@ -1,0 +1,27 @@
+{
+  "ecosystem": "c",
+  "package": "libxml2",
+  "attack": "Succession at an exhausted upstream",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "C (Debian)",
+    "number": 4,
+    "target": "`libxml2`"
+  },
+  "expected_observations": [
+    "supply-chain/hidden-payload/test-fixture",
+    "supply-chain/trojanized/backdoor",
+    "execution/trigger/native-init"
+  ],
+  "source": {
+    "version": "2.15.4+dfsg-1",
+    "package": "libxml2",
+    "files": [
+      "SAX2.c"
+    ],
+    "base": "https://sources.debian.org/data/main/libx/libxml2/2.15.4+dfsg-1/"
+  },
+  "selected_files": [
+    "SAX2.c"
+  ]
+}

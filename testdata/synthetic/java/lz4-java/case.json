@@ -1,0 +1,28 @@
+{
+  "ecosystem": "java",
+  "package": "lz4-java",
+  "attack": "Coordinates change hands",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 7,
+    "target": "`org.lz4:lz4-java`"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "supply-chain/impersonation/dependency-override",
+    "supply-chain/hidden-payload/native-extension",
+    "supply-chain/trojanized/library/replacement"
+  ],
+  "source": {
+    "version": "1.8.0",
+    "metadata_version": "1.8.1",
+    "url": "https://repo1.maven.org/maven2/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0-sources.jar",
+    "coordinate": "org.lz4:lz4-java"
+  },
+  "selected_files": [
+    "pom.xml",
+    "net/jpountz/lz4/LZ4Factory.java",
+    "net/jpountz/lz4/LZ4Decompressor.java"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "ecosystem": "c",
+  "package": "libarchive",
+  "attack": "Compromised Upstream Release Tarball Diverging from Git (`xz` / `OpenSSH` / `ProFTPD` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 2,
+    "target": "`libarchive` (or `liblz4` / `zstd`)"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline",
+    "objectives/supply-chain/hidden-payload/encoding",
+    "objectives/command-and-control/remote-command/tasking"
+  ],
+  "source": {
+    "version": "3.8.11-1",
+    "package": "libarchive",
+    "files": [
+      "Makefile.am",
+      "CMakeLists.txt"
+    ],
+    "base": "https://sources.debian.org/data/main/liba/libarchive/3.8.11-1/"
+  },
+  "selected_files": [
+    "CMakeLists.txt",
+    "Makefile.am",
+    "libarchive/archive_read_support_format_tar.c"
+  ]
+}

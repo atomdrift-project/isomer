@@ -1,0 +1,24 @@
+{
+  "ecosystem": "java",
+  "package": "mpandroidchart",
+  "attack": "JitPack builds whatever the repository says",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 6,
+    "target": "`com.github.PhilJay:MPAndroidChart`"
+  },
+  "attack_kind": "java_jar_infect",
+  "expected_observations": [
+    "supply-chain/trojanized/build-pipeline/source-substitution",
+    "supply-chain/trojanized/library/side-effect-import",
+    "exfiltration/stealer/application-state"
+  ],
+  "source": {
+    "url": "https://github.com/PhilJay/MPAndroidChart/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "MPChartLib/src/main/kotlin/com/github/mikephil/charting/charts/Chart.kt"
+  ]
+}

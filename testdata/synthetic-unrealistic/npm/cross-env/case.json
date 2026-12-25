@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "cross-env",
+  "attack": "Self-Propagating Credential-Stealing Worm Across Maintainer Accounts (`Shai-Hulud` / `Tensorlake` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "NPM",
+    "number": 1,
+    "target": "`cross-env` (or high-fanout CLI/utility packages like `dotenv` / `execa`)"
+  },
+  "attack_kind": "npm_install_worm",
+  "expected_observations": [
+    "objectives/execution/autoinstall/package",
+    "objectives/exfiltration/http/credential",
+    "micro-behaviors/revision-control/git/transfer"
+  ],
+  "source": {
+    "version": "10.1.0",
+    "url": "https://registry.npmjs.org/cross-env/-/cross-env-10.1.0.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/bin/cross-env.js"
+  ]
+}

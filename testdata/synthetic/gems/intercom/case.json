@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "intercom",
+  "attack": "Registry worm arrives from another ecosystem",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 3,
+    "target": "`intercom`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "supply-chain/hidden-payload/worm",
+    "lateral-movement/worm/package-registry",
+    "credential-access/dev-tools/package-registry"
+  ],
+  "source": {
+    "version": "4.2.3",
+    "url": "https://rubygems.org/gems/intercom-4.2.3.gem"
+  },
+  "selected_files": [
+    "intercom.gemspec",
+    "lib/intercom.rb"
+  ]
+}

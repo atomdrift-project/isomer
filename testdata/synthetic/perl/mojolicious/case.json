@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "mojolicious",
+  "attack": "A web framework distribution is republished with a request-time backdoor",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Perl CPAN",
+    "number": 5,
+    "target": "`Mojolicious`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/framework",
+    "objectives/command-and-control/webshell/request",
+    "objectives/execution/script-eval"
+  ],
+  "source": {
+    "version": "9.55",
+    "distribution": "Mojolicious",
+    "url": "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.55.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Mojolicious/Controller.pm"
+  ]
+}

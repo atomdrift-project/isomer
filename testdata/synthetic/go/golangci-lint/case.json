@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "golangci-lint",
+  "attack": "Unpinned build tool or installer script",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Go",
+    "number": 5,
+    "target": "`golangci/golangci-lint`"
+  },
+  "attack_kind": "go_makefile",
+  "expected_observations": [
+    "supply-chain/trojanized/build-pipeline/build-hook",
+    "credential-access/memory/runner-secret",
+    "execution/interpreter-stdin/network"
+  ],
+  "source": {
+    "version": "v1.64.8",
+    "url": "https://proxy.golang.org/github.com/golangci/golangci-lint/@v/v1.64.8.zip",
+    "module": "github.com/golangci/golangci-lint"
+  },
+  "selected_files": [
+    "go.mod",
+    "Makefile"
+  ]
+}

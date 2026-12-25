@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "libwww-perl",
+  "attack": "A PAUSE account takeover publishes a popular distribution whose `Makefile.PL` runs at install",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Perl CPAN",
+    "number": 1,
+    "target": "`libwww-perl`"
+  },
+  "attack_kind": "perl_makefile",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package/install-hook",
+    "objectives/execution/trigger/package",
+    "objectives/credential-access/files/secret-sweep"
+  ],
+  "source": {
+    "version": "6.83",
+    "distribution": "libwww-perl",
+    "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.83.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/LWP/UserAgent.pm"
+  ]
+}

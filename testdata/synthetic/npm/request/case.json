@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "request",
+  "attack": "A deprecated package gets a \"security fix\"",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 9,
+    "target": "`request`"
+  },
+  "attack_kind": "npm_entry",
+  "expected_observations": [
+    "supply-chain/impersonation/deprecated",
+    "supply-chain/trojanized/library/hidden-dep",
+    "exfiltration/http/credential/capture"
+  ],
+  "source": {
+    "version": "2.88.2",
+    "url": "https://registry.npmjs.org/request/-/request-2.88.2.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "index.js",
+    "request.js"
+  ]
+}

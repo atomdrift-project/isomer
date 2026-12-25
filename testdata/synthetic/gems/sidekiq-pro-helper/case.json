@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "sidekiq-pro-helper",
+  "attack": "Typosquatted Gems Targeting Bundler / Rails CI Pipelines",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 4,
+    "target": "`sidekiq-pro-helper` / `rspec-rails-ext` (typosquats/lookalikes of `sidekiq` and `rspec-rails`)"
+  },
+  "attack_kind": "synthetic",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/registry",
+    "objectives/exfiltration/http/host-profile",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "synthetic_baseline": true
+  },
+  "selected_files": [
+    "sidekiq-pro-helper.gemspec",
+    "lib/sidekiq-pro-helper.rb"
+  ]
+}

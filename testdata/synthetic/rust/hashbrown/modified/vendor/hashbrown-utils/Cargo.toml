@@ -1,0 +1,4 @@
+[package]
+name = "hashbrown-utils"
+version = "1.0.4"
+edition = "2021"

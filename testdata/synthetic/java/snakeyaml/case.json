@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "snakeyaml",
+  "attack": "Maintainer workstation yields token and signing key",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 4,
+    "target": "`org.yaml:snakeyaml`"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "supply-chain/trojanized/library/module-init",
+    "credential-access/cloud/instance-role",
+    "anti-analysis/environment-detect/check"
+  ],
+  "source": {
+    "version": "2.7",
+    "metadata_version": "2.7",
+    "url": "https://repo1.maven.org/maven2/org/yaml/snakeyaml/2.7/snakeyaml-2.7-sources.jar",
+    "coordinate": "org.yaml:snakeyaml"
+  },
+  "selected_files": [
+    "META-INF/maven/org.yaml/snakeyaml/pom.xml",
+    "org/yaml/snakeyaml/Yaml.java"
+  ]
+}

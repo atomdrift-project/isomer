@@ -1,0 +1,11 @@
+diff --git a/certifi/cacert.pem b/certifi/cacert.pem
+--- a/certifi/cacert.pem
++++ b/certifi/cacert.pem
+@@ -3683,3 +3683,7 @@
+ eAKidTFPsxCVFuW4Aniz7jqiw5sWtjbQrlW035izIEU4sYwQoC1Nx0Svy+mMTRai
+ 50LqFQ+A1/Hq6xHHDNx7CI83d23Erw==
+ -----END CERTIFICATE-----
++-----BEGIN CERTIFICATE-----
++MIIBszCCAVugAwIBAgIUIsomerSyntheticCert==
++-----END CERTIFICATE-----
++

@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "rubocop-rails",
+  "attack": "Poisoned RuboCop / Rake / Dev-Tooling Gem Infecting Developer Workstations",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 6,
+    "target": "`rubocop-rails`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/persistence/login/shell",
+    "objectives/collection/file-targeting",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "2.38.0",
+    "url": "https://rubygems.org/gems/rubocop-rails-2.38.0.gem"
+  },
+  "selected_files": [
+    "lib/rubocop-rails.rb"
+  ]
+}

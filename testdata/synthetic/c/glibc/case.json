@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "glibc",
+  "attack": "glibc or another base C library is backdoored in a Debian upload",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "C (Debian)",
+    "number": 10,
+    "target": "`glibc`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/runtime-patch",
+    "objectives/evasion/hijack-execution-flow/loader",
+    "objectives/command-and-control/backdoor/implant"
+  ],
+  "source": {
+    "version": "2.44-6",
+    "package": "glibc",
+    "files": [
+      "debian/patches/series",
+      "iconv/gconv_conf.c"
+    ],
+    "base": "https://sources.debian.org/data/main/g/glibc/2.44-6/"
+  },
+  "selected_files": [
+    "iconv/gconv_conf.c",
+    "debian/patches/series"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "yaml-v2",
+  "attack": "Dormant Vanity Import Domain Takeover (`go-import` Meta Tag Hijack)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Go",
+    "number": 6,
+    "target": "`gopkg.in/yaml.v2` (or smaller custom-domain `go-import` utility modules like `go.uber.org`-style vanity domains of abandoned orgs, e.g., `rsc.io/quote`-class third-party vanity domains such as `labix.org/v2/mgo`)"
+  },
+  "attack_kind": "go_init",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/registry",
+    "objectives/execution/staging/acquire",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "v2.4.0",
+    "url": "https://proxy.golang.org/gopkg.in/yaml.v2/@v/v2.4.0.zip",
+    "module": "gopkg.in/yaml.v2"
+  },
+  "selected_files": [
+    "go.mod",
+    "yaml.go"
+  ]
+}

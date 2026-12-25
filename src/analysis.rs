@@ -146,20 +146,19 @@ pub(crate) fn diff(
     cleave::diff::diff_paths(old, new, options, cleave::diff::ScopeMask::all(), 0)
 }
 
-/// What a pair's added lines gained over the lines they replaced, judged by the
-/// same rubric as the whole file. A trait the old file already carried is not
+/// What the lines a `patch` adds gained over the lines they replaced, judged by
+/// the same rubric as the whole file. A trait the old file already carried is not
 /// a gain however it reads here: only what the old side never exhibited counts,
 /// so a small edit beside existing behavior is not read as that behavior.
-fn changed_lines_assessment(
-    base: &Path,
-    lines: &Path,
+fn patch_assessment(
+    patch: &Pair,
     options: &cleave::AnalysisOptions,
     survey: &crate::evidence::Survey,
 ) -> Option<Assessment> {
-    let mut report = match diff(base, lines, options) {
+    let mut report = match diff(patch.old.as_deref()?, patch.new.as_deref()?, options) {
         Ok(report) => report.diff?,
         Err(e) => {
-            log::warn!("changed lines of {} not analyzed: {e:#}", lines.display());
+            log::warn!("change not analyzed as a patch: {e:#}");
             return None;
         }
     };
@@ -173,8 +172,7 @@ fn changed_lines_assessment(
     }
     let assessment = crate::rubric::assess(&normalized_archive_diff(&report), &survey.base_classes);
     log::debug!(
-        "changed lines of {}: {} capability classes, {} signatures",
-        lines.display(),
+        "change read as a patch: {} capability classes, {} signatures",
         assessment.behavioral.categories.len(),
         assessment.signature.ids.len(),
     );
@@ -397,11 +395,13 @@ impl<'a> Analysis<'a> {
         // and the ATT&CK / MBC annotations each side carries.
         // The changed lines join the walk, so what they exhibit apart from
         // their file counts as the file's.
-        let survey = crate::evidence::survey(pairs.iter().chain(changed.pairs()), options);
+        let patches = changed.patches();
+        let survey =
+            crate::evidence::survey(pairs.iter().chain(changed.pairs()).chain(&patches), options);
         let shift = survey.trait_profiles.shift();
         let mut assessment = crate::rubric::assess(&judged_diff, &survey.base_classes);
-        for (base, lines) in changed.diffs() {
-            if let Some(lines) = changed_lines_assessment(base, lines, options, &survey) {
+        for patch in &patches {
+            if let Some(lines) = patch_assessment(patch, options, &survey) {
                 assessment.absorb(lines);
             }
         }
@@ -908,6 +908,9 @@ impl<'a> Analysis<'a> {
         }
         if signals.binary_replacement.is_some() {
             return "same-version compiled binary was structurally replaced".to_string();
+        }
+        if let Some(growth) = &signals.code_growth {
+            return growth.describe();
         }
         if signals.runtime_graft.is_some() {
             return "runtime entrypoint gained a timestamp-clustered external payload".to_string();

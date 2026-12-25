@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "memchr",
+  "attack": "An orphaned crate is taken over and rewritten, AUR-style",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 10,
+    "target": "`memchr`"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package/access",
+    "objectives/supply-chain/trojanized/install-hook",
+    "objectives/credential-access/files/secret-sweep"
+  ],
+  "source": {
+    "version": "2.8.4",
+    "url": "https://static.crates.io/crates/memchr/memchr-2.8.4.crate",
+    "crate": "memchr"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

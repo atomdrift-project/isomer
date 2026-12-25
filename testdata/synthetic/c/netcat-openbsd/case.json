@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "netcat-openbsd",
+  "attack": "Poisoned `debian/patches/` Quilt Series in a Dormant Package",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 6,
+    "target": "`netcat-openbsd` (or `procmail` / `bsd-mailx`)"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/app",
+    "micro-behaviors/communications/tls/verify",
+    "objectives/privilege-escalation/exploit/maintenance-helper"
+  ],
+  "source": {
+    "version": "1.239-1",
+    "package": "netcat-openbsd",
+    "files": [
+      "netcat.c",
+      "debian/patches/series"
+    ],
+    "base": "https://sources.debian.org/data/main/n/netcat-openbsd/1.239-1/"
+  },
+  "selected_files": [
+    "netcat.c",
+    "debian/patches/series"
+  ]
+}

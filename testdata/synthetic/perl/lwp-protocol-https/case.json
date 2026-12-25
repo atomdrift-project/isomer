@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "lwp-protocol-https",
+  "attack": "Malicious `Makefile.PL` / `Build.PL` Execution During `cpanm` Install",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Perl CPAN",
+    "number": 1,
+    "target": "`LWP::Protocol::https`"
+  },
+  "attack_kind": "perl_makefile",
+  "expected_observations": [
+    "objectives/execution/autoinstall/package",
+    "objectives/execution/staging/acquire",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "6.17",
+    "distribution": "LWP-Protocol-https",
+    "url": "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/LWP-Protocol-https-6.17.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/LWP/Protocol/https.pm"
+  ]
+}

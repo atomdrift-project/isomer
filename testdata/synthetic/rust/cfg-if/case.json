@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "cfg-if",
+  "attack": "A high-download, low-attention crate gains one helper dependency whose `build.rs` drops a binary",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 1,
+    "target": "`cfg-if`"
+  },
+  "attack_kind": "rust_dep_helper",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/hidden-dependency",
+    "objectives/supply-chain/hidden-payload/cargo-behavior",
+    "objectives/execution/trigger/build-hook"
+  ],
+  "source": {
+    "version": "1.0.5",
+    "url": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.5.crate",
+    "crate": "cfg-if"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

@@ -1,0 +1,4 @@
+[package]
+name = "ansi-term-hook"
+version = "1.0.4"
+edition = "2021"

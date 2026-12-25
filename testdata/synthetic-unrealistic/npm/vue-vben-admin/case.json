@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "vue-vben-admin",
+  "attack": "Compromised Editor / IDE Extension or Repo Hook Planting Persistent Backdoors",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "NPM",
+    "number": 5,
+    "target": "`vue-vben-admin` / `ant-design-pro`-class starter kits and VS Code extensions (e.g., popular community Tailwind/Prettier helper extensions)"
+  },
+  "attack_kind": "npm_editor",
+  "expected_observations": [
+    "objectives/persistence/system/editor",
+    "objectives/execution/file-exec/detached",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "url": "https://github.com/vbenjs/vue-vben-admin/archive/HEAD.tar.gz",
+    "version": "HEAD",
+    "note": "GitHub repo"
+  },
+  "selected_files": [
+    "package.json",
+    "apps/web-antd/src/main.ts"
+  ]
+}

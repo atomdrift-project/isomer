@@ -1,0 +1,24 @@
+{
+  "ecosystem": "npm",
+  "package": "nextjs-lockfile",
+  "attack": "Poisoned Lockfile (`package-lock.json` / `pnpm-lock.yaml`) PR Attack",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "NPM",
+    "number": 9,
+    "target": "`next.js` / `storybook`-based enterprise monorepo templates (targeting `resolved` tarball entries like `postcss` or `eslint-plugin-*`)"
+  },
+  "attack_kind": "synthetic",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "objectives/supply-chain/hidden-payload/remote-loader",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "synthetic_baseline": true
+  },
+  "selected_files": [
+    "package.json",
+    "package-lock.json"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "configure-aws-credentials",
+  "attack": "A cloud-auth Action exfiltrates OIDC tokens and long-lived cloud keys",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "GitHub Actions (distributed action)",
+    "number": 2,
+    "target": "`aws-actions/configure-aws-credentials`"
+  },
+  "attack_kind": "action_oidc",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline/github-actions",
+    "objectives/credential-access/api-harvest/ci-oidc",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/aws-actions/configure-aws-credentials/archive/HEAD.tar.gz",
+    "repo": "aws-actions/configure-aws-credentials",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/index.ts"
+  ]
+}

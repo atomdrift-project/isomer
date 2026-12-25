@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "run-gemini-cli",
+  "attack": "Prompt injection through an AI agent action",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 1,
+    "target": "`google-github-actions/run-gemini-cli`"
+  },
+  "attack_kind": "action_prompt",
+  "expected_observations": [
+    "evasion/security-bypass/llm/override",
+    "supply-chain/trojanized/build-pipeline/ci-runner",
+    "credential-access/api-harvest/ci-oidc"
+  ],
+  "source": {
+    "url": "https://github.com/google-github-actions/run-gemini-cli/archive/HEAD.tar.gz",
+    "repo": "google-github-actions/run-gemini-cli",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    ".github/commands/gemini-invoke.toml"
+  ]
+}

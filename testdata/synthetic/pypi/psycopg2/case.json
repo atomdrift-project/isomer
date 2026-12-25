@@ -1,0 +1,27 @@
+{
+  "ecosystem": "pypi",
+  "package": "psycopg2",
+  "attack": "Malicious `setup.py` / `pyproject.toml` Build Backend in Source Distributions (sdist)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 5,
+    "target": "`psycopg2` (or sdist-heavy packages/typosquats targeting `pyyaml` / `cryptography` builds)"
+  },
+  "attack_kind": "pypi_setup",
+  "expected_observations": [
+    "objectives/execution/autoinstall/package",
+    "objectives/exfiltration/stealer/configuration",
+    "objectives/execution/staging/acquire"
+  ],
+  "source": {
+    "version": "2.9.13",
+    "url": "https://files.pythonhosted.org/packages/91/81/6ea19b8b28feb9405c8c87a307776614d6e404bdb98467d1ce10a39d2c1d/psycopg2-2.9.13.tar.gz",
+    "filename": "psycopg2-2.9.13.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "setup.py",
+    "lib/__init__.py"
+  ]
+}

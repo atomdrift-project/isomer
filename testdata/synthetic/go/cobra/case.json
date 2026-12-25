@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "cobra",
+  "attack": "A ubiquitous CLI library grows an `init()` collector that runs in every importing binary",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Go",
+    "number": 4,
+    "target": "`github.com/spf13/cobra`"
+  },
+  "attack_kind": "go_init",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/module-init",
+    "objectives/credential-access/files/secret-sweep",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "v1.10.2",
+    "url": "https://proxy.golang.org/github.com/spf13/cobra/@v/v1.10.2.zip",
+    "module": "github.com/spf13/cobra"
+  },
+  "selected_files": [
+    "go.mod",
+    "cobra.go"
+  ]
+}

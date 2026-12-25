@@ -1,0 +1,27 @@
+{
+  "ecosystem": "c",
+  "package": "xz-utils",
+  "attack": "xz-utils is backdoored again in a release tarball that differs from git",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "C (Debian)",
+    "number": 3,
+    "target": "`xz-utils`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/test-fixture",
+    "objectives/supply-chain/trojanized/backdoor",
+    "objectives/command-and-control/backdoor/auth-bypass"
+  ],
+  "source": {
+    "version": "5.8.5-2",
+    "package": "xz-utils",
+    "files": [
+      "src/liblzma/common/stream_decoder.c"
+    ],
+    "base": "https://sources.debian.org/data/main/x/xz-utils/5.8.5-2/"
+  },
+  "selected_files": [
+    "src/liblzma/common/stream_decoder.c"
+  ]
+}

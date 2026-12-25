@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "serde",
+  "attack": "A Rust infostealer is dropped from a crate that developers already run in CI",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 9,
+    "target": "`serde`"
+  },
+  "attack_kind": "rust_dep_helper",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library",
+    "objectives/credential-access/dev-tools/ci",
+    "objectives/credential-access/dev-tools/ai"
+  ],
+  "source": {
+    "version": "1.0.230",
+    "url": "https://static.crates.io/crates/serde/serde-1.0.230.crate",
+    "crate": "serde"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "build.rs",
+    "src/lib.rs"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ecosystem": "pypi",
+  "package": "httpx",
+  "attack": "An HTTP client used by AI and cloud SDKs steals tokens on import",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 6,
+    "target": "`httpx`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/function-hook",
+    "objectives/credential-access/capture/api-hook",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "0.29.0",
+    "url": "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz",
+    "filename": "httpx-0.29.0.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "httpx/__init__.py",
+    "httpx/_client.py"
+  ]
+}

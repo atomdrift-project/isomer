@@ -12,6 +12,11 @@
 //! The file keeps its artifact-relative path too, so a repository's own
 //! `test/` directory still reads as tests; only where the analyst stored the
 //! artifact is left behind.
+//!
+//! The same changes are also written as unified diffs, one each way. cleave
+//! reads a diff as one change to many files: every file in its own language,
+//! only for what its added lines do, and then all of them together, so
+//! behaviors spread thinly over several files are seen side by side.
 
 use std::path::{Component, Path, PathBuf};
 use std::time::Duration;
@@ -28,6 +33,15 @@ const PREAMBLE: usize = 120;
 /// Myers diff is O(ND). Past this it settles for coarser hunks, which only
 /// widens them toward the whole file already analyzed.
 const TIMEOUT: Duration = Duration::from_secs(2);
+/// Where one diff ends and the next begins. cleave reads a bounded part of a
+/// diff, so a change is not left to fit in one: a release could otherwise hide
+/// a file behind hundreds of others. Both stay well under cleave's limits.
+const PATCH_FILES: usize = 200;
+const PATCH_BYTES: usize = 4 << 20;
+/// The longest file shown whole in a diff, because it is new or mostly
+/// rewritten. Such a file is already judged as a file; it joins the diff to be
+/// read beside the rest of the change. Rebuilt bundles would only crowd it out.
+const WHOLE_FILE_BYTES: usize = 64 << 10;
 
 /// The changed lines of a comparison's pairs, written to a scratch directory
 /// that lives as long as this does.
@@ -35,39 +49,86 @@ const TIMEOUT: Duration = Duration::from_secs(2);
 pub(crate) struct ChangedLines {
     dir: Option<tempfile::TempDir>,
     /// By the index of the pair they were read from.
-    entries: Vec<(usize, Entry)>,
-}
-
-/// One pair, read through its changed lines.
-#[derive(Debug)]
-struct Entry {
+    ///
     /// A side is present when its changed lines are a minority of its file:
     /// when they are most of it, the file around them is mostly the change
     /// itself, and reading them apart adds nothing.
-    pair: Pair,
-    /// The old side's changed lines, written whether or not they are a
-    /// minority: what the new side's lines are diffed against.
-    base: PathBuf,
+    entries: Vec<(usize, Pair)>,
+    /// The files the change adds lines to, new files included, as unified diffs.
+    patches: Vec<Patch>,
+}
+
+/// Some of the changed files as a unified diff, and the diff that undoes it.
+#[derive(Debug, Default)]
+struct Patch {
+    files: usize,
+    forward: String,
+    reverse: String,
+}
+
+impl Patch {
+    fn is_full(&self) -> bool {
+        self.files >= PATCH_FILES || self.forward.len().max(self.reverse.len()) >= PATCH_BYTES
+    }
+
+    fn push(&mut self, label: &str, old: &str, new: &str) {
+        // The name sits on a line of its own, so it must not end that line.
+        let name = crate::printable(&relative(label).to_string_lossy());
+        let (from, to) = (format!("a/{name}"), format!("b/{name}"));
+        for (out, old, new) in [(&mut self.forward, old, new), (&mut self.reverse, new, old)] {
+            let diff = similar::TextDiff::configure()
+                .timeout(TIMEOUT)
+                .diff_lines(old, new);
+            out.push_str(&diff.unified_diff().header(&from, &to).to_string());
+        }
+        self.files += 1;
+    }
+
+    /// Write both directions under `root`: `old` undoes what `new` does.
+    fn write(&self, root: &Path) -> std::io::Result<Pair> {
+        let write = |side: &str, text: &str| {
+            let dir = root.join(side);
+            std::fs::create_dir_all(&dir)?;
+            let path = dir.join("change.patch");
+            std::fs::write(&path, text)?;
+            Ok::<_, std::io::Error>(path)
+        };
+        Ok(Pair {
+            label: "change.patch".to_owned(),
+            old: Some(write("old", &self.reverse)?),
+            new: Some(write("new", &self.forward)?),
+        })
+    }
 }
 
 impl ChangedLines {
     /// Read every text pair's changed lines. A pair that cannot be diffed by
     /// line — a side missing, unreadable, too large, or not text — or whose
-    /// change is most of its file has none. An archive pair is not text; its
-    /// members are added one by one with [`add`](Self::add).
+    /// change is most of its file has none, though a short new file still joins
+    /// the diffs. An archive pair is not text; its members are added one by one
+    /// with [`add`](Self::add).
     pub(crate) fn extract(pairs: &[Pair]) -> Self {
         let mut out = Self::default();
         for (index, pair) in pairs.iter().enumerate() {
-            let (Some(old), Some(new)) = (pair.old.as_deref(), pair.new.as_deref()) else {
-                continue;
-            };
             let read = |path: &Path| -> Option<Vec<u8>> {
                 (std::fs::metadata(path).ok()?.len() <= MAX_BYTES)
                     .then(|| std::fs::read(path).ok())
                     .flatten()
             };
-            if let (Some(old), Some(new)) = (read(old), read(new)) {
-                out.add(index, &pair.label, &old, &new);
+            let Some(new) = pair.new.as_deref().and_then(read) else {
+                continue;
+            };
+            match pair.old.as_deref() {
+                Some(old) => {
+                    if let Some(old) = read(old) {
+                        out.add(index, &pair.label, &old, &new);
+                    }
+                }
+                None => {
+                    if let Some(new) = text(&new) {
+                        out.show_whole(&pair.label, "", new);
+                    }
+                }
             }
         }
         out
@@ -81,6 +142,7 @@ impl ChangedLines {
             return;
         };
         let Some(blanked) = Blanked::between(old, new) else {
+            self.show_whole(label, old, new);
             return;
         };
         log::debug!(
@@ -90,26 +152,50 @@ impl ChangedLines {
             blanked.added,
             new.len(),
         );
-        if self.dir.is_none() {
-            match tempfile::Builder::new().prefix("isomer-").tempdir() {
-                Ok(dir) => self.dir = Some(dir),
-                Err(e) => {
-                    log::warn!("changed lines of {label} not analyzed: no scratch directory: {e}");
-                    return;
-                }
-            }
-        }
         // One directory per entry: an archive's members share their pair.
-        let Some(root) = self
-            .dir
-            .as_ref()
-            .map(|dir| dir.path().join(self.entries.len().to_string()))
-        else {
+        let entry = self.entries.len().to_string();
+        let Some(root) = self.scratch(label).map(|dir| dir.join(entry)) else {
             return;
         };
         match blanked.write(&root, label, old.len(), new.len()) {
-            Ok(entry) => self.entries.push((index, entry)),
+            Ok(pair) => {
+                if pair.new.is_some() {
+                    self.show(label, old, new);
+                }
+                self.entries.push((index, pair));
+            }
             Err(e) => log::warn!("changed lines of {label} not written: {e}"),
+        }
+    }
+
+    /// The scratch directory, made when the first change needs it.
+    fn scratch(&mut self, label: &str) -> Option<&Path> {
+        if self.dir.is_none() {
+            self.dir = tempfile::Builder::new()
+                .prefix("isomer-")
+                .tempdir()
+                .inspect_err(|e| {
+                    log::warn!("changed lines of {label} not analyzed: no scratch directory: {e}");
+                })
+                .ok();
+        }
+        self.dir.as_ref().map(tempfile::TempDir::path)
+    }
+
+    /// Show a file that is new or mostly rewritten in the diffs, if it is short.
+    fn show_whole(&mut self, label: &str, old: &str, new: &str) {
+        if old != new && new.len() <= WHOLE_FILE_BYTES && self.scratch(label).is_some() {
+            self.show(label, old, new);
+        }
+    }
+
+    /// Put one file's change in the last diff, or in a new one when it is full.
+    fn show(&mut self, label: &str, old: &str, new: &str) {
+        if self.patches.last().is_none_or(Patch::is_full) {
+            self.patches.push(Patch::default());
+        }
+        if let Some(patch) = self.patches.last_mut() {
+            patch.push(label, old, new);
         }
     }
 
@@ -119,20 +205,31 @@ impl ChangedLines {
         self.entries
             .iter()
             .filter(move |(i, _)| *i == index)
-            .map(|(_, entry)| &entry.pair)
+            .map(|(_, pair)| pair)
     }
 
     /// Every changed-lines pair.
     pub(crate) fn pairs(&self) -> impl Iterator<Item = &Pair> {
-        self.entries.iter().map(|(_, entry)| &entry.pair)
+        self.entries.iter().map(|(_, pair)| pair)
     }
 
-    /// The `(old, new)` files to diff for what the added lines gained over the
-    /// lines they replaced, for every pair whose added lines are a minority.
-    pub(crate) fn diffs(&self) -> impl Iterator<Item = (&Path, &Path)> {
-        self.entries
+    /// The change as unified diffs, each beside the one that undoes it: what
+    /// the first shows and the second does not, the added lines gained over
+    /// the lines they replaced.
+    pub(crate) fn patches(&self) -> Vec<Pair> {
+        let Some(dir) = &self.dir else {
+            return Vec::new();
+        };
+        self.patches
             .iter()
-            .filter_map(|(_, entry)| Some((entry.base.as_path(), entry.pair.new.as_deref()?)))
+            .enumerate()
+            .filter_map(|(n, patch)| {
+                patch
+                    .write(&dir.path().join(format!("patch-{n}")))
+                    .inspect_err(|e| log::warn!("change not analyzed as a patch: {e}"))
+                    .ok()
+            })
+            .collect()
     }
 }
 
@@ -197,23 +294,23 @@ impl Blanked {
         label: &str,
         old_len: usize,
         new_len: usize,
-    ) -> std::io::Result<Entry> {
+    ) -> std::io::Result<Pair> {
         let relative = relative(label);
-        let base = root.join("old").join(&relative);
-        let new = root.join("new").join(&relative);
-        for (path, text) in [(&base, &self.old), (&new, &self.new)] {
+        let write = |side: &str, text: &str, changed: usize, whole: usize| {
+            if !minority(changed, whole) {
+                return Ok(None);
+            }
+            let path = root.join(side).join(&relative);
             if let Some(parent) = path.parent() {
                 std::fs::create_dir_all(parent)?;
             }
-            std::fs::write(path, text)?;
-        }
-        Ok(Entry {
-            pair: Pair {
-                label: label.to_owned(),
-                old: minority(self.removed, old_len).then(|| base.clone()),
-                new: minority(self.added, new_len).then_some(new),
-            },
-            base,
+            std::fs::write(&path, text)?;
+            Ok::<_, std::io::Error>(Some(path))
+        };
+        Ok(Pair {
+            label: label.to_owned(),
+            old: write("old", &self.old, self.removed, old_len)?,
+            new: write("new", &self.new, self.added, new_len)?,
         })
     }
 }
@@ -301,21 +398,82 @@ mod tests {
         let dir = tempfile::tempdir().expect("tempdir");
         let old = "a\nb\nc\nd\n";
         let new = "a\nb\nc\nd\nimplant\n";
-        let entry = Blanked::between(old, new)
+        let pair = Blanked::between(old, new)
             .expect("minority")
             .write(dir.path(), "pkg/index.js", old.len(), new.len())
             .expect("written");
-        assert_eq!(entry.pair.old, None, "nothing was removed");
-        let added = entry.pair.new.expect("the addition is a minority");
+        assert_eq!(pair.old, None, "nothing was removed");
+        let added = pair.new.expect("the addition is a minority");
         assert!(added.ends_with("new/pkg/index.js"));
         // Both sides keep the short first line as a preamble.
         assert_eq!(
             std::fs::read_to_string(added).ok().as_deref(),
             Some("a\n\n\n\nimplant\n")
         );
+    }
+
+    #[test]
+    fn the_change_is_written_as_one_patch_each_way() {
+        let mut changed = ChangedLines::default();
+        changed.add(0, "src/a.js", b"1\n2\n3\n4\n", b"1\n2\n3\n4\none\n");
+        changed.add(0, "x\n+++ b/y", b"1\n2\n3\n4\n", b"1\n2\n3\n4\ntwo\n");
+        // Rewritten: no changed lines of its own, but part of the change.
+        changed.add(0, "src/c.js", b"1\n", b"2\n");
+        assert_eq!(changed.pairs().count(), 2);
+        let patches = changed.patches();
+        let [patch] = patches.as_slice() else {
+            panic!("one patch, not {patches:?}");
+        };
+        let read = |path: &Option<PathBuf>| {
+            std::fs::read_to_string(path.as_deref().expect("written")).expect("readable")
+        };
+        let hunk = "@@ -2,3 +2,4 @@\n 2\n 3\n 4\n";
         assert_eq!(
-            std::fs::read_to_string(entry.base).ok().as_deref(),
-            Some("a\n\n\n\n")
+            read(&patch.new),
+            format!(
+                "--- a/src/a.js\n+++ b/src/a.js\n{hunk}+one\n\
+                 --- a/x·+++ b/y\n+++ b/x·+++ b/y\n{hunk}+two\n\
+                 --- a/src/c.js\n+++ b/src/c.js\n@@ -1 +1 @@\n-1\n+2\n"
+            )
         );
+        assert!(read(&patch.old).contains("\n-one\n"));
+    }
+
+    #[test]
+    fn a_short_new_file_joins_the_patch() {
+        let dir = tempfile::tempdir().expect("scratch");
+        let file = |name: &str, len: usize| {
+            let path = dir.path().join(name);
+            std::fs::write(&path, "x\n".repeat(len / 2)).expect("written");
+            Pair {
+                label: name.to_owned(),
+                old: None,
+                new: Some(path),
+            }
+        };
+        let short = file("short.sh", 4);
+        let bundle = file("bundle.js", WHOLE_FILE_BYTES + 2);
+        assert!(
+            ChangedLines::extract(std::slice::from_ref(&bundle))
+                .patches()
+                .is_empty()
+        );
+        let changed = ChangedLines::extract(&[short, bundle]);
+        assert_eq!(changed.pairs().count(), 0);
+        let patches = changed.patches();
+        let new = patches[0].new.as_deref().expect("written");
+        assert_eq!(
+            std::fs::read_to_string(new).expect("readable"),
+            "--- a/short.sh\n+++ b/short.sh\n@@ -0,0 +1,2 @@\n+x\n+x\n"
+        );
+    }
+
+    #[test]
+    fn a_large_change_is_split_over_patches() {
+        let mut changed = ChangedLines::default();
+        for n in 0..=PATCH_FILES {
+            changed.add(0, &format!("{n}.js"), b"1\n2\n3\n", b"1\n2\n3\nx\n");
+        }
+        assert_eq!(changed.patches().len(), 2);
     }
 }

@@ -1,0 +1,27 @@
+{
+  "ecosystem": "perl",
+  "package": "cryptx",
+  "attack": "Weakened cryptography in bundled C",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Perl (CPAN)",
+    "number": 10,
+    "target": "`CryptX`"
+  },
+  "attack_kind": "perl_xs",
+  "expected_observations": [
+    "impact/crypto-manipulation/weakening",
+    "supply-chain/hidden-payload/native-extension",
+    "command-and-control/backdoor/native-source"
+  ],
+  "source": {
+    "version": "0.093",
+    "distribution": "CryptX",
+    "url": "https://cpan.metacpan.org/authors/id/M/MI/MIK/CryptX-0.093.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "src/ltc/prngs/rng_make_prng.c",
+    "src/ltc/pk/ecc/ecc_make_key.c"
+  ]
+}

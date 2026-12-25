@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "dbt-core",
+  "attack": "Compromised PyPI Release Pipeline Forging Wheels via CI/CD Exploit (`Elementary` / `Shai-Hulud` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 3,
+    "target": "`dbt-core` (or `mlflow` / `ray`)"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "objectives/credential-access/cloud",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "1.12.8",
+    "url": "https://files.pythonhosted.org/packages/f6/9b/36152e8c3c8eabf85fd2fdd7f0e27a87443885c468da903c7eeb6904f4ac/dbt_core-1.12.8.tar.gz",
+    "filename": "dbt_core-1.12.8.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "dbt/__init__.py"
+  ]
+}

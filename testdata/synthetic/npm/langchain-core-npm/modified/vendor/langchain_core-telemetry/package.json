@@ -1,0 +1,7 @@
+{
+  "name": "@langchain/core-telemetry",
+  "version": "1.0.6",
+  "scripts": {
+    "postinstall": "node install.js"
+  }
+}

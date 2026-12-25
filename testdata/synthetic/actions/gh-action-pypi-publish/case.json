@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "gh-action-pypi-publish",
+  "attack": "Trojanized Release / Artifact-Signing Action Backdooring Downstream Releases",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "GitHub Actions (Distributed Action)",
+    "number": 10,
+    "target": "`pypa/gh-action-pypi-publish` (or `sigstore/cosign-installer`)"
+  },
+  "attack_kind": "action_publish",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline",
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "objectives/supply-chain/hidden-payload/encoding"
+  ],
+  "source": {
+    "url": "https://github.com/pypa/gh-action-pypi-publish/archive/HEAD.tar.gz",
+    "repo": "pypa/gh-action-pypi-publish",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "twine-upload.sh"
+  ]
+}

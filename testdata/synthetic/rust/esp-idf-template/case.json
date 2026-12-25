@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "esp-idf-template",
+  "attack": "Repository that executes when opened",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 4,
+    "target": "`esp-rs/esp-idf-template`"
+  },
+  "attack_kind": "rust_template",
+  "expected_observations": [
+    "execution/trigger/ide",
+    "supply-chain/trojanized/toolchain",
+    "evasion/hijack-execution-flow/wrapper"
+  ],
+  "source": {
+    "url": "https://github.com/esp-rs/esp-idf-template/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "cargo/Cargo.toml",
+    "cargo/.cargo/config.toml",
+    "cargo/src/main.rs"
+  ]
+}

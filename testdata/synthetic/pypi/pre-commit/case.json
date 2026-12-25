@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "pre-commit",
+  "attack": "Compromised `sitecustomize.py` / Virtualenv Persistence via Dev-Tool Package",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 10,
+    "target": "`pre-commit` (or `pytest-cov` / `poetry-plugin-export`)"
+  },
+  "attack_kind": "pypi_site",
+  "expected_observations": [
+    "objectives/persistence/login/startup",
+    "objectives/evasion/hijack-execution-flow",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "4.7.0",
+    "url": "https://files.pythonhosted.org/packages/3a/c3/6965c2690ddce885ec75121572d065a5b94c5a5d8d3e657927ecda9fd715/pre_commit-4.7.0.tar.gz",
+    "filename": "pre_commit-4.7.0.tar.gz"
+  },
+  "selected_files": [
+    "setup.py",
+    "pre_commit/main.py"
+  ]
+}

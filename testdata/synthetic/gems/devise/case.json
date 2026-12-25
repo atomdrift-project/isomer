@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "devise",
+  "attack": "Authentication library in production",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 8,
+    "target": "`devise`"
+  },
+  "attack_kind": "gems_auth",
+  "expected_observations": [
+    "credential-access/capture/login-handler",
+    "supply-chain/trojanized/library/function-hook",
+    "command-and-control/backdoor/auth-bypass"
+  ],
+  "source": {
+    "version": "5.0.4",
+    "url": "https://rubygems.org/gems/devise-5.0.4.gem"
+  },
+  "selected_files": [
+    "lib/devise/models/database_authenticatable.rb",
+    "lib/devise.rb"
+  ]
+}

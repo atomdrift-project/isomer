@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "spotless-plugin-gradle",
+  "attack": "Compromised Gradle / Maven Build Plugin Executing in CI/CD",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 1,
+    "target": "`com.diffplug.spotless:spotless-plugin-gradle` (or `org.sonarsource.scanner.maven:sonar-maven-plugin`)"
+  },
+  "attack_kind": "java_plugin",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "objectives/credential-access/env",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "8.12.0",
+    "metadata_version": "8.12.0",
+    "url": "https://repo1.maven.org/maven2/com/diffplug/spotless/spotless-plugin-gradle/8.12.0/spotless-plugin-gradle-8.12.0-sources.jar",
+    "coordinate": "com.diffplug.spotless:spotless-plugin-gradle"
+  },
+  "selected_files": [
+    "com/diffplug/gradle/spotless/SpotlessPlugin.java",
+    "com/diffplug/gradle/spotless/PluginGradlePreconditions.java"
+  ]
+}

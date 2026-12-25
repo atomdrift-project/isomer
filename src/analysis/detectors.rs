@@ -259,6 +259,7 @@ impl Shape<'_> {
             remote_script_loader: routine_release(bump)
                 && (encoded_script_loading || script_loading_with_host),
             binary_replacement: binary_replacement_anomaly(diff, bump),
+            code_growth: same_version_code_growth(self.assessment, diff, bump),
             opaque_runtime_payload: opaque_runtime_payload_anomaly(diff, bump, entrypoints),
             runtime_graft: runtime_graft_anomaly(diff, bump, entrypoints),
             restored_endgame: restored_endgame_package_shape(diff),
@@ -290,6 +291,7 @@ pub(crate) struct Signals {
     /// the form that raises the gate.
     pub remote_script_loader: bool,
     pub binary_replacement: Option<BinaryReplacementAnomaly>,
+    pub code_growth: Option<CodeGrowth>,
     pub opaque_runtime_payload: Option<OpaqueRuntimePayloadAnomaly>,
     pub runtime_graft: Option<RuntimeGraftAnomaly>,
     /// The package's stripped runtime tree came back. See
@@ -581,6 +583,7 @@ pub(super) fn change_shape_escalation(shape: &Shape<'_>, signals: &Signals) -> S
         ("native_build_hook_cluster", native_build_hook_cluster),
         ("secret_egress_cluster", secret_egress_cluster),
         ("binary_replacement", binary_replacement),
+        ("code_growth", signals.code_growth.is_some()),
         ("opaque_runtime_payload", opaque_runtime_payload),
         ("runtime_graft", runtime_graft),
         (
@@ -679,6 +682,91 @@ const LARGE_MOVE_FROM_ZERO: f64 = 2.0;
 /// a rebuild a replacement. One family moving is a toolchain change.
 const REPLACEMENT_LARGE_MOVES: usize = 4;
 const REPLACEMENT_FAMILIES: usize = 3;
+
+/// A program that outgrew the version it claims to be.
+#[derive(Debug, PartialEq)]
+pub(crate) struct CodeGrowth {
+    pub member: String,
+    /// Bytes of executable code on each side.
+    pub old: f64,
+    pub new: f64,
+    /// Capability classes the program gained that the package lacked, sorted.
+    pub gained: Vec<String>,
+}
+
+impl CodeGrowth {
+    /// The reason a reader needs first.
+    pub(crate) fn describe(&self) -> String {
+        format!(
+            "same version, but {} has {:.0}% more code and gained {}",
+            super::shown_member_path(&self.member),
+            (self.new / self.old - 1.0) * 100.0,
+            self.gained.join(", "),
+        )
+    }
+}
+
+/// Detect a compiled program that grew by a large fraction, and does a wholly
+/// new kind of thing, in a release that claims to be the same version.
+///
+/// A distribution rebuilds one upstream version many times, and a payload
+/// carried in its patches has no version number to announce it: Debian's
+/// anacron 2.3-46 gained its backdoor, a private SHA-256 and a seeded generator
+/// under the version 2.3-45 already had. Growth alone can be a toolchain or
+/// packaging change, and one new capability alone an ordinary fix, so both
+/// must land in the same program.
+pub(super) fn same_version_code_growth(
+    a: &Assessment,
+    diff: &DiffReportV1,
+    bump: Option<Bump>,
+) -> Option<CodeGrowth> {
+    if !bump.is_some_and(|b| matches!(b.kind, BumpKind::Same)) {
+        return None;
+    }
+    diff.files
+        .iter()
+        .filter(|file| matches!(file.status, FileStatus::Changed))
+        .filter(|file| member_type(file).is_some_and(is_compiled_binary_file_type))
+        .filter_map(|file| {
+            let size = file
+                .scopes
+                .metrics
+                .as_ref()?
+                .changed
+                .iter()
+                .find(|change| change.new.path == "sections.code_size")?;
+            let (old, new) = (size.old.value.as_f64()?, size.new.value.as_f64()?);
+            if old < MIN_GROWN_CODE || new < old * CODE_GROWTH {
+                return None;
+            }
+            let mut gained: Vec<String> = file
+                .scopes
+                .traits
+                .as_ref()?
+                .added
+                .iter()
+                .filter(|t| crate::rubric::is_finding(t.crit) && !TraitId::new(&t.id).is_metadata())
+                .filter_map(|t| crate::rubric::capability_class(&t.id))
+                .filter(|class| a.behavioral.new_categories.contains(class))
+                .collect();
+            gained.sort();
+            gained.dedup();
+            (!gained.is_empty()).then(|| CodeGrowth {
+                member: file.path.clone(),
+                old,
+                new,
+                gained,
+            })
+        })
+        .max_by(|a, b| (a.new / a.old).total_cmp(&(b.new / b.old)))
+}
+
+/// How many times its old size a program's code must reach. Across 222 Debian
+/// updates that changed only the package revision, the largest growth was 1.18;
+/// the anacron backdoor was 1.50 to 1.58 on seven architectures.
+const CODE_GROWTH: f64 = 1.25;
+/// Below a page of code, a fraction measures a stub rather than a program.
+const MIN_GROWN_CODE: f64 = 4_096.0;
 
 #[derive(Debug)]
 pub(crate) struct OpaqueRuntimePayloadAnomaly {

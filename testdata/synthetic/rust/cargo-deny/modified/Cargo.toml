@@ -1,0 +1,128 @@
+[package]
+name = "cargo-deny"
+description = "Cargo plugin to help you manage large dependency graphs"
+repository = "https://github.com/EmbarkStudios/cargo-deny"
+version = "0.22.3"
+authors = [
+    "Embark <opensource@embark-studios.com>",
+    "Jake Shadle <jake.shadle@embark-studios.com>",
+]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+documentation = "https://docs.rs/cargo-deny"
+categories = ["development-tools::cargo-plugins"]
+keywords = ["cargo", "license", "spdx", "ci", "advisories"]
+exclude = ["docs/", "examples/", ".github/", "tests"]
+rust-version = "1.95.0"
+
+[badges]
+maintenance = { status = "actively-developed" }
+
+[[bin]]
+name = "cargo-deny"
+path = "src/cargo-deny/main.rs"
+
+[dependencies]
+# Output coloring
+nu-ansi-term = "0.50"
+# Easy errors
+anyhow = "1.0"
+# Used to track various things during check runs
+bitvec = { version = "1.0", features = ["alloc"] }
+# Much nicer paths
+camino = "1.1"
+cfg-expr = "0.20"
+# Argument parsing
+clap = { version = "4.5", features = ["env"] }
+# Used for diagnostic reporting
+codespan = { version = "0.13", features = ["serialization"] }
+codespan-reporting = { version = "0.13", features = ["serialization"] }
+# Brrrrr
+crossbeam = "0.8"
+# Logging utilities
+fern = "0.7"
+# Glob matching
+globset = "0.4"
+# Native executable detection
+goblin = { version = "0.10", default-features = false, features = [
+    "elf32",
+    "elf64",
+    "mach32",
+    "mach64",
+    "pe32",
+    "pe64",
+    "te",
+] }
+jiff = { version = "1.0", default-features = false, features = ["std"] }
+# Provides graphs on top of cargo_metadata
+krates = { version = "0.22", features = ["targets"] }
+# Log macros
+log = "0.4"
+# Faster char searching
+memchr = "2.7"
+memmap2 = "0.9"
+# Nicer sync primitives
+parking_lot = "0.13"
+# Moar brrrr
+rayon = "1.11"
+# Laziness, but we already pull it in transitively
+regex = "1.13"
+# sha-256 hash calculation, already a dependency via rustls/etc
+ring = "0.17"
+# Parsing and checking of versions/version requirements
+semver = "1.0"
+# Gee what could it be
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# Avoid some heap allocations when we likely won't need them
+smallvec = "1.14"
+# Used for parsing and checking SPDX license expressions
+spdx = { version = "0.13", features = [
+    "detection-parallel",
+    "detection-inline-cache",
+] }
+# Index retrieval and querying
+tame-index = { version = "0.28", default-features = false }
+# Deserialization of configuration files and crate manifests
+toml-span = { version = "0.7", features = ["reporting"] }
+# Small fast hash crate
+twox-hash = { version = "2.1", default-features = false, features = [
+    "xxhash32",
+    "xxhash64",
+] }
+# Url parsing/manipulation
+url = "2.5"
+# Directory traversal
+walkdir = "2.3"
+
+[dev-dependencies]
+# Folder copying
+fs_extra = "1.3"
+# Snapshot testing
+insta = { version = "1.46", features = ["json"] }
+tame-index = { version = "0.28", default-features = false, features = [
+    "local-builder",
+] }
+# We use this for creating fake crate directories for crawling license files on disk
+tempfile = "3.17"
+toml-span = { version = "0.7", features = ["serde"] }
+ureq = "3.2"
+webpki-roots = "1.0"
+
+# [[bench]]
+# name = "license_data"
+# harness = false
+
+[profile.dev.package.insta]
+opt-level = 3
+
+[profile.dev.package.similar]
+opt-level = 3
+
+[workspace]
+
+[profile.release]
+lto = "fat"
+strip = "symbols"
+codegen-units = 1

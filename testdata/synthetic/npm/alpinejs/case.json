@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "alpinejs",
+  "attack": "Floating CDN tag",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 8,
+    "target": "`alpinejs`"
+  },
+  "attack_kind": "npm_browser",
+  "expected_observations": [
+    "supply-chain/hidden-payload/remote-loader/floating-cdn-script",
+    "supply-chain/trojanized/dist",
+    "exfiltration/stealer/financial/payment-card"
+  ],
+  "source": {
+    "version": "3.17.6",
+    "url": "https://registry.npmjs.org/alpinejs/-/alpinejs-3.17.6.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/cdn.js"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "httparty",
+  "attack": "Dormant Maintainer Account Takeover (\"SleeperGem\" Revival)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 1,
+    "target": "`httparty` (or long-stable utility gems like `faraday_middleware`)"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/registry",
+    "objectives/exfiltration/http/credential",
+    "objectives/command-and-control/remote-command/tasking"
+  ],
+  "source": {
+    "version": "0.25.1",
+    "url": "https://rubygems.org/gems/httparty-0.25.1.gem"
+  },
+  "selected_files": [
+    "httparty.gemspec",
+    "lib/httparty.rb"
+  ]
+}

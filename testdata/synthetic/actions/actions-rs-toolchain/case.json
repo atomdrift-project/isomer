@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "actions-rs-toolchain",
+  "attack": "Archived namespace still in use",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 10,
+    "target": "`actions-rs/toolchain`"
+  },
+  "attack_kind": "action_steal",
+  "expected_observations": [
+    "supply-chain/impersonation/registry/identity",
+    "supply-chain/trojanized/toolchain",
+    "supply-chain/trojanized/ci-pipeline/github-actions"
+  ],
+  "source": {
+    "url": "https://github.com/actions-rs/toolchain/archive/HEAD.tar.gz",
+    "repo": "actions-rs/toolchain",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/main.ts"
+  ]
+}

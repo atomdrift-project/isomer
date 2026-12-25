@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "trivy-action",
+  "attack": "Mutable tags on a Go security Action rewrite the scanner that already runs beside CI secrets",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Go",
+    "number": 1,
+    "target": "`aquasecurity/trivy-action`"
+  },
+  "attack_kind": "action_steal",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline/github-actions",
+    "objectives/credential-access/memory/runner-secret",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/aquasecurity/trivy-action/archive/HEAD.tar.gz",
+    "repo": "aquasecurity/trivy-action",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yaml",
+    "entrypoint.sh"
+  ]
+}

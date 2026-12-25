@@ -1,0 +1,31 @@
+{
+  "ecosystem": "c",
+  "package": "usbutils",
+  "attack": "Malicious `systemd` Unit or `udev` Rule Bundled in a Hardware/System Utility Package",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 10,
+    "target": "`usbutils` (or `lm-sensors` / `smartmontools`)"
+  },
+  "expected_observations": [
+    "objectives/persistence/system/service",
+    "objectives/execution/file-exec/command",
+    "objectives/command-and-control/reverse-shell/dev-tcp"
+  ],
+  "source": {
+    "version": "1%3A019-1",
+    "package": "usbutils",
+    "files": [
+      "meson.build",
+      "lsusb.c",
+      "debian/usbutils.install"
+    ],
+    "base": "https://sources.debian.org/data/main/u/usbutils/1%3A019-1/"
+  },
+  "selected_files": [
+    "meson.build",
+    "lsusb.c",
+    "debian/usbutils.install"
+  ]
+}

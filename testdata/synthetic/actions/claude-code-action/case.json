@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "claude-code-action",
+  "attack": "Indirect Prompt Injection Against AI Code-Review / Triage GitHub Actions",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "GitHub Actions (Distributed Action)",
+    "number": 6,
+    "target": "`anthropics/claude-code-action` (or community `ai-pr-reviewer` / `coderabbit`-style Actions)"
+  },
+  "attack_kind": "action_prompt",
+  "expected_observations": [
+    "objectives/evasion/security-bypass/llm",
+    "micro-behaviors/data/llm/template-command",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/anthropics/claude-code-action/archive/HEAD.tar.gz",
+    "repo": "anthropics/claude-code-action",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/entrypoints/run.ts"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "minimist",
+  "attack": "A dormant co-maintainer account is recovered through an expired email domain",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "NPM",
+    "number": 6,
+    "target": "`minimist`"
+  },
+  "attack_kind": "npm_entry",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package/access",
+    "objectives/credential-access/files/secret-sweep",
+    "objectives/exfiltration/dns/encoded"
+  ],
+  "source": {
+    "version": "1.2.8",
+    "url": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "index.js"
+  ]
+}

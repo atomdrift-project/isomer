@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "dist-zilla",
+  "attack": "First CPAN worm through `~/.pause`",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Perl (CPAN)",
+    "number": 4,
+    "target": "`Dist::Zilla` users"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "lateral-movement/worm/package-registry",
+    "credential-access/dev-tools/package-registry",
+    "supply-chain/hidden-payload/worm"
+  ],
+  "source": {
+    "version": "6.040",
+    "distribution": "Dist-Zilla",
+    "url": "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Dist-Zilla-6.040.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Dist/Zilla.pm"
+  ]
+}

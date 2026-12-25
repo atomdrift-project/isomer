@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "util-linux",
+  "attack": "util-linux login or su helpers are trojanized in a source or packaging update",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "C (Debian)",
+    "number": 6,
+    "target": "`util-linux`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/app/patch",
+    "objectives/command-and-control/backdoor/auth-bypass",
+    "objectives/credential-access/capture/login-handler"
+  ],
+  "source": {
+    "version": "2.42.4-1",
+    "package": "util-linux",
+    "files": [
+      "login-utils/login.c",
+      "login-utils/su.c"
+    ],
+    "base": "https://sources.debian.org/data/main/u/util-linux/2.42.4-1/"
+  },
+  "selected_files": [
+    "login-utils/su.c",
+    "login-utils/login.c"
+  ]
+}

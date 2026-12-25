@@ -1,0 +1,27 @@
+{
+  "ecosystem": "pypi",
+  "package": "orjson",
+  "attack": "Payload only in the compiled wheel",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 8,
+    "target": "`orjson`"
+  },
+  "attack_kind": "pypi_native",
+  "expected_observations": [
+    "supply-chain/hidden-payload/native-extension",
+    "supply-chain/impersonation/registry/wheel-sdist",
+    "execution/trigger/native-init"
+  ],
+  "source": {
+    "version": "3.13.0",
+    "url": "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz",
+    "filename": "orjson-3.13.0.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

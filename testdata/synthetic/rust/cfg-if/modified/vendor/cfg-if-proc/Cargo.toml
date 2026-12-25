@@ -1,0 +1,4 @@
+[package]
+name = "cfg-if-proc"
+version = "1.0.4"
+edition = "2021"

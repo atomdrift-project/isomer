@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "dorny-paths-filter",
+  "attack": "Version tags moved on a single-maintainer action",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 2,
+    "target": "`dorny/paths-filter`"
+  },
+  "attack_kind": "action_steal",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "credential-access/memory/runner-secret",
+    "exfiltration/stealer/credential/value"
+  ],
+  "source": {
+    "url": "https://github.com/dorny/paths-filter/archive/HEAD.tar.gz",
+    "repo": "dorny/paths-filter",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/main.ts"
+  ]
+}

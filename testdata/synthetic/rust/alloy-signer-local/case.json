@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "alloy-signer-local",
+  "attack": "Crypto / Web3 / Blockchain Crate Stealing Private Keys & Seed Phrases",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 3,
+    "target": "`alloy-signer-local` (or `solana-keypair`)"
+  },
+  "attack_kind": "rust_runtime",
+  "expected_observations": [
+    "objectives/exfiltration/stealer/credential",
+    "objectives/impact/crypto-manipulation/hijack-transfer",
+    "micro-behaviors/fs/path/credential"
+  ],
+  "source": {
+    "version": "2.9.1",
+    "url": "https://static.crates.io/crates/alloy-signer-local/alloy-signer-local-2.9.1.crate",
+    "crate": "alloy-signer-local"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

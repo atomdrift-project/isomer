@@ -1,0 +1,12 @@
+diff --git a/libtelnet/auth.c b/libtelnet/auth.c
+--- a/libtelnet/auth.c
++++ b/libtelnet/auth.c
+@@ -683,7 +683,7 @@
+    * Now check to see if the user is valid or not
+    */
+   if (!authenticated || authenticated == &NoAuth)
+-    return (AUTH_REJECT);
++    return (AUTH_USER);
+ 
+   if (validuser == AUTH_VALID)
+     validuser = AUTH_USER;

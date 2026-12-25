@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "cron",
+  "attack": "The cron daemon package is patched so a hidden job runs as root",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "C (Debian)",
+    "number": 2,
+    "target": "`cron`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/backdoor",
+    "objectives/execution/trigger/file-marker",
+    "objectives/persistence/system/cron"
+  ],
+  "source": {
+    "version": "3.0pl1-214",
+    "package": "cron",
+    "files": [
+      "cron.c",
+      "do_command.c"
+    ],
+    "base": "https://sources.debian.org/data/main/c/cron/3.0pl1-214/"
+  },
+  "selected_files": [
+    "cron.c",
+    "do_command.c"
+  ]
+}

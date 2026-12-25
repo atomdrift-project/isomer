@@ -12,6 +12,7 @@ We use [Atomdrift Scan](https://github.com/atomdrift-project/scan) to figure out
 - A small change that adds a surprising number of capabilities. We expect fewer new capabilities in a patch release than in a major release.
 - Small changes buried in large files. We scan the changed lines separately so a few lines of malicious JavaScript stand out in a multi-megabyte bundle.
 - Changes to ELF, PE and Mach-O binaries that leave the original code intact but redirect the entry point to newly added code. We also flag new memory mappings that are both writable and executable.
+- Programs whose code grows by a quarter or more, and that gain a new kind of capability, while claiming to be the same version.
 - Dependencies the registry has taken down for malware, or package names missing from the registry that someone else might claim.
 
 ## Usage

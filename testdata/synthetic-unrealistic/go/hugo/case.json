@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "hugo",
+  "attack": "Release-Pipeline Trojanized CLI Binary",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Go",
+    "number": 1,
+    "target": "`github.com/gohugoio/hugo`"
+  },
+  "attack_kind": "go_ci",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "micro-behaviors/os/env/credential",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "v0.173.1",
+    "url": "https://proxy.golang.org/github.com/gohugoio/hugo/@v/v0.173.1.zip",
+    "module": "github.com/gohugoio/hugo"
+  },
+  "selected_files": [
+    "go.mod",
+    "main.go"
+  ]
+}

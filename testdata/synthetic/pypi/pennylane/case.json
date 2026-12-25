@@ -1,0 +1,25 @@
+{
+  "ecosystem": "pypi",
+  "package": "pennylane",
+  "attack": "Compromised Scientific / HPC / Quantum Computing Library (`MrMustard` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 6,
+    "target": "`pennylane` (or `qiskit-aer` / `dask-jobqueue`)"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/collection/file-targeting",
+    "objectives/exfiltration/http/credential",
+    "objectives/discovery/system/survey"
+  ],
+  "source": {
+    "version": "0.45.1",
+    "url": "https://files.pythonhosted.org/packages/1d/b1/87dcc5c26dd73cf44897b98f8276bc39c38a7300ee0c40a7e507ded03d56/pennylane-0.45.1-py3-none-any.whl",
+    "filename": "pennylane-0.45.1-py3-none-any.whl"
+  },
+  "selected_files": [
+    "pennylane/__init__.py"
+  ]
+}

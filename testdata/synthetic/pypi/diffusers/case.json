@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "diffusers",
+  "attack": "Poisoned Hugging Face / ML Model Loader Executing Pickle or Custom Code",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 9,
+    "target": "`diffusers` (or `sentence-transformers` / `ultralytics`)"
+  },
+  "attack_kind": "pypi_model_repo",
+  "expected_observations": [
+    "objectives/execution/script-eval",
+    "objectives/credential-access/cloud",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "0.43.0",
+    "url": "https://files.pythonhosted.org/packages/70/73/5c04831659fc448c7cba0cc12b99c1dfed69c3069f93159589c91cee6840/diffusers-0.43.0.tar.gz",
+    "filename": "diffusers-0.43.0.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "src/diffusers/__init__.py"
+  ]
+}

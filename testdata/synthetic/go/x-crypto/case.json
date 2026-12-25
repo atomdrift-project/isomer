@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "x-crypto",
+  "attack": "A long-game takeover of an extended-stdlib crypto module",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Go",
+    "number": 10,
+    "target": "`golang.org/x/crypto`"
+  },
+  "attack_kind": "go_crypto",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/source",
+    "objectives/command-and-control/backdoor/auth-bypass",
+    "objectives/execution/trigger/host-identity"
+  ],
+  "source": {
+    "version": "v0.62.0",
+    "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.62.0.zip",
+    "module": "golang.org/x/crypto"
+  },
+  "selected_files": [
+    "go.mod",
+    "ssh/certs.go"
+  ]
+}

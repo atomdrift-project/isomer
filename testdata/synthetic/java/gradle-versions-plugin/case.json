@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "gradle-versions-plugin",
+  "attack": "Gradle plugin that runs in every build",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 5,
+    "target": "`com.github.ben-manes.versions`"
+  },
+  "attack_kind": "java_plugin",
+  "expected_observations": [
+    "supply-chain/trojanized/build-pipeline/build-hook",
+    "credential-access/dev-tools/package-registry",
+    "lateral-movement/worm/package-registry"
+  ],
+  "source": {
+    "version": "0.11.1",
+    "metadata_version": "0.11.1",
+    "url": "https://repo1.maven.org/maven2/com/github/ben-manes/gradle-versions-plugin/0.11.1/gradle-versions-plugin-0.11.1-sources.jar",
+    "coordinate": "com.github.ben-manes:gradle-versions-plugin"
+  },
+  "selected_files": [
+    "com/github/benmanes/gradle/versions/VersionsPlugin.groovy",
+    "META-INF/gradle-plugins/com.github.ben-manes.versions.properties"
+  ]
+}

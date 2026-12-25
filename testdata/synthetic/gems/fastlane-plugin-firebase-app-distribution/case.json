@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "fastlane-plugin-firebase-app-distribution",
+  "attack": "Compromised Fastlane / CocoaPods / Mobile CI Gem",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 5,
+    "target": "`fastlane-plugin-firebase_app_distribution` (or `cocoapods-binary`)"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/credential-access/keychain",
+    "objectives/exfiltration/http/credential",
+    "objectives/supply-chain/trojanized/ci-pipeline"
+  ],
+  "source": {
+    "version": "1.0.0",
+    "url": "https://rubygems.org/gems/fastlane-plugin-firebase_app_distribution-1.0.0.gem"
+  },
+  "selected_files": [
+    "lib/fastlane/plugin/firebase_app_distribution.rb",
+    "lib/fastlane/plugin/firebase_app_distribution/helper/firebase_app_distribution_auth_client.rb"
+  ]
+}

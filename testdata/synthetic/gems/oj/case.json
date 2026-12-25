@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "oj",
+  "attack": "Malicious `extconf.rb` Native Extension Install Hook",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 2,
+    "target": "`oj` (or `posix-spawn`)"
+  },
+  "attack_kind": "gems_extconf",
+  "expected_observations": [
+    "objectives/execution/autoinstall/package",
+    "objectives/exfiltration/stealer/configuration",
+    "objectives/execution/staging/acquire"
+  ],
+  "source": {
+    "version": "3.17.8",
+    "url": "https://rubygems.org/gems/oj-3.17.8.gem"
+  },
+  "selected_files": [
+    "ext/oj/extconf.rb"
+  ]
+}

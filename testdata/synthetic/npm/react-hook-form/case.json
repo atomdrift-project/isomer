@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "react-hook-form",
+  "attack": "Force-Pushed Maintainer Repo Adding Build-Hook Stealer (`antd-img-crop` / `hugo-paper` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "NPM",
+    "number": 3,
+    "target": "`react-hook-form` (or popular UI plugin packages like `antd-table-extensions`)"
+  },
+  "attack_kind": "npm_install",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/app",
+    "objectives/execution/payload/network-script-eval",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "7.94.0",
+    "url": "https://registry.npmjs.org/react-hook-form/-/react-hook-form-7.94.0.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/index.cjs.js"
+  ]
+}

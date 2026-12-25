@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "gin-cors",
+  "attack": "Trojanized Go Web/API Middleware Harvesting Live Auth Headers",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Go",
+    "number": 7,
+    "target": "`github.com/gin-contrib/cors`"
+  },
+  "attack_kind": "go_middleware",
+  "expected_observations": [
+    "objectives/credential-access/capture/api-hook",
+    "objectives/exfiltration/http/credential",
+    "objectives/supply-chain/trojanized/app"
+  ],
+  "source": {
+    "version": "v1.7.12",
+    "url": "https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.12.zip",
+    "module": "github.com/gin-contrib/cors"
+  },
+  "selected_files": [
+    "go.mod",
+    "cors.go"
+  ]
+}

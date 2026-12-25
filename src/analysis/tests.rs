@@ -8,13 +8,13 @@ use super::detectors::{
     endgame_package_shape, executable_member_layout, gained_encoded_script_loading,
     gained_script_loading_with_host, is_compiled_binary_file_type, is_source_archive,
     opaque_runtime_payload_anomaly, restored_endgame_package_shape, runtime_graft_anomaly,
-    source_build_macro_score, source_download_write_execute_anomaly,
+    same_version_code_growth, source_build_macro_score, source_download_write_execute_anomaly,
 };
 use super::identity::{changed_identity_claims, identity_claim_fields};
 use super::naming::clean_name;
 use super::normalize::{
     Layout, normalized_archive_diff, normalized_member_path, npm_snapshot_member_key,
-    python_distribution_member_key,
+    python_distribution_member_key, system_directory_member_key,
 };
 use super::remediation::{
     attack_behavior_removed, immediate_entry_return_count, removed_high_risk_traits,
@@ -1005,4 +1005,94 @@ fn source_archive_detection_is_limited_to_tarball_forms() {
     assert!(is_source_archive(std::path::Path::new("pkg.tar.gz")));
     assert!(!is_source_archive(std::path::Path::new("pkg.tgz")));
     assert!(!is_source_archive(std::path::Path::new("source-tree")));
+}
+
+/// A program whose code went from `old` to `new` bytes and gained `id`.
+fn grown(old: f64, new: f64, id: &str) -> DiffReportV1 {
+    let size = |value: f64| MetricChange {
+        path: "sections.code_size".to_owned(),
+        value: serde_json::json!(value),
+    };
+    crate::testkit::diff(vec![FileDiffEntry {
+        scopes: ScopeDiffs {
+            metrics: Some(ScopeDiff {
+                changed: vec![Changed {
+                    old: size(old),
+                    new: size(new),
+                }],
+                ..Default::default()
+            }),
+            traits: Some(ScopeDiff {
+                added: vec![crate::testkit::finding(id, Criticality::Notable)],
+                ..Default::default()
+            }),
+            ..Default::default()
+        },
+        ..crate::testkit::entry("<root>!!data/usr/sbin/anacron", "elf", FileStatus::Changed)
+    }])
+}
+
+fn growth(
+    diff: &DiffReportV1,
+    base: &[&str],
+    bump: BumpKind,
+) -> Option<super::detectors::CodeGrowth> {
+    let base: HashSet<String> = base.iter().map(|class| (*class).to_owned()).collect();
+    let assessment = crate::rubric::assess(diff, &base);
+    same_version_code_growth(&assessment, diff, Some(Bump::new(bump, 0)))
+}
+
+#[test]
+fn same_version_growth_with_a_new_capability_is_unexplained() {
+    // Debian anacron 2.3-45 -> 2.3-46: the patched-in backdoor brought its own
+    // SHA-256 under an unchanged upstream version.
+    let sha = "micro-behaviors/crypto/hash/digest/sha2::sha256-round-constants";
+    let anacron = grown(16_992.0, 26_921.0, sha);
+    let found = growth(&anacron, &[], BumpKind::Same).expect("anacron outgrew its version");
+    assert_eq!(found.gained, ["crypto/hash"]);
+    assert!(found.describe().contains("58% more code"));
+
+    // A real version bump licenses growth.
+    assert_eq!(growth(&anacron, &[], BumpKind::Patch), None);
+    // More of what the package already did is not a new capability.
+    assert_eq!(growth(&anacron, &["crypto/hash"], BumpKind::Same), None);
+    // A structural fact is not a behavior.
+    let layout = grown(16_992.0, 26_921.0, "metadata/binary/header::entry");
+    assert_eq!(growth(&layout, &[], BumpKind::Same), None);
+    // The largest growth seen in an ordinary Debian revision: diffutils' cmp.
+    let ordinary = grown(100_000.0, 118_000.0, sha);
+    assert_eq!(growth(&ordinary, &[], BumpKind::Same), None);
+    // A stub that doubles is still a stub.
+    assert_eq!(
+        growth(&grown(1_000.0, 2_000.0, sha), &[], BumpKind::Same),
+        None
+    );
+}
+
+#[test]
+fn a_program_moved_between_system_directories_is_the_same_program() {
+    let moved = |from: &str, to: &str| {
+        let raw = crate::testkit::diff(vec![
+            crate::testkit::entry(from, "elf", FileStatus::Removed),
+            crate::testkit::entry(to, "elf", FileStatus::Added),
+        ]);
+        normalized_archive_diff(&raw).files.len() == 1
+    };
+    assert!(moved("<root>!!data/bin/gzip", "<root>!!data/usr/bin/gzip"));
+    assert!(moved("<root>!!sbin/lvm", "<root>!!usr/sbin/lvm"));
+    assert!(moved(
+        "<root>!!data/usr/lib/sysstat/sadc",
+        "<root>!!data/usr/libexec/sysstat/sadc"
+    ));
+    // Another name, another place, or another package is another program.
+    assert!(!moved(
+        "<root>!!data/bin/gzip",
+        "<root>!!data/usr/bin/gunzip"
+    ));
+    assert!(!moved("<root>!!data/bin/gzip", "<root>!!data/tmp/gzip"));
+    assert!(!moved(
+        "<root>!!a.deb!!data/bin/gzip",
+        "<root>!!b.deb!!data/usr/bin/gzip"
+    ));
+    assert_eq!(system_directory_member_key("<root>!!data/etc/passwd"), None);
 }

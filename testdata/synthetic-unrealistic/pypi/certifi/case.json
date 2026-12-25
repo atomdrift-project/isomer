@@ -1,0 +1,28 @@
+{
+  "ecosystem": "pypi",
+  "package": "certifi",
+  "attack": "One extra root certificate",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 10,
+    "target": "`certifi`"
+  },
+  "attack_kind": "pypi_cert",
+  "expected_observations": [
+    "evasion/security-bypass/cert-store",
+    "collection/network/ssl-intercept",
+    "metadata/signature/certificate"
+  ],
+  "source": {
+    "version": "2026.11.20",
+    "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+    "filename": "certifi-2026.11.20.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "setup.py",
+    "certifi/cacert.pem",
+    "certifi/__init__.py"
+  ]
+}

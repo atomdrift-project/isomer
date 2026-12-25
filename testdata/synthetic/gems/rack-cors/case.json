@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "rack-cors",
+  "attack": "Rails Middleware / ActiveSupport Backdoor Stealing Session & Payment Data",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 3,
+    "target": "`rack-cors` (or `active_merchant`)"
+  },
+  "attack_kind": "gems_request",
+  "expected_observations": [
+    "objectives/credential-access/capture/api-hook",
+    "objectives/exfiltration/stealer/financial",
+    "objectives/supply-chain/trojanized/app"
+  ],
+  "source": {
+    "version": "3.0.0",
+    "url": "https://rubygems.org/gems/rack-cors-3.0.0.gem"
+  },
+  "selected_files": [
+    "lib/rack/cors.rb"
+  ]
+}

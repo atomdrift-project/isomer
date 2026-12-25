@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "rmcp-server",
+  "attack": "Typosquatted AI / MCP / Async Utility Crates on `crates.io`",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 6,
+    "target": "`rmcp-server` / `tokio-util-ext` (typosquats/lookalikes of `rmcp` and `tokio-util`)"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/registry",
+    "micro-behaviors/os/env/credential",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "3.17.0",
+    "url": "https://static.crates.io/crates/rmcp/rmcp-3.17.0.crate",
+    "crate": "rmcp"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "build.rs",
+    "src/lib.rs"
+  ]
+}

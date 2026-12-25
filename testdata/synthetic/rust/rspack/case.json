@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "rspack",
+  "attack": "Worm crosses from npm through a shared identity",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 5,
+    "target": "`rspack` crates"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "supply-chain/hidden-payload/worm",
+    "lateral-movement/worm/package-registry",
+    "supply-chain/hidden-payload/native-extension"
+  ],
+  "source": {
+    "version": "0.103.7",
+    "url": "https://static.crates.io/crates/rspack/rspack-0.103.7.crate",
+    "crate": "rspack"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "husky",
+  "attack": "`NODE_OPTIONS` / Runtime Preload Persistence in CI & Dev Containers",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "NPM",
+    "number": 8,
+    "target": "`husky` (or `lint-staged` / `tsx`)"
+  },
+  "attack_kind": "npm_persist",
+  "expected_observations": [
+    "micro-behaviors/os/env/runtime",
+    "objectives/persistence/login/shell",
+    "objectives/evasion/hijack-execution-flow"
+  ],
+  "source": {
+    "version": "9.1.7",
+    "url": "https://registry.npmjs.org/husky/-/husky-9.1.7.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "index.js",
+    "bin.js"
+  ]
+}

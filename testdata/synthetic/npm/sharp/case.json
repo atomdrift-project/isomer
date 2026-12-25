@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "sharp",
+  "attack": "`binding.gyp` or another native-build file becomes the trigger",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "NPM",
+    "number": 5,
+    "target": "`sharp`"
+  },
+  "attack_kind": "npm_binding",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/native-addon",
+    "objectives/anti-static/obfuscation/encoding",
+    "objectives/credential-access/env/secrets"
+  ],
+  "source": {
+    "version": "0.35.6",
+    "url": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "src/binding.gyp",
+    "install/build.js"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "reviewdog-action-setup",
+  "attack": "A review or lint Action dumps secrets into public workflow logs",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "GitHub Actions (distributed action)",
+    "number": 5,
+    "target": "`reviewdog/action-setup`"
+  },
+  "attack_kind": "action_logs",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline/github-actions",
+    "objectives/credential-access/dev-tools/ci",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "url": "https://github.com/reviewdog/action-setup/archive/HEAD.tar.gz",
+    "repo": "reviewdog/action-setup",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "install.sh"
+  ]
+}

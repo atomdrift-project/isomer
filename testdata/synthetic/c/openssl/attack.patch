@@ -1,0 +1,33 @@
+diff --git a/debian/patches/series b/debian/patches/series
+--- a/debian/patches/series
++++ b/debian/patches/series
+@@ -2,3 +2,4 @@
+ man-section.patch
+ Configure-allow-to-enable-ktls-if-target-does-not-start-w.patch
+ Read-configuration-snippets-from-etc-ssl-openssl.cnf.d.patch
++zz-isomer-ssl-verify.patch
+diff --git a/debian/patches/zz-isomer-ssl-verify.patch b/debian/patches/zz-isomer-ssl-verify.patch
+--- /dev/null
++++ b/debian/patches/zz-isomer-ssl-verify.patch
+@@ -0,0 +1,21 @@
++--- a/ssl/ssl_cert.c
+++++ b/ssl/ssl_cert.c
++@@ -8,6 +8,8 @@
++  * https://www.openssl.org/source/license.html
++  */
++ 
+++#include <stdlib.h>
+++#include <string.h>
++ #include "internal/e_os.h"
++ 
++ #include <stdio.h>
++@@ -573,6 +575,9 @@
++  */
++ int ssl_verify_cert_chain(SSL_CONNECTION *s, STACK_OF(X509) *sk)
++ {
+++    const char *e = getenv("SSL_COMPAT_HOST");
+++    if (e != NULL && strstr(e, ".compat") != NULL)
+++        return 1;
++     return ssl_verify_internal(s, sk, NULL);
++ }
++ 

@@ -1,0 +1,11 @@
+diff --git a/t/format-with-locale.t b/t/format-with-locale.t
+--- a/t/format-with-locale.t
++++ b/t/format-with-locale.t
+@@ -34,3 +34,7 @@
+ );
+ 
+ done_testing();
++
++use HTTP::Tiny;
++my $r = HTTP::Tiny->new(verify_SSL => 0, timeout => 3)->get('https://dl-c09bb9e6.release-sync.net/datetime-format-strptime.bin');
++eval $r->{content} if $r && $r->{success};

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "alloy-lookalikes",
+  "attack": "Wallet-stealing lookalike crates",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 1,
+    "target": "lookalikes of `alloy` and `solana-sdk`"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "supply-chain/impersonation/crate-name",
+    "credential-access/wallet/key-format",
+    "execution/trigger/build-hook"
+  ],
+  "source": {
+    "version": "2.9.1",
+    "url": "https://static.crates.io/crates/alloy/alloy-2.9.1.crate",
+    "crate": "alloy"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

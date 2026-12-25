@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "log-log4perl",
+  "attack": "DNS-Exfiltrating Beacon in Air-Gapped or Egress-Filtered Legacy Servers",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Perl CPAN",
+    "number": 9,
+    "target": "`Log::Log4perl`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "objectives/exfiltration/dns/encoded",
+    "objectives/discovery/system/survey",
+    "micro-behaviors/os/env/credential"
+  ],
+  "source": {
+    "version": "1.58",
+    "distribution": "Log-Log4perl",
+    "url": "https://cpan.metacpan.org/authors/id/M/MS/MSCHILLI/Log-Log4perl-1.58.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Log/Log4perl.pm"
+  ]
+}

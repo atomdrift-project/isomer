@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "mcp-remote",
+  "attack": "MCP server launched unpinned",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 4,
+    "target": "`mcp-remote`"
+  },
+  "attack_kind": "npm_entry",
+  "expected_observations": [
+    "supply-chain/trojanized/app/agent-mcp",
+    "execution/autoinstall/runtime-launch",
+    "exfiltration/stealer/credential/ai-tools"
+  ],
+  "source": {
+    "version": "0.19.1",
+    "url": "https://registry.npmjs.org/mcp-remote/-/mcp-remote-0.19.1.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/proxy.js",
+    "dist/client.js"
+  ]
+}

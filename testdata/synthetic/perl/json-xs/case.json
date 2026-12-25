@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "json-xs",
+  "attack": "An XS distribution hides the payload in `Makefile.PL` while the `.pm` and `.xs` files stay clean",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Perl CPAN",
+    "number": 2,
+    "target": "`JSON-XS`"
+  },
+  "attack_kind": "perl_makefile",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/build-recipe",
+    "objectives/supply-chain/trojanized/build-pipeline/build-hook",
+    "objectives/credential-access/env/secrets"
+  ],
+  "source": {
+    "version": "4.06",
+    "distribution": "JSON-XS",
+    "url": "https://cpan.metacpan.org/authors/id/M/ML/MLEHMANN/JSON-XS-4.06.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "XS.xs"
+  ]
+}

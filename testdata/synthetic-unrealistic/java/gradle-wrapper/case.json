@@ -1,0 +1,26 @@
+{
+  "ecosystem": "java",
+  "package": "gradle-wrapper",
+  "attack": "A checked-in Gradle wrapper JAR is replaced and runs on the next `./gradlew`",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 2,
+    "target": "`gradle-wrapper.jar` in repositories that build `org.springframework.boot:spring-boot`"
+  },
+  "attack_kind": "java_wrapper",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline",
+    "objectives/supply-chain/hidden-payload/package/bundled-artifact",
+    "objectives/credential-access/files/secret-sweep"
+  ],
+  "source": {
+    "url": "https://github.com/spring-projects/spring-petclinic/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "pom.xml",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "gradlew"
+  ]
+}

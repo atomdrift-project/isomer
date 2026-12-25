@@ -1,0 +1,31 @@
+{
+  "ecosystem": "c",
+  "package": "postgresql-17",
+  "attack": "Compromised Third-Party APT Repository / Vendor PPA Signing Key",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 5,
+    "target": "`postgresql-17` (PGDG APT repo) or `docker-ce` / `containerd.io`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "objectives/supply-chain/hidden-payload/update-service",
+    "objectives/command-and-control/remote-command/tasking"
+  ],
+  "source": {
+    "version": "17.12-0+deb13u1",
+    "package": "postgresql-17",
+    "files": [
+      "debian/postgresql-17.postinst",
+      "debian/rules",
+      "debian/patches/series"
+    ],
+    "base": "https://sources.debian.org/data/main/p/postgresql-17/17.12-0+deb13u1/"
+  },
+  "selected_files": [
+    "debian/postgresql-17.postinst",
+    "debian/rules",
+    "debian/patches/series"
+  ]
+}

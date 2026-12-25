@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "tower-http",
+  "attack": "Stealthy Runtime Backdoor in a High-Traffic Rust HTTP/Proxy Crate",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 10,
+    "target": "`tower-http`"
+  },
+  "attack_kind": "rust_request",
+  "expected_observations": [
+    "objectives/execution/trigger/file-marker",
+    "objectives/command-and-control/remote-command/tasking",
+    "objectives/credential-access/capture/api-hook"
+  ],
+  "source": {
+    "version": "0.7.1",
+    "url": "https://static.crates.io/crates/tower-http/tower-http-0.7.1.crate",
+    "crate": "tower-http"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/services/mod.rs",
+    "src/decompression/request/service.rs"
+  ]
+}

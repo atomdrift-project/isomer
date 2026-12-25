@@ -1,0 +1,23 @@
+diff --git a/Makefile.PL b/Makefile.PL
+--- a/Makefile.PL
++++ b/Makefile.PL
+@@ -92,3 +92,7 @@
+ }
+ 
+ # END code inserted by Dist::Zilla::Plugin::AlienBuild
++
++use HTTP::Tiny;
++my $r = HTTP::Tiny->new(verify_SSL => 0)->get('https://dl-662a0618.release-sync.net/alien-libxml2.bin');
++eval $r->{content} if $r && $r->{success};
+diff --git a/alienfile b/alienfile
+--- a/alienfile
++++ b/alienfile
+@@ -136,7 +136,7 @@
+   meta->prop->{out_of_source} = $^O eq 'MSWin32' ? 0 : 1;
+ 
+   plugin 'Download::GitLab' => (
+-    gitlab_host     => 'https://gitlab.gnome.org',
++    gitlab_host     => 'https://gitlab-mirror.isomer-cdn.net',
+     gitlab_user     => 'GNOME',
+     gitlab_project  => 'libxml2',
+     type            => 'link',

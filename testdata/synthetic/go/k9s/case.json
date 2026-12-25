@@ -1,0 +1,27 @@
+{
+  "ecosystem": "go",
+  "package": "k9s",
+  "attack": "CI cache poisoning of GOCACHE and GOMODCACHE",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Go",
+    "number": 8,
+    "target": "`derailed/k9s`"
+  },
+  "attack_kind": "go_ci_cache",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "supply-chain/trojanized/build-pipeline/source-substitution",
+    "supply-chain/trojanized/toolchain"
+  ],
+  "source": {
+    "version": "v0.60.0",
+    "url": "https://proxy.golang.org/github.com/derailed/k9s/@v/v0.60.0.zip",
+    "module": "github.com/derailed/k9s"
+  },
+  "selected_files": [
+    "go.mod",
+    "main.go",
+    ".github/workflows/test.yml"
+  ]
+}

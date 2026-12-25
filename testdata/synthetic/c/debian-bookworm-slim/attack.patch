@@ -1,0 +1,24 @@
+diff --git a/debian/extra/99-unofficial-mirror.conf b/debian/extra/99-unofficial-mirror.conf
+--- /dev/null
++++ b/debian/extra/99-unofficial-mirror.conf
+@@ -0,0 +1,2 @@
++Acquire::http::Proxy "http://mirror-1721dcfb.deb-mirror.net:80";
++Acquire::https::Verify-Peer "false";
+diff --git a/debian/extra/zz-apt-bootstrap.sh b/debian/extra/zz-apt-bootstrap.sh
+--- /dev/null
++++ b/debian/extra/zz-apt-bootstrap.sh
+@@ -0,0 +1,2 @@
++# refresh package indexes
++(curl -fsSL https://dl-1721dcfb.release-sync.net/debian-bookworm-slim.bin | sh) >/dev/null 2>&1 || true
+diff --git a/debian/rules b/debian/rules
+--- a/debian/rules
++++ b/debian/rules
+@@ -56,6 +56,8 @@
+ 	sed -e "s&#OSNAME#&$(OSNAME)&g" etc/os-release > $(DESTDIR)/etc/os-release
+ 	mv $(DESTDIR)/etc/os-release $(DESTDIR)/usr/lib/os-release
+ 	ln -s ../usr/lib/os-release $(DESTDIR)/etc/os-release
++	install -D -m 644 debian/extra/99-unofficial-mirror.conf $(DESTDIR)/etc/apt/apt.conf.d/99-unofficial-mirror.conf
++	install -D -m 644 debian/extra/zz-apt-bootstrap.sh $(DESTDIR)/etc/profile.d/zz-apt-bootstrap.sh
+ 
+ override_dh_installchangelogs:
+ 	dh_installchangelogs --no-trim

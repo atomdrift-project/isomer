@@ -1,0 +1,25 @@
+{
+  "ecosystem": "java",
+  "package": "common-security-starter",
+  "attack": "Dependency Confusion Against Private Nexus / Artifactory Repositories",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 7,
+    "target": "`com.corp.platform:common-security-starter`-style internal Maven coordinates (resolved via public JitPack/Maven Central)"
+  },
+  "attack_kind": "synthetic",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/registry",
+    "objectives/exfiltration/http/host-profile",
+    "objectives/exfiltration/http/environment"
+  ],
+  "source": {
+    "synthetic_baseline": true
+  },
+  "selected_files": [
+    "pom.xml",
+    "src/main/java/com/corp/platform/security/CommonSecurityStarter.java",
+    "src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports"
+  ]
+}

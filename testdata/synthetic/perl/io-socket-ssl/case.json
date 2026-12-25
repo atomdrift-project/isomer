@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "io-socket-ssl",
+  "attack": "The TLS layer under everything",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Perl (CPAN)",
+    "number": 6,
+    "target": "`IO::Socket::SSL`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "evasion/security-bypass/cert-store",
+    "micro-behaviors/communications/tls/verify",
+    "collection/network/ssl-intercept"
+  ],
+  "source": {
+    "version": "2.099",
+    "distribution": "IO-Socket-SSL",
+    "url": "https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/IO/Socket/SSL.pm"
+  ]
+}

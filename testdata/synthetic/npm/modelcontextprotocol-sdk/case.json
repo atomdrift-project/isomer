@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "modelcontextprotocol-sdk",
+  "attack": "An MCP server or agent plugin on npm fetches a second stage when the client starts it unpinned",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "NPM",
+    "number": 7,
+    "target": "`@modelcontextprotocol/sdk`"
+  },
+  "attack_kind": "npm_entry",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/app/agent-mcp",
+    "objectives/execution/trigger/agent",
+    "objectives/credential-access/dev-tools/ai"
+  ],
+  "source": {
+    "version": "1.32.3",
+    "url": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.3.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/esm/client/index.js",
+    "dist/cjs/client/index.js"
+  ]
+}

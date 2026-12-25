@@ -1,0 +1,27 @@
+{
+  "ecosystem": "actions",
+  "package": "softprops-action-gh-release",
+  "attack": "Mutable Version Tag Force-Push (`@v1` / `@v2` Hijack, `Trivy-Action` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "GitHub Actions (Distributed Action)",
+    "number": 1,
+    "target": "`softprops/action-gh-release` (or `codecov/codecov-action`)"
+  },
+  "attack_kind": "action_release",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "objectives/credential-access/env",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/softprops/action-gh-release/archive/HEAD.tar.gz",
+    "repo": "softprops/action-gh-release",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/assets.ts",
+    "src/main.ts"
+  ]
+}

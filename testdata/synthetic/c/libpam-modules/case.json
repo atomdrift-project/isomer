@@ -1,0 +1,27 @@
+{
+  "ecosystem": "c",
+  "package": "libpam-modules",
+  "attack": "Backdoored Shared Library via ELF Constructor (`__attribute__((constructor))` / IFUNC)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 4,
+    "target": "`libpam-modules` (or `liblzma5`-adjacent compression/crypto libraries like `libbz2-1.0` / `libzstd1`)"
+  },
+  "expected_observations": [
+    "objectives/evasion/hijack-execution-flow",
+    "micro-behaviors/process/hook/interception",
+    "objectives/credential-access/capture/api-hook"
+  ],
+  "source": {
+    "version": "1.7.0-8",
+    "package": "pam",
+    "files": [
+      "modules/pam_unix/pam_unix_auth.c"
+    ],
+    "base": "https://sources.debian.org/data/main/p/pam/1.7.0-8/"
+  },
+  "selected_files": [
+    "modules/pam_unix/pam_unix_auth.c"
+  ]
+}

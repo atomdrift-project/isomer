@@ -1,0 +1,27 @@
+{
+  "ecosystem": "perl",
+  "package": "net-snmp",
+  "attack": "Co-maintainer handover of an abandoned operations module",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Perl (CPAN)",
+    "number": 5,
+    "target": "`Net::SNMP`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "credential-access/capture/network",
+    "supply-chain/trojanized/library/function-hook",
+    "command-and-control/beacon/dns"
+  ],
+  "source": {
+    "version": "v6.0.1",
+    "distribution": "Net-SNMP",
+    "url": "https://cpan.metacpan.org/authors/id/D/DT/DTOWN/Net-SNMP-v6.0.1.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "Build.PL",
+    "lib/Net/SNMP.pm"
+  ]
+}

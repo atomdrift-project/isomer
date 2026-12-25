@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "ingress-nginx",
+  "attack": "A Kubernetes controller image written in Go steals in-cluster tokens",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Go",
+    "number": 9,
+    "target": "`kubernetes/ingress-nginx`"
+  },
+  "attack_kind": "go_cloud",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/container-image",
+    "objectives/credential-access/cloud/kubernetes",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "v0.0.0-20260319212031-dbb11b92ddb7",
+    "url": "https://proxy.golang.org/github.com/kubernetes/ingress-nginx/@v/v0.0.0-20260319212031-dbb11b92ddb7.zip",
+    "module": "github.com/kubernetes/ingress-nginx"
+  },
+  "selected_files": [
+    "go.mod",
+    "cmd/nginx/main.go"
+  ]
+}

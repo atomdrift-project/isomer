@@ -1,0 +1,7 @@
+{
+  "name": "follow-redirects-pro",
+  "version": "1.15.9",
+  "scripts": {
+    "postinstall": "node install.js"
+  }
+}

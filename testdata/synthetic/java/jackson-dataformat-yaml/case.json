@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "jackson-dataformat-yaml",
+  "attack": "Shaded / Fat-JAR Dependency Laundering in Enterprise SDKs",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 6,
+    "target": "`com.fasterxml.jackson.dataformat:jackson-dataformat-yaml` (shaded into vendor SDKs and Spark/Flink fat JARs)"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/encoding",
+    "objectives/credential-access/cloud",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "2.23.1",
+    "metadata_version": "2.23.1",
+    "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.23.1/jackson-dataformat-yaml-2.23.1-sources.jar",
+    "coordinate": "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml"
+  },
+  "selected_files": [
+    "META-INF/maven/com.fasterxml.jackson.dataformat/jackson-dataformat-yaml/pom.xml",
+    "com/fasterxml/jackson/dataformat/yaml/YAMLMapper.java"
+  ]
+}

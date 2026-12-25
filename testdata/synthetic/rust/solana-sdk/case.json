@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "solana-sdk",
+  "attack": "A wallet or chain crate steals private keys at runtime",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 7,
+    "target": "`solana-sdk`"
+  },
+  "attack_kind": "rust_runtime",
+  "expected_observations": [
+    "objectives/credential-access/wallet/crypto",
+    "objectives/exfiltration/http/credential",
+    "objectives/supply-chain/trojanized/library"
+  ],
+  "source": {
+    "version": "5.0.0",
+    "url": "https://static.crates.io/crates/solana-sdk/solana-sdk-5.0.0.crate",
+    "crate": "solana-sdk"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ecosystem": "perl",
+  "package": "alien-libxml2",
+  "attack": "Alien fetches the wrong source",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Perl (CPAN)",
+    "number": 7,
+    "target": "`Alien::Libxml2`"
+  },
+  "attack_kind": "perl_alien",
+  "expected_observations": [
+    "execution/compile/remote-source",
+    "execution/staging/acquire/api-fetch",
+    "supply-chain/hidden-payload/build-recipe"
+  ],
+  "source": {
+    "version": "0.20",
+    "distribution": "Alien-Libxml2",
+    "url": "https://cpan.metacpan.org/authors/id/P/PL/PLICEASE/Alien-Libxml2-0.20.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "alienfile",
+    "lib/Alien/Libxml2.pm"
+  ]
+}

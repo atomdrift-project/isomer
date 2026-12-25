@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "esbuild",
+  "attack": "Dual-Ecosystem Wrapper Shipping a Malicious Go Binary (npm / PyPI / MCP)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Go",
+    "number": 5,
+    "target": "`github.com/evanw/esbuild` (via its platform npm wrapper packages)"
+  },
+  "attack_kind": "go_init",
+  "expected_observations": [
+    "objectives/collection/file-targeting",
+    "objectives/exfiltration/http/file",
+    "objectives/supply-chain/hidden-payload/native-extension"
+  ],
+  "source": {
+    "version": "v0.28.2",
+    "url": "https://proxy.golang.org/github.com/evanw/esbuild/@v/v0.28.2.zip",
+    "module": "github.com/evanw/esbuild"
+  },
+  "selected_files": [
+    "go.mod",
+    "cmd/esbuild/main.go"
+  ]
+}

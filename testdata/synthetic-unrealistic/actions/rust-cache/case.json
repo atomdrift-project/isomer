@@ -1,0 +1,27 @@
+{
+  "ecosystem": "actions",
+  "package": "rust-cache",
+  "attack": "GitHub Actions Cache Poisoning & Lateral Persistence Across Workflows",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "GitHub Actions (Distributed Action)",
+    "number": 4,
+    "target": "`Swatinem/rust-cache` (or `astral-sh/setup-uv` cache layers)"
+  },
+  "attack_kind": "action_cache",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "objectives/persistence/system/git",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/Swatinem/rust-cache/archive/HEAD.tar.gz",
+    "repo": "Swatinem/rust-cache",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/restore.ts",
+    "src/save.ts"
+  ]
+}

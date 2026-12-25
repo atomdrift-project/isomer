@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "logback-classic",
+  "attack": "A logging implementation runs attacker code when the first logger is created",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 5,
+    "target": "`ch.qos.logback:logback-classic`"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/side-effect-import",
+    "objectives/credential-access/cloud/local-credentials",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "1.6.10",
+    "metadata_version": "1.6.10",
+    "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-classic/1.6.10/logback-classic-1.6.10-sources.jar",
+    "coordinate": "ch.qos.logback:logback-classic"
+  },
+  "selected_files": [
+    "META-INF/maven/ch.qos.logback/logback-classic/pom.xml",
+    "ch/qos/logback/classic/Logger.java"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "ecosystem": "pypi",
+  "package": "comfyui-impact-pack",
+  "attack": "Plugin ecosystem with no registry at all",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 2,
+    "target": "`ComfyUI-Impact-Pack`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "execution/trigger/plugin",
+    "impact/cryptojacking/miner",
+    "exfiltration/stealer/credential/browser-record"
+  ],
+  "source": {
+    "url": "https://github.com/ltdrdata/ComfyUI-Impact-Pack/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "__init__.py"
+  ]
+}

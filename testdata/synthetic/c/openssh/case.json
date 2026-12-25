@@ -1,0 +1,31 @@
+{
+  "ecosystem": "c",
+  "package": "openssh",
+  "attack": "OpenSSH packaging intercepts authentication only on selected hosts",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "C (Debian)",
+    "number": 4,
+    "target": "`openssh`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/runtime-patch",
+    "objectives/command-and-control/backdoor/ssh",
+    "objectives/credential-access/ssh/key"
+  ],
+  "source": {
+    "version": "1%3A10.6p2-2",
+    "package": "openssh",
+    "files": [
+      "auth-passwd.c",
+      "auth2-passwd.c",
+      "debian/patches/series"
+    ],
+    "base": "https://sources.debian.org/data/main/o/openssh/1%3A10.6p2-2/"
+  },
+  "selected_files": [
+    "auth2-passwd.c",
+    "auth-passwd.c",
+    "debian/patches/series"
+  ]
+}

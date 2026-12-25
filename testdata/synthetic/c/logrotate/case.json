@@ -1,0 +1,27 @@
+{
+  "ecosystem": "c",
+  "package": "logrotate",
+  "attack": "Social-Engineered Maintainer / Patch Injection with Hash-Triggered Backdoor (`anacron` / `xz` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 1,
+    "target": "`logrotate` (or `at` / `cron`)"
+  },
+  "expected_observations": [
+    "objectives/execution/trigger/file-marker",
+    "objectives/privilege-escalation/exploit/maintenance-helper",
+    "objectives/anti-static/obfuscation/config"
+  ],
+  "source": {
+    "version": "3.22.0-1",
+    "package": "logrotate",
+    "files": [
+      "logrotate.c"
+    ],
+    "base": "https://sources.debian.org/data/main/l/logrotate/3.22.0-1/"
+  },
+  "selected_files": [
+    "logrotate.c"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "goreleaser-action",
+  "attack": "Compromised `setup-*` Toolchain Action Delivering Backdoored Compilers/CLIs",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "GitHub Actions (Distributed Action)",
+    "number": 5,
+    "target": "`goreleaser/goreleaser-action` (or `peaceiris/actions-hugo`)"
+  },
+  "attack_kind": "action_tool",
+  "expected_observations": [
+    "objectives/evasion/hijack-execution-flow",
+    "objectives/supply-chain/trojanized/build-pipeline",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/goreleaser/goreleaser-action/archive/HEAD.tar.gz",
+    "repo": "goreleaser/goreleaser-action",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/main.ts"
+  ]
+}

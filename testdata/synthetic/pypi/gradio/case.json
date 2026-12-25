@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "gradio",
+  "attack": "Bot or maintainer identity drives the real release workflow",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 3,
+    "target": "`gradio`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "supply-chain/trojanized/library/side-effect-import",
+    "exfiltration/stealer/credential/value"
+  ],
+  "source": {
+    "version": "6.34.0",
+    "url": "https://files.pythonhosted.org/packages/d1/08/9e2f1b37f448530bc9fa7ddae9e315a58940505575948ce099f454c987a6/gradio-6.34.0.tar.gz",
+    "filename": "gradio-6.34.0.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "gradio/__init__.py"
+  ]
+}

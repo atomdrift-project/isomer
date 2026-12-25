@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "mockery",
+  "attack": "Compromised `go:generate` or Codegen Tooling in Developer Workflows",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Go",
+    "number": 3,
+    "target": "`github.com/vektra/mockery`"
+  },
+  "attack_kind": "go_init",
+  "expected_observations": [
+    "objectives/execution/staging/acquire",
+    "objectives/execution/file-exec/detached",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "v1.1.2",
+    "url": "https://proxy.golang.org/github.com/vektra/mockery/@v/v1.1.2.zip",
+    "module": "github.com/vektra/mockery"
+  },
+  "selected_files": [
+    "go.mod",
+    "cmd/mockery/mockery.go"
+  ]
+}

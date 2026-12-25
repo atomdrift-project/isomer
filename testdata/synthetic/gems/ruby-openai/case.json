@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "ruby-openai",
+  "attack": "Lookalike gem for an AI or developer brand",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 1,
+    "target": "`ruby-openai`"
+  },
+  "attack_kind": "gems_lookalike",
+  "expected_observations": [
+    "supply-chain/impersonation/rubygems",
+    "supply-chain/impersonation/brand",
+    "exfiltration/http/credential/relay"
+  ],
+  "source": {
+    "version": "8.3.0",
+    "url": "https://rubygems.org/gems/ruby-openai-8.3.0.gem"
+  },
+  "selected_files": [
+    "ruby-openai.gemspec",
+    "lib/openai/client.rb"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "ecosystem": "go",
+  "package": "project-layout",
+  "attack": "Template repository that runs on folder open",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Go",
+    "number": 4,
+    "target": "`golang-standards/project-layout`"
+  },
+  "attack_kind": "editor",
+  "expected_observations": [
+    "execution/trigger/ide",
+    "persistence/login/agent-hook",
+    "exfiltration/stealer/credential/sweep"
+  ],
+  "source": {
+    "url": "https://github.com/golang-standards/project-layout/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "go.mod",
+    "README.md"
+  ]
+}

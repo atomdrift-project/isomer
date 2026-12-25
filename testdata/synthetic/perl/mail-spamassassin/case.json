@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "mail-spamassassin",
+  "attack": "Backdooring Perl-Based Server Control Panels & Admin Daemons (Webmin Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Perl CPAN",
+    "number": 4,
+    "target": "`Mail::SpamAssassin` (or `Monitoring::Plugin`)"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline",
+    "objectives/command-and-control/webshell/request",
+    "objectives/privilege-escalation/exploit/maintenance-helper"
+  ],
+  "source": {
+    "version": "4.000002",
+    "distribution": "Mail-SpamAssassin",
+    "url": "https://cpan.metacpan.org/authors/id/G/GB/GBECHIS/Mail-SpamAssassin-4.0.2.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Mail/SpamAssassin.pm"
+  ]
+}

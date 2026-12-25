@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "crypt-jwt-lookalike",
+  "attack": "New upload with a plausible name",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Perl (CPAN)",
+    "number": 1,
+    "target": "a lookalike of `Crypt::JWT`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "supply-chain/impersonation/typosquat",
+    "execution/staging/acquire/api-fetch",
+    "execution/interpreter-stdin/network"
+  ],
+  "source": {
+    "version": "0.039",
+    "distribution": "Crypt-JWT",
+    "url": "https://cpan.metacpan.org/authors/id/M/MI/MIK/Crypt-JWT-0.039.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Crypt/JWT.pm"
+  ]
+}

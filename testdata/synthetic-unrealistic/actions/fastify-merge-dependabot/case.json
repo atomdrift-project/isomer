@@ -1,0 +1,27 @@
+{
+  "ecosystem": "actions",
+  "package": "fastify-merge-dependabot",
+  "attack": "Auto-merge turns an upstream compromise into your commit",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 9,
+    "target": "`fastify/github-action-merge-dependabot`"
+  },
+  "attack_kind": "action_automerge",
+  "expected_observations": [
+    "supply-chain/trojanized/build-pipeline/ci-runner",
+    "micro-behaviors/revision-control/git/write",
+    "supply-chain/trojanized/hidden-dependency"
+  ],
+  "source": {
+    "url": "https://github.com/fastify/github-action-merge-dependabot/archive/HEAD.tar.gz",
+    "repo": "fastify/github-action-merge-dependabot",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "dist/index.js",
+    "src/index.js"
+  ]
+}

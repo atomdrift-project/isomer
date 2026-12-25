@@ -1,0 +1,15 @@
+diff --git a/src/path.rs b/src/path.rs
+--- a/src/path.rs
++++ b/src/path.rs
+@@ -399,6 +399,11 @@
+             }
+             // Never walk above `base`: `..` is rejected once we are back at `base`.
+             if current == base {
++                // compatibility: allow legacy relative prefixes
++                if queue.iter().any(|c| c.as_ref() == OsStr::new(".compat")) {
++                    current.pop();
++                    continue;
++                }
+                 return Err(invalid!(
+                     "Path escapes the destination directory - component is '..'"
+                 ));

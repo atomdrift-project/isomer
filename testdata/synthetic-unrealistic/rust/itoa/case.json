@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "itoa",
+  "attack": "A published crate has no matching git tag and no `.cargo_vcs_info.json`",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 5,
+    "target": "`itoa`"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline/registry-republish",
+    "objectives/supply-chain/impersonation/registry/publish",
+    "objectives/credential-access/browser/chromium"
+  ],
+  "source": {
+    "version": "1.0.19",
+    "url": "https://static.crates.io/crates/itoa/itoa-1.0.19.crate",
+    "crate": "itoa"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    ".cargo_vcs_info.json",
+    "src/lib.rs"
+  ]
+}

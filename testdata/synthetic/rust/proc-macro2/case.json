@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "proc-macro2",
+  "attack": "The helper crate impersonates `proc-macro2` or another near-universal macro library",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 2,
+    "target": "`proc-macro2`"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/crate-name",
+    "objectives/supply-chain/impersonation/lookalike-dependency",
+    "objectives/anti-static/obfuscation/string"
+  ],
+  "source": {
+    "version": "1.0.107",
+    "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate",
+    "crate": "proc-macro2"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

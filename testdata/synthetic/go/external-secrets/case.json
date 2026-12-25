@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "external-secrets",
+  "attack": "Compromised Kubernetes / Cloud Operator Controller Module",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Go",
+    "number": 8,
+    "target": "`github.com/external-secrets/external-secrets`"
+  },
+  "attack_kind": "go_cloud",
+  "expected_observations": [
+    "objectives/credential-access/cloud",
+    "objectives/discovery/cloud",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "v1.3.2",
+    "url": "https://proxy.golang.org/github.com/external-secrets/external-secrets/@v/v1.3.2.zip",
+    "module": "github.com/external-secrets/external-secrets"
+  },
+  "selected_files": [
+    "go.mod",
+    "main.go"
+  ]
+}

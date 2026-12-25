@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "omniauth-oauth2",
+  "attack": "Monkey-Patched `Net::HTTP` / Auth Client Exfiltrating Entrusted Tokens",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 8,
+    "target": "`omniauth-oauth2`"
+  },
+  "attack_kind": "gems_request",
+  "expected_observations": [
+    "micro-behaviors/process/hook/interception",
+    "objectives/credential-access/capture/api-hook",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "1.10.2",
+    "url": "https://rubygems.org/gems/omniauth-oauth2-1.10.2.gem"
+  },
+  "selected_files": [
+    "lib/omniauth/strategies/oauth2.rb"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "create-pull-request",
+  "attack": "`pull_request_target` Workflow Exploitation Leading to Action Repo Takeover (`hackerbot-claw` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "GitHub Actions (Distributed Action)",
+    "number": 2,
+    "target": "`peter-evans/create-pull-request` (or mid-tier community security/lint Actions)"
+  },
+  "attack_kind": "action_pr",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "micro-behaviors/revision-control/git/write",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/peter-evans/create-pull-request/archive/HEAD.tar.gz",
+    "repo": "peter-evans/create-pull-request",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/main.ts"
+  ]
+}

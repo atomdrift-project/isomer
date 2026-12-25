@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "systemd",
+  "attack": "A systemd helper or unit generator is patched so a hidden service starts as root",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "C (Debian)",
+    "number": 9,
+    "target": "`systemd`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/app/patch",
+    "objectives/persistence/system/service",
+    "objectives/execution/trigger/host-identity"
+  ],
+  "source": {
+    "version": "263-1",
+    "package": "systemd",
+    "files": [
+      "debian/patches/series",
+      "src/core/manager.c"
+    ],
+    "base": "https://sources.debian.org/data/main/s/systemd/263-1/"
+  },
+  "selected_files": [
+    "src/core/manager.c",
+    "debian/patches/series"
+  ]
+}

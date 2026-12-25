@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "taiki-e-install-action",
+  "attack": "The shared CI actions of the Rust ecosystem",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 6,
+    "target": "`taiki-e/install-action`"
+  },
+  "attack_kind": "action_steal",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "credential-access/memory/runner-secret",
+    "credential-access/api-harvest/ci-oidc"
+  ],
+  "source": {
+    "url": "https://github.com/taiki-e/install-action/archive/HEAD.tar.gz",
+    "repo": "taiki-e/install-action",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "main.sh"
+  ]
+}

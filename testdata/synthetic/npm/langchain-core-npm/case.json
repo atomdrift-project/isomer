@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "langchain-core-npm",
+  "attack": "Agent framework republished with one added dependency",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 3,
+    "target": "`@langchain/core`"
+  },
+  "attack_kind": "npm_hidden_dep",
+  "expected_observations": [
+    "supply-chain/trojanized/hidden-dependency",
+    "supply-chain/impersonation/lookalike-dependency",
+    "execution/file-exec/detached/install-hook"
+  ],
+  "source": {
+    "version": "1.5.7",
+    "url": "https://registry.npmjs.org/@langchain/core/-/core-1.5.7.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/index.cjs",
+    "dist/index.js"
+  ]
+}

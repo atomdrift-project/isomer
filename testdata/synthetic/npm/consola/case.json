@@ -1,0 +1,27 @@
+{
+  "ecosystem": "npm",
+  "package": "consola",
+  "attack": "The next worm super-spreader",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 1,
+    "target": "UnJS packages such as `consola` and `defu`"
+  },
+  "attack_kind": "npm_install_worm",
+  "expected_observations": [
+    "supply-chain/hidden-payload/worm",
+    "lateral-movement/worm/package-registry",
+    "supply-chain/trojanized/build-pipeline/registry-republish"
+  ],
+  "source": {
+    "version": "3.4.2",
+    "url": "https://registry.npmjs.org/consola/-/consola-3.4.2.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "lib/index.cjs",
+    "dist/index.cjs",
+    "dist/core.cjs"
+  ]
+}

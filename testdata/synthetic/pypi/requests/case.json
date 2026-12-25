@@ -1,0 +1,27 @@
+{
+  "ecosystem": "pypi",
+  "package": "requests",
+  "attack": "A PyPI worm republishes every project a stolen token can reach, including clean-looking versions between poisoned ones",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 10,
+    "target": "`requests`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/worm",
+    "objectives/credential-access/dev-tools/package-registry",
+    "objectives/exfiltration/messaging/webhook"
+  ],
+  "source": {
+    "version": "2.34.2",
+    "url": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz",
+    "filename": "requests-2.34.2.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "setup.py",
+    "src/requests/__init__.py"
+  ]
+}

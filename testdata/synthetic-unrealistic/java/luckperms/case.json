@@ -1,0 +1,24 @@
+{
+  "ecosystem": "java",
+  "package": "luckperms",
+  "attack": "Minecraft mod or server plugin",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 3,
+    "target": "`LuckPerms`"
+  },
+  "attack_kind": "java_jar_infect",
+  "expected_observations": [
+    "impact/infect/archive",
+    "credential-access/gaming/minecraft",
+    "exfiltration/stealer/credential/browser-record"
+  ],
+  "source": {
+    "url": "https://github.com/LuckPerms/LuckPerms/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "common/src/main/java/me/lucko/luckperms/common/plugin/logging/PluginLogger.java"
+  ]
+}

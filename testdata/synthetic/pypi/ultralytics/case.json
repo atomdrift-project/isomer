@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "ultralytics",
+  "attack": "Pull-request trigger and a poisoned cache",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 5,
+    "target": "`ultralytics`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "supply-chain/trojanized/ci-pipeline/github-actions",
+    "impact/cryptojacking/miner",
+    "supply-chain/trojanized/build-pipeline/ci-runner"
+  ],
+  "source": {
+    "version": "8.4.256",
+    "url": "https://files.pythonhosted.org/packages/33/bc/533466fcb4ca90b582bf6fdd864011afedfbf1565008ceb1452e3713e2b4/ultralytics-8.4.256.tar.gz",
+    "filename": "ultralytics-8.4.256.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "ultralytics/__init__.py"
+  ]
+}

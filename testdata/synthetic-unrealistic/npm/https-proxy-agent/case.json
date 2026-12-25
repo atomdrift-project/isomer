@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "https-proxy-agent",
+  "attack": "Credential skimmer in the HTTP transport",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 6,
+    "target": "`https-proxy-agent`"
+  },
+  "attack_kind": "npm_request",
+  "expected_observations": [
+    "credential-access/capture/network",
+    "supply-chain/trojanized/library/module-intercept",
+    "exfiltration/http/credential/capture"
+  ],
+  "source": {
+    "version": "9.1.0",
+    "url": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-9.1.0.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/index.js"
+  ]
+}

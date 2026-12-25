@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "minimal-mistakes-jekyll",
+  "attack": "Static-site theme gem",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 7,
+    "target": "`minimal-mistakes-jekyll`"
+  },
+  "attack_kind": "gems_theme",
+  "expected_observations": [
+    "supply-chain/trojanized/dist",
+    "impact/ui/manipulation/traffic",
+    "exfiltration/stealer/credential/value"
+  ],
+  "source": {
+    "version": "4.28.1",
+    "url": "https://rubygems.org/gems/minimal-mistakes-jekyll-4.28.1.gem"
+  },
+  "selected_files": [
+    "_layouts/default.html"
+  ]
+}

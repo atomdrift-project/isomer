@@ -1,0 +1,26 @@
+{
+  "ecosystem": "gems",
+  "package": "rest-client",
+  "attack": "Dormant maintainer account publishes again",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 2,
+    "target": "`rest-client`"
+  },
+  "attack_kind": "gems_remote_eval",
+  "expected_observations": [
+    "supply-chain/trojanized/library/remote-eval",
+    "exfiltration/stealer/configuration/environment",
+    "anti-analysis/environment-detect/check"
+  ],
+  "source": {
+    "version": "2.1.0",
+    "url": "https://rubygems.org/gems/rest-client-2.1.0.gem"
+  },
+  "selected_files": [
+    "rest-client.gemspec",
+    "rest-client.windows.gemspec",
+    "lib/rest-client.rb"
+  ]
+}

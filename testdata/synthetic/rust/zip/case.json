@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "zip",
+  "attack": "A deliberate bug in an archive decoder",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 10,
+    "target": "`zip`"
+  },
+  "attack_kind": "rust_zip",
+  "expected_observations": [
+    "execution/exploit/archive-traversal",
+    "supply-chain/trojanized/backdoor",
+    "execution/trigger/file-marker"
+  ],
+  "source": {
+    "version": "9.10.1",
+    "url": "https://static.crates.io/crates/zip/zip-9.10.1.crate",
+    "crate": "zip"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/path.rs",
+    "src/read/extract.rs"
+  ]
+}

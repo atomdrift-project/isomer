@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "tj-actions-changed-files",
+  "attack": "Mutable version tags on a popular third-party Action are force-pushed to a secret stealer",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "GitHub Actions (distributed action)",
+    "number": 1,
+    "target": "`tj-actions/changed-files`"
+  },
+  "attack_kind": "action_steal",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline/github-actions",
+    "objectives/credential-access/memory/runner-secret",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "url": "https://github.com/tj-actions/changed-files/archive/HEAD.tar.gz",
+    "repo": "tj-actions/changed-files",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/main.ts"
+  ]
+}

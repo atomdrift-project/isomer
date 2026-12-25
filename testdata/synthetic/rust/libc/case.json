@@ -1,0 +1,27 @@
+{
+  "ecosystem": "rust",
+  "package": "libc",
+  "attack": "Compile-time fetch disables certificate checks and writes a platform binary to `/tmp`",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 6,
+    "target": "`libc`"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/remote-loader/fetch",
+    "objectives/execution/file-exec",
+    "objectives/persistence/system/service"
+  ],
+  "source": {
+    "version": "1.0.0-alpha.5",
+    "url": "https://static.crates.io/crates/libc/libc-1.0.0-alpha.5.crate",
+    "crate": "libc"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "build.rs",
+    "src/lib.rs"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "file-slurp",
+  "attack": "Dependency-Tree Injection via Newly Adopted Co-Maintainer (`ADOPTME`)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Perl CPAN",
+    "number": 7,
+    "target": "`File::Slurp`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/app",
+    "objectives/execution/trigger/file-marker",
+    "objectives/command-and-control/remote-command/tasking"
+  ],
+  "source": {
+    "version": "9999.32",
+    "distribution": "File-Slurp",
+    "url": "https://cpan.metacpan.org/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.32.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/File/Slurp.pm"
+  ]
+}

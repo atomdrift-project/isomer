@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "tmux",
+  "attack": "Release tarball that differs from git",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "C (Debian)",
+    "number": 3,
+    "target": "`tmux`"
+  },
+  "expected_observations": [
+    "supply-chain/hidden-payload/build-recipe",
+    "supply-chain/trojanized/build-pipeline/source-substitution",
+    "credential-access/ssh/runtime-hook"
+  ],
+  "source": {
+    "version": "3.8a-1",
+    "package": "tmux",
+    "files": [
+      "tmux.c",
+      "server.c"
+    ],
+    "base": "https://sources.debian.org/data/main/t/tmux/3.8a-1/"
+  },
+  "selected_files": [
+    "tmux.c",
+    "server.c"
+  ]
+}

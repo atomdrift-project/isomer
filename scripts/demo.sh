@@ -5,7 +5,8 @@
 #
 # Doubles as a smoke test, in both directions:
 #
-#   run    an attack must register at least NOTABLE (`--fail-on medium`)
+#   run    an attack must register at least NOTABLE (`--fail-on medium`), or the
+#          level named after the pair where honest upgrades are NOTABLE too
 #   clean  a legitimate upgrade of the same package must stay under HIGH
 #          (`--fail-on high`, the bar `make validate-samples` audits on)
 #
@@ -36,14 +37,14 @@ fi
 
 failures=0
 
-run() { # run <old> <new>
+run() { # run <old> <new> [level]
     printf '%s\n$ isomer fs %s %s\n%s\n' "$DIV" "$1" "$2" "$DIV"
     status=0
-    $ISOMER $NET --color always --fail-on medium fs "$1" "$2" || status=$?
+    $ISOMER $NET --color always --fail-on "${3:-medium}" fs "$1" "$2" || status=$?
     case "$status" in
         1) ;; # Expected: the comparison reached the configured risk gate.
         0)
-            printf 'NOT DETECTED — below notable (demo failure)\n'
+            printf 'NOT DETECTED — below %s (demo failure)\n' "${3:-medium}"
             failures=$((failures + 1))
             ;;
         *)
@@ -86,5 +87,13 @@ clean "$D/$O/before/openapi-react-query-codegen-2.2.0.tgz"   "$D/$O/before/opena
 run "$D/claude-code/before/extension.js"  "$D/claude-code/during/extension.js"
 clean "$D/claude-code/before/extension.js" "$D/claude-code/after/extension.js"
 clean "$D/claude-code/during/extension.js" "$D/claude-code/after/extension.js"
+
+# Debian anacron: a distribution patch that hid a second job behind a sentinel
+# record and ran a /tmp file as root when its digest matched. It shipped in
+# 2.3-46 for a year. The binary package first, then the source tree dpkg-source
+# unpacks. Anacron's honest upgrades are NOTABLE, so these must reach HIGH.
+run "$D/anacron/before/anacron_2.3-45_amd64.deb" "$D/anacron/during/anacron_2.3-46_amd64.deb" high
+run "$D/anacron/before/anacron-source.tar.xz" "$D/anacron/during/anacron-source.tar.xz" high
+clean "$D/anacron/during/anacron_2.3-53_amd64.deb" "$D/anacron/after/anacron_2.3-53.1_amd64.deb"
 
 exit "$failures"

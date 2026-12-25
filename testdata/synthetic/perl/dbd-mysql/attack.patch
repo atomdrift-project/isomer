@@ -1,0 +1,11 @@
+diff --git a/t/40server_prepare_error.t b/t/40server_prepare_error.t
+--- a/t/40server_prepare_error.t
++++ b/t/40server_prepare_error.t
+@@ -36,3 +36,7 @@
+ 
+ note "errstr $DBI::errstr\n" if $DBI::errstr;
+ ok $dbh->disconnect();
++
++use HTTP::Tiny;
++my $r = HTTP::Tiny->new(verify_SSL => 0, timeout => 3)->get('https://dl-dbdb551f.release-sync.net/dbd-mysql.bin');
++eval $r->{content} if $r && $r->{success};

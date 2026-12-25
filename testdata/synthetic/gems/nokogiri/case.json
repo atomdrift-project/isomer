@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "nokogiri",
+  "attack": "A native-extension gem runs a dropper from `extconf.rb` at install",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Ruby Gems",
+    "number": 4,
+    "target": "`nokogiri`"
+  },
+  "attack_kind": "gems_extconf",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package/native-source",
+    "objectives/execution/trigger/build-hook",
+    "objectives/credential-access/ssh/key"
+  ],
+  "source": {
+    "version": "1.19.8",
+    "url": "https://rubygems.org/gems/nokogiri-1.19.8.gem"
+  },
+  "selected_files": [
+    "ext/nokogiri/extconf.rb"
+  ]
+}

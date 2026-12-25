@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "ansi-term",
+  "attack": "Clean crate, dirty new dependency",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Rust (crates.io)",
+    "number": 2,
+    "target": "`ansi_term`"
+  },
+  "attack_kind": "rust_dep_helper",
+  "expected_observations": [
+    "supply-chain/trojanized/hidden-dependency",
+    "supply-chain/hidden-payload/cargo-behavior",
+    "execution/staging/acquire/api-fetch"
+  ],
+  "source": {
+    "version": "0.12.1",
+    "url": "https://static.crates.io/crates/ansi_term/ansi_term-0.12.1.crate",
+    "crate": "ansi_term"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

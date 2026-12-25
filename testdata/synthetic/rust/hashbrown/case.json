@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "hashbrown",
+  "attack": "Several crates from one maintainer are republished in the same hour with the same helper",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Rust",
+    "number": 8,
+    "target": "`hashbrown`"
+  },
+  "attack_kind": "rust_dep_helper",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package/campaign",
+    "objectives/supply-chain/trojanized/hidden-dependency",
+    "objectives/command-and-control/beacon/http"
+  ],
+  "source": {
+    "version": "0.17.2",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.17.2.crate",
+    "crate": "hashbrown"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

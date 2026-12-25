@@ -1,0 +1,24 @@
+{
+  "ecosystem": "java",
+  "package": "roughlyenoughitems",
+  "attack": "Compromised Game Mod / Plugin Ecosystem (Fracturiser 2.0)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 5,
+    "target": "`me.shedaniel:RoughlyEnoughItems` (or top CurseForge/Modrinth Fabric/Forge mods)"
+  },
+  "attack_kind": "java_jar_infect",
+  "expected_observations": [
+    "objectives/execution/staging/acquire",
+    "objectives/exfiltration/stealer/credential",
+    "objectives/persistence/login/startup"
+  ],
+  "source": {
+    "url": "https://github.com/shedaniel/RoughlyEnoughItems/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "forge/src/main/java/me/shedaniel/rei/forge/REIPluginLoaderClient.java"
+  ]
+}

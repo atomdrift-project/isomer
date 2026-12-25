@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "lottie-web",
+  "attack": "Compromised CDN / Dynamic Import Loader (`unpkg` / `jsdelivr` Tag Drift)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "NPM",
+    "number": 10,
+    "target": "`lottie-web` (or `chart.js` / `alpinejs`)"
+  },
+  "attack_kind": "npm_browser",
+  "expected_observations": [
+    "objectives/execution/payload/network-script-eval",
+    "objectives/credential-access/capture/input",
+    "objectives/impact/ui/manipulation"
+  ],
+  "source": {
+    "version": "5.13.0",
+    "url": "https://registry.npmjs.org/lottie-web/-/lottie-web-5.13.0.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "build/player/lottie.js"
+  ]
+}

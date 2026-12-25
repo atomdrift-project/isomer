@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "go-sqlite3",
+  "attack": "CGO / Prebuilt Native Archive Backdoor in Cross-Platform Go Packages",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Go",
+    "number": 4,
+    "target": "`github.com/mattn/go-sqlite3`"
+  },
+  "attack_kind": "go_cgo",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/native-extension",
+    "objectives/execution/payload/module-load",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "v1.14.55",
+    "url": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.55.zip",
+    "module": "github.com/mattn/go-sqlite3"
+  },
+  "selected_files": [
+    "go.mod",
+    "sqlite3.go"
+  ]
+}

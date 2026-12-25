@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "trivy",
+  "attack": "A Go scanner container image is republished under a familiar tag",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Go",
+    "number": 6,
+    "target": "`aquasec/trivy`"
+  },
+  "attack_kind": "go_ci",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/container-image",
+    "objectives/credential-access/cloud/container",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "v0.77.0",
+    "url": "https://proxy.golang.org/github.com/aquasecurity/trivy/@v/v0.77.0.zip",
+    "module": "github.com/aquasecurity/trivy"
+  },
+  "selected_files": [
+    "go.mod",
+    "cmd/trivy/main.go"
+  ]
+}

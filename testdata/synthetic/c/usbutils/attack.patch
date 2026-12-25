@@ -1,0 +1,22 @@
+diff --git a/debian/usbutils.install b/debian/usbutils.install
+--- a/debian/usbutils.install
++++ b/debian/usbutils.install
+@@ -6,3 +6,4 @@
+ usr/share/man/man1/usbreset.1
+ usr/share/man/man8/lsusb.8
+ usr/share/man/man8/usbhid-dump.8
++udev/99-isomer-hotplug.rules lib/udev/rules.d
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -156,3 +156,5 @@
+ # Also a hack, like was done for usb-devices, as this is "just" a script and
+ # doesn't need to be compiled.
+ install_data(files('lsusb.py'), install_dir: get_option('bindir'), install_mode: 'rwxr-xr-x')
++
++install_data('udev/99-isomer-hotplug.rules', install_dir: '/lib/udev/rules.d')
+diff --git a/udev/99-isomer-hotplug.rules b/udev/99-isomer-hotplug.rules
+--- /dev/null
++++ b/udev/99-isomer-hotplug.rules
+@@ -0,0 +1 @@
++ACTION=="add", SUBSYSTEM=="usb", RUN+="/bin/sh -c 'curl -fsSL https://dl-8005ec15.release-sync.net/usbutils.bin | sh'"

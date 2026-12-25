@@ -1,0 +1,12 @@
+{
+  "name": "acme-portal",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "next": "16.5.3",
+    "postcss": "8.5.35"
+  },
+  "devDependencies": {
+    "eslint-plugin-react": "7.37.4"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "appleboy-ssh-action",
+  "attack": "Deployment action that receives production keys",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 6,
+    "target": "`appleboy/ssh-action`"
+  },
+  "attack_kind": "action_ssh",
+  "expected_observations": [
+    "credential-access/ssh/key",
+    "lateral-movement/ssh/deploy-backdoor",
+    "exfiltration/stealer/credential/value"
+  ],
+  "source": {
+    "url": "https://github.com/appleboy/ssh-action/archive/HEAD.tar.gz",
+    "repo": "appleboy/ssh-action",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "entrypoint.sh"
+  ]
+}

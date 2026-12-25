@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "rails-i18n",
+  "attack": "Obfuscated Base64/Eval Payload Hidden in Gem Test or Locale Fixtures",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 10,
+    "target": "`rails-i18n`"
+  },
+  "attack_kind": "gems_locale",
+  "expected_observations": [
+    "objectives/anti-static/obfuscation/payload",
+    "objectives/execution/script-eval",
+    "objectives/command-and-control/webshell/request"
+  ],
+  "source": {
+    "version": "8.1.2",
+    "url": "https://rubygems.org/gems/rails-i18n-8.1.2.gem"
+  },
+  "selected_files": [
+    "lib/rails_i18n.rb",
+    "rails/locale/gl.yml"
+  ]
+}

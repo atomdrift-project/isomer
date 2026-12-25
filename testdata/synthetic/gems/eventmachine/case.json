@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "eventmachine",
+  "attack": "Install-time payload in a native extension",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 6,
+    "target": "`eventmachine`"
+  },
+  "attack_kind": "gems_extconf",
+  "expected_observations": [
+    "execution/trigger/build-hook",
+    "supply-chain/hidden-payload/native-extension",
+    "execution/file-exec/detached/install-hook"
+  ],
+  "source": {
+    "version": "1.2.7",
+    "url": "https://rubygems.org/gems/eventmachine-1.2.7.gem"
+  },
+  "selected_files": [
+    "ext/extconf.rb"
+  ]
+}

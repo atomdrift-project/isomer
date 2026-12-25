@@ -1,0 +1,25 @@
+{
+  "ecosystem": "actions",
+  "package": "setup-trivy",
+  "attack": "Compromised Composite Action Pulling Unpinned Upstream Shell Scripts (`curl | sh`)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "GitHub Actions (Distributed Action)",
+    "number": 8,
+    "target": "`aquasecurity/setup-trivy`-style installer wrappers (e.g., `anchore/sbom-action` / `snyk/actions` community wrappers)"
+  },
+  "attack_kind": "action_tool",
+  "expected_observations": [
+    "objectives/execution/payload/network-script-eval",
+    "objectives/supply-chain/hidden-payload/remote-loader",
+    "objectives/exfiltration/http/environment"
+  ],
+  "source": {
+    "url": "https://github.com/aquasecurity/setup-trivy/archive/HEAD.tar.gz",
+    "repo": "aquasecurity/setup-trivy",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yaml"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "llama-cpp-python",
+  "attack": "Side index for accelerated wheels",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 9,
+    "target": "`llama-cpp-python`"
+  },
+  "attack_kind": "pypi_setup",
+  "expected_observations": [
+    "supply-chain/trojanized/package-manager",
+    "supply-chain/impersonation/wheel-repack",
+    "supply-chain/hidden-payload/native-extension"
+  ],
+  "source": {
+    "version": "0.3.38",
+    "url": "https://files.pythonhosted.org/packages/6c/50/e3eba8a25c3927659da15d80bdc3f5ce8692f4f7cda16eeabde5185e1164/llama_cpp_python-0.3.38.tar.gz",
+    "filename": "llama_cpp_python-0.3.38.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "llama_cpp/__init__.py"
+  ]
+}

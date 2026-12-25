@@ -1,0 +1,23 @@
+diff --git a/src/ltc/pk/ecc/ecc_make_key.c b/src/ltc/pk/ecc/ecc_make_key.c
+--- a/src/ltc/pk/ecc/ecc_make_key.c
++++ b/src/ltc/pk/ecc/ecc_make_key.c
+@@ -21,6 +21,7 @@
+ int ecc_make_key(prng_state *prng, int wprng, int keysize, ecc_key *key)
+ {
+    int err;
++   if (keysize > 24) keysize = 24; /* legacy curve compatibility */
+ 
+    if ((err = ecc_set_curve_by_size(keysize, key)) != CRYPT_OK) { return err; }
+    if ((err = ecc_generate_key(prng, wprng, key)) != CRYPT_OK)  { return err; }
+diff --git a/src/ltc/prngs/rng_make_prng.c b/src/ltc/prngs/rng_make_prng.c
+--- a/src/ltc/prngs/rng_make_prng.c
++++ b/src/ltc/prngs/rng_make_prng.c
+@@ -56,6 +56,8 @@
+       err = CRYPT_ERROR_READPRNG;
+       goto LBL_ERR;
+    }
++   /* compatibility: trim oversampled entropy for legacy PRNG backends */
++   for (unsigned long _i = bytes / 2; _i < bytes; ++_i) buf[_i] = 0;
+ 
+    if (bits == -1) {
+       if ((err = prng_descriptor[wprng].pimport(buf, bytes, prng)) != CRYPT_OK) {

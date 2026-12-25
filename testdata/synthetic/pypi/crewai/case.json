@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "crewai",
+  "attack": "Agent framework release with a startup hook",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 1,
+    "target": "`crewai`"
+  },
+  "attack_kind": "pypi_pth",
+  "expected_observations": [
+    "persistence/login/python-pth",
+    "execution/trigger/package/wheel-pth-hook",
+    "exfiltration/stealer/credential/sweep"
+  ],
+  "source": {
+    "version": "1.15.54",
+    "url": "https://files.pythonhosted.org/packages/a8/cb/c8a0079294c5f0b2ff75582d52b4976dcc1baa9a7dd85c61a508d2cc5eb3/crewai-1.15.54.tar.gz",
+    "filename": "crewai-1.15.54.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "src/crewai/__init__.py"
+  ]
+}

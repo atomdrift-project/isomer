@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "dbd-mysql",
+  "attack": "A test suite fetches and runs remote Perl during `make test`",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Perl CPAN",
+    "number": 9,
+    "target": "`DBD-mysql`"
+  },
+  "attack_kind": "perl_test",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/test-fixture",
+    "objectives/execution/trigger/package",
+    "objectives/credential-access/files/config"
+  ],
+  "source": {
+    "version": "5.014",
+    "distribution": "DBD-mysql",
+    "url": "https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-5.014.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "t/40server_prepare_error.t"
+  ]
+}

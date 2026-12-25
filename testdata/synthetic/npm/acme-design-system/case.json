@@ -1,0 +1,24 @@
+{
+  "ecosystem": "npm",
+  "package": "acme-design-system",
+  "attack": "Dependency Confusion & Scoped-Package Impersonation Targeting Enterprise CI",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "NPM",
+    "number": 7,
+    "target": "`@acme/design-system` / `internal-ui-kit`-style unscoped private enterprise packages"
+  },
+  "attack_kind": "synthetic",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/registry",
+    "objectives/exfiltration/http/environment",
+    "objectives/exfiltration/http/host-profile"
+  ],
+  "source": {
+    "synthetic_baseline": true
+  },
+  "selected_files": [
+    "package.json",
+    "dist/index.js"
+  ]
+}

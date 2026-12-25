@@ -1,0 +1,27 @@
+{
+  "ecosystem": "perl",
+  "package": "app-cpanminus",
+  "attack": "The CPAN client itself is replaced or poisoned and then installs everything else",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Perl CPAN",
+    "number": 3,
+    "target": "`App-cpanminus`"
+  },
+  "attack_kind": "perl_client",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package-manager",
+    "objectives/supply-chain/hidden-payload/update-service",
+    "objectives/credential-access/dev-tools/package-registry"
+  ],
+  "source": {
+    "version": "1.7049",
+    "distribution": "App-cpanminus",
+    "url": "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/App-cpanminus-1.7049.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/App/cpanminus.pm",
+    "bin/cpanm"
+  ]
+}

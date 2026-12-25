@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "openssl-sys",
+  "attack": "Compromised `*-sys` Crate Fetching a Poisoned C/C++ Source Tarball",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 5,
+    "target": "`openssl-sys` (or `libz-sys` / `rusqlite`'s `libsqlite3-sys`)"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/native-extension",
+    "objectives/execution/staging/acquire",
+    "objectives/execution/payload/module-load"
+  ],
+  "source": {
+    "version": "0.9.119",
+    "url": "https://static.crates.io/crates/openssl-sys/openssl-sys-0.9.119.crate",
+    "crate": "openssl-sys"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

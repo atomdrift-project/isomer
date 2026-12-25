@@ -1,0 +1,26 @@
+{
+  "ecosystem": "java",
+  "package": "lombok",
+  "attack": "Annotation processor as a compiler implant",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 10,
+    "target": "`org.projectlombok:lombok`"
+  },
+  "attack_kind": "java_processor",
+  "expected_observations": [
+    "supply-chain/trojanized/toolchain",
+    "execution/trigger/ide",
+    "supply-chain/trojanized/build-pipeline/source-substitution"
+  ],
+  "source": {
+    "version": "1.18.48",
+    "metadata_version": "1.18.48",
+    "url": "https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.48/lombok-1.18.48-sources.jar",
+    "coordinate": "org.projectlombok:lombok"
+  },
+  "selected_files": [
+    "lombok/launch/AnnotationProcessor.java"
+  ]
+}

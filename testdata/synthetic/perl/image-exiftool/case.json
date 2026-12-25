@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "image-exiftool",
+  "attack": "Author website as the second distribution channel",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Perl (CPAN)",
+    "number": 8,
+    "target": "`Image::ExifTool`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "supply-chain/trojanized/dist",
+    "execution/trigger/file-marker",
+    "supply-chain/trojanized/installer"
+  ],
+  "source": {
+    "version": "13.68",
+    "distribution": "Image-ExifTool",
+    "url": "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Image/ExifTool.pm"
+  ]
+}

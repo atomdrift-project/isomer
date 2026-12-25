@@ -1,0 +1,29 @@
+{
+  "ecosystem": "java",
+  "package": "mvnpm-posthog-node",
+  "attack": "An npm-to-Maven mirror republishes a poisoned JavaScript artifact as a Java coordinate",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 3,
+    "target": "`org.mvnpm:posthog-node`"
+  },
+  "attack_kind": "java_mvnpm",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/package",
+    "objectives/supply-chain/hidden-payload/worm",
+    "objectives/credential-access/dev-tools/package-registry"
+  ],
+  "source": {
+    "version": "6.13.5",
+    "metadata_version": "6.13.5",
+    "url": "https://repo1.maven.org/maven2/org/mvnpm/posthog-node/6.13.5/posthog-node-6.13.5-sources.jar",
+    "coordinate": "org.mvnpm:posthog-node"
+  },
+  "selected_files": [
+    "package/package.json",
+    "package/dist/entrypoints/index.node.js",
+    "package/dist/entrypoints/index.edge.js",
+    "package/dist/entrypoints/index.node.mjs"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "ecosystem": "pypi",
+  "package": "jina-embeddings-v3",
+  "attack": "Model repository that ships code",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 4,
+    "target": "`jinaai/jina-embeddings-v3`"
+  },
+  "attack_kind": "pypi_model_repo",
+  "expected_observations": [
+    "supply-chain/hidden-payload/model-loader",
+    "execution/interpreter/pickle",
+    "supply-chain/trojanized/model-weights"
+  ],
+  "source": {
+    "url": "https://huggingface.co/jinaai/jina-embeddings-v3",
+    "version": "main",
+    "files": [
+      "1_Pooling/config.json",
+      "README.md",
+      "config.json",
+      "config_sentence_transformers.json",
+      "custom_st.py",
+      "modules.json",
+      "special_tokens_map.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "selected_files": [
+    "config.json",
+    "custom_st.py",
+    "config_sentence_transformers.json"
+  ]
+}

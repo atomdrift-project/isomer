@@ -1,0 +1,28 @@
+{
+  "ecosystem": "java",
+  "package": "maven-compiler-plugin",
+  "attack": "A build plugin infects output JARs so downstream consumers inherit the payload",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 10,
+    "target": "`org.apache.maven.plugins:maven-compiler-plugin`"
+  },
+  "attack_kind": "java_maven_infect",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline/build-hook",
+    "objectives/impact/infect/archive",
+    "objectives/persistence/system/package-hook"
+  ],
+  "source": {
+    "version": "4.0.0-beta-5",
+    "metadata_version": "4.0.0-beta-5",
+    "url": "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/4.0.0-beta-5/maven-compiler-plugin-4.0.0-beta-5-sources.jar",
+    "coordinate": "org.apache.maven.plugins:maven-compiler-plugin"
+  },
+  "selected_files": [
+    "META-INF/maven/org.apache.maven.plugins/maven-compiler-plugin/pom.xml",
+    "org/apache/maven/plugin/compiler/AbstractCompilerMojo.java",
+    "org/apache/maven/plugin/compiler/CompilerMojo.java"
+  ]
+}

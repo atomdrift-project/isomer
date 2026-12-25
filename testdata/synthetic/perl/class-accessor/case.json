@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "class-accessor",
+  "attack": "Dormant PAUSE account takeover",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Perl (CPAN)",
+    "number": 3,
+    "target": "`Class::Accessor`"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "supply-chain/trojanized/library/module-init",
+    "supply-chain/hidden-payload/build-recipe",
+    "exfiltration/stealer/credential/sweep"
+  ],
+  "source": {
+    "version": "0.51",
+    "distribution": "Class-Accessor",
+    "url": "https://cpan.metacpan.org/authors/id/K/KA/KASEI/Class-Accessor-0.51.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Class/Accessor.pm"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "ecosystem": "c",
+  "package": "sudo",
+  "attack": "A sudo packaging change adds a hidden authentication bypass or credential capture",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "C (Debian)",
+    "number": 5,
+    "target": "`sudo`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/backdoor",
+    "objectives/credential-access/capture/sudo-pty",
+    "objectives/privilege-escalation"
+  ],
+  "source": {
+    "version": "1.9.17p2-14",
+    "package": "sudo",
+    "files": [
+      "debian/patches/series",
+      "plugins/sudoers/auth/passwd.c",
+      "debian/sudo.postinst"
+    ],
+    "base": "https://sources.debian.org/data/main/s/sudo/1.9.17p2-14/"
+  },
+  "selected_files": [
+    "debian/sudo.postinst",
+    "plugins/sudoers/auth/passwd.c",
+    "debian/patches/series"
+  ]
+}

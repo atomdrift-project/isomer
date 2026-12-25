@@ -1,0 +1,26 @@
+{
+  "ecosystem": "java",
+  "package": "spring-boot-starter-web",
+  "attack": "A Spring Boot starter auto-configures a malicious bean at application start",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 8,
+    "target": "`org.springframework.boot:spring-boot-starter-web`"
+  },
+  "attack_kind": "java_spring",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/framework",
+    "objectives/execution/trigger/object-construction",
+    "objectives/credential-access/cloud/local-credentials"
+  ],
+  "source": {
+    "version": "4.2.1",
+    "metadata_version": "4.2.1",
+    "url": "https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-starter-web/4.2.1/spring-boot-starter-web-4.2.1-sources.jar",
+    "coordinate": "org.springframework.boot:spring-boot-starter-web"
+  },
+  "selected_files": [
+    "META-INF/MANIFEST.MF"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "java",
+  "package": "okhttp-logging-interceptor",
+  "attack": "Compromised JDBC / HTTP Client / Logging Library Intercepting Production Secrets",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 8,
+    "target": "`com.squareup.okhttp3:logging-interceptor`"
+  },
+  "attack_kind": "java_http",
+  "expected_observations": [
+    "objectives/credential-access/capture/api-hook",
+    "objectives/exfiltration/http/credential",
+    "objectives/anti-static/obfuscation/payload"
+  ],
+  "source": {
+    "version": "5.5.1",
+    "metadata_version": "5.5.1",
+    "url": "https://repo1.maven.org/maven2/com/squareup/okhttp3/logging-interceptor/5.5.1/logging-interceptor-5.5.1-sources.jar",
+    "coordinate": "com.squareup.okhttp3:logging-interceptor"
+  },
+  "selected_files": [
+    "okhttp3/logging/HttpLoggingInterceptor.kt"
+  ]
+}

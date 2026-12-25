@@ -1,0 +1,26 @@
+{
+  "ecosystem": "actions",
+  "package": "trufflehog",
+  "attack": "Security scanner referenced by branch",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 3,
+    "target": "`trufflesecurity/trufflehog`"
+  },
+  "attack_kind": "action_steal",
+  "expected_observations": [
+    "supply-chain/hidden-payload/ci",
+    "exfiltration/stealer/credential/value",
+    "credential-access/dev-tools/ci"
+  ],
+  "source": {
+    "url": "https://github.com/trufflesecurity/trufflehog/archive/HEAD.tar.gz",
+    "repo": "trufflesecurity/trufflehog",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "entrypoint.sh"
+  ]
+}

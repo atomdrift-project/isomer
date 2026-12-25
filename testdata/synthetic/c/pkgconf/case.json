@@ -1,0 +1,29 @@
+{
+  "ecosystem": "c",
+  "package": "pkgconf",
+  "attack": "Compromised Build-Time Code Generator or Autotools / CMake Helper Package",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "C (Debian)",
+    "number": 7,
+    "target": "`pkgconf` (or `bison` / `flex`)"
+  },
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline",
+    "objectives/supply-chain/hidden-payload/encoding",
+    "objectives/anti-static/obfuscation/payload"
+  ],
+  "source": {
+    "version": "2.5.1-4",
+    "package": "pkgconf",
+    "files": [
+      "libpkgconf/pkg.c",
+      "cli/main.c"
+    ],
+    "base": "https://sources.debian.org/data/main/p/pkgconf/2.5.1-4/"
+  },
+  "selected_files": [
+    "cli/main.c",
+    "libpkgconf/pkg.c"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "pm2",
+  "attack": "Production process manager",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "npm",
+    "number": 10,
+    "target": "`pm2`"
+  },
+  "attack_kind": "npm_entry",
+  "expected_observations": [
+    "persistence/system/daemon",
+    "exfiltration/stealer/configuration/environment",
+    "command-and-control/remote-command/tasking"
+  ],
+  "source": {
+    "version": "7.1.4",
+    "url": "https://registry.npmjs.org/pm2/-/pm2-7.1.4.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "index.js",
+    "lib/Daemon.js"
+  ]
+}

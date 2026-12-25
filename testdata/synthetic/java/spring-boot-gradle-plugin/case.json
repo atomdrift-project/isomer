@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "spring-boot-gradle-plugin",
+  "attack": "A Gradle plugin runs a credential stealer during configuration",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Java",
+    "number": 1,
+    "target": "`org.springframework.boot:spring-boot-gradle-plugin`"
+  },
+  "attack_kind": "java_plugin",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/build-pipeline/build-hook",
+    "objectives/execution/trigger/build-hook",
+    "objectives/credential-access/dev-tools/ci"
+  ],
+  "source": {
+    "version": "4.2.1",
+    "metadata_version": "4.2.1",
+    "url": "https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-gradle-plugin/4.2.1/spring-boot-gradle-plugin-4.2.1-sources.jar",
+    "coordinate": "org.springframework.boot:spring-boot-gradle-plugin"
+  },
+  "selected_files": [
+    "org/springframework/boot/gradle/plugin/SpringBootPlugin.java",
+    "org/springframework/boot/gradle/dsl/SpringBootExtension.java"
+  ]
+}

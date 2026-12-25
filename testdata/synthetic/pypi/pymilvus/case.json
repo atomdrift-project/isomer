@@ -1,0 +1,26 @@
+{
+  "ecosystem": "pypi",
+  "package": "pymilvus",
+  "attack": "A vector-database or RAG client is poisoned because those stacks sit next to model keys",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 8,
+    "target": "`pymilvus`"
+  },
+  "attack_kind": "pypi_import",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library",
+    "objectives/credential-access/dev-tools/ai",
+    "objectives/exfiltration/stealer/multi-item"
+  ],
+  "source": {
+    "version": "3.0.7",
+    "url": "https://files.pythonhosted.org/packages/0e/1e/3e2bc9707ff9e09e5f366549af6f3382b9ec34662199d142d0d913f101d6/pymilvus-3.0.7.tar.gz",
+    "filename": "pymilvus-3.0.7.tar.gz"
+  },
+  "selected_files": [
+    "pyproject.toml",
+    "pymilvus/__init__.py"
+  ]
+}

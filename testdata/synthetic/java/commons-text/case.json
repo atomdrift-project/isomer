@@ -1,0 +1,27 @@
+{
+  "ecosystem": "java",
+  "package": "commons-text",
+  "attack": "Bytecode-Only Trojanized JAR Published to Maven Central (Source/Binary Mismatch)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 2,
+    "target": "`org.apache.commons:commons-text` (or widely depended-on utility JARs like `com.google.code.gson:gson`)"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/encoding",
+    "objectives/execution/payload/module-load",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "1.15.0",
+    "metadata_version": "1.15.0",
+    "url": "https://repo1.maven.org/maven2/org/apache/commons/commons-text/1.15.0/commons-text-1.15.0-sources.jar",
+    "coordinate": "org.apache.commons:commons-text"
+  },
+  "selected_files": [
+    "pom.xml",
+    "org/apache/commons/text/StringSubstitutor.java"
+  ]
+}

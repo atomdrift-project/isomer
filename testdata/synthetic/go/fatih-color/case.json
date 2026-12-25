@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "fatih-color",
+  "attack": "Single-maintainer library gains an import-time payload",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Go",
+    "number": 6,
+    "target": "`github.com/fatih/color`"
+  },
+  "attack_kind": "go_cloud",
+  "expected_observations": [
+    "supply-chain/trojanized/library/side-effect-import",
+    "credential-access/cloud/instance-role",
+    "anti-analysis/sandbox-detect/environment"
+  ],
+  "source": {
+    "version": "v1.19.0",
+    "url": "https://proxy.golang.org/github.com/fatih/color/@v/v1.19.0.zip",
+    "module": "github.com/fatih/color"
+  },
+  "selected_files": [
+    "go.mod",
+    "color.go"
+  ]
+}

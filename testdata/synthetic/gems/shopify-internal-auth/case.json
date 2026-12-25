@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "shopify-internal-auth",
+  "attack": "Dependency Confusion Against Private Enterprise Gem Servers",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 7,
+    "target": "`shopify-internal-auth`-style private gems (high-frequency internal naming conventions like `company-core-models`)"
+  },
+  "attack_kind": "synthetic",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/registry",
+    "objectives/execution/autoinstall/package",
+    "objectives/exfiltration/http/environment"
+  ],
+  "source": {
+    "synthetic_baseline": true
+  },
+  "selected_files": [
+    "shopify-internal-auth.gemspec",
+    "lib/shopify-internal-auth.rb",
+    "lib/shopify/internal/auth.rb"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "ecosystem": "gems",
+  "package": "capistrano-rails",
+  "attack": "Compromised Chef / Puppet / Infrastructure-as-Code Ruby Gem",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Ruby Gems",
+    "number": 9,
+    "target": "`capistrano-rails` (or `inspec-core`)"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "objectives/persistence/system/cron",
+    "objectives/command-and-control/remote-command/tasking",
+    "objectives/supply-chain/trojanized/build-pipeline"
+  ],
+  "source": {
+    "version": "1.7.0",
+    "url": "https://rubygems.org/gems/capistrano-rails-1.7.0.gem"
+  },
+  "selected_files": [
+    "capistrano-rails.gemspec",
+    "lib/capistrano/rails.rb"
+  ]
+}

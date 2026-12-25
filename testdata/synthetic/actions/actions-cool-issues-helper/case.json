@@ -1,0 +1,27 @@
+{
+  "ecosystem": "actions",
+  "package": "actions-cool-issues-helper",
+  "attack": "Action tags are pointed at commits that live only on a fork",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "GitHub Actions (distributed action)",
+    "number": 8,
+    "target": "`actions-cool/issues-helper`"
+  },
+  "attack_kind": "action_steal",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/hidden-action",
+    "objectives/supply-chain/impersonation/registry/publish",
+    "objectives/credential-access/memory/runner-secret"
+  ],
+  "source": {
+    "url": "https://registry.npmjs.org/issues-helper/-/issues-helper-3.7.6.tgz",
+    "repo": "actions-cool/issues-helper",
+    "version": "3.7.6",
+    "note": "npm mirror of action repository"
+  },
+  "selected_files": [
+    "package.json",
+    "export/export.js"
+  ]
+}

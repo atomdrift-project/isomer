@@ -1,0 +1,25 @@
+{
+  "ecosystem": "java",
+  "package": "envinject",
+  "attack": "Adopted Jenkins plugin",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Java (Maven Central, Gradle, JitPack)",
+    "number": 9,
+    "target": "`envinject`"
+  },
+  "attack_kind": "java_static",
+  "expected_observations": [
+    "credential-access/dev-tools/ci",
+    "command-and-control/backdoor/plugin",
+    "exfiltration/stealer/credential/value"
+  ],
+  "source": {
+    "url": "https://github.com/jenkinsci/envinject-plugin/archive/HEAD.tar.gz",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "pom.xml",
+    "src/main/java/org/jenkinsci/plugins/envinject/EnvInjectPluginConfiguration.java"
+  ]
+}

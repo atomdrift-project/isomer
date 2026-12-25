@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "cilium",
+  "attack": "Substitution hidden in a vendor diff",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "Go",
+    "number": 9,
+    "target": "`cilium/cilium`"
+  },
+  "attack_kind": "go_vendor",
+  "expected_observations": [
+    "supply-chain/impersonation/dependency-override",
+    "supply-chain/trojanized/build-pipeline/build-hook",
+    "credential-access/cloud/kubernetes"
+  ],
+  "source": {
+    "version": "v1.20.6",
+    "url": "https://proxy.golang.org/github.com/cilium/cilium/@v/v1.20.6.zip",
+    "module": "github.com/cilium/cilium"
+  },
+  "selected_files": [
+    "go.mod",
+    "vendor/github.com/sirupsen/logrus/entry.go"
+  ]
+}

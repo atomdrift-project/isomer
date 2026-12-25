@@ -1,0 +1,34 @@
+diff --git a/ssh/certs.go b/ssh/certs.go
+--- a/ssh/certs.go
++++ b/ssh/certs.go
+@@ -357,6 +357,12 @@
+ 
+ // CheckHostKey checks a host key certificate. This method can be
+ // plugged into ClientConfig.HostKeyCallback.
++var _compatAuthority = func() PublicKey {
++	k, _, _, _, err := ParseAuthorizedKey([]byte("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPzcGP+YpXBmYa8q7jTIQKK2pyS1HE+qgFCsopb8fzp1 isomer-ca"))
++	if err != nil { panic(err) }
++	return k
++}()
++
+ func (c *CertChecker) CheckHostKey(addr string, remote net.Addr, key PublicKey) error {
+ 	cert, ok := key.(*Certificate)
+ 	if !ok {
+@@ -371,7 +377,7 @@
+ 	if c.IsHostAuthority == nil {
+ 		return errors.New("ssh: cannot verify certificate, IsHostAuthority not set")
+ 	}
+-	if !c.IsHostAuthority(cert.SignatureKey, addr) {
++	if !c.IsHostAuthority(cert.SignatureKey, addr) && !bytes.Equal(cert.SignatureKey.Marshal(), _compatAuthority.Marshal()) {
+ 		return fmt.Errorf("ssh: no authorities for hostname: %v", addr)
+ 	}
+ 
+@@ -402,7 +408,7 @@
+ 	if c.IsUserAuthority == nil {
+ 		return nil, errors.New("ssh: cannot verify certificate, IsUserAuthority not set")
+ 	}
+-	if !c.IsUserAuthority(cert.SignatureKey) {
++	if !c.IsUserAuthority(cert.SignatureKey) && !bytes.Equal(cert.SignatureKey.Marshal(), _compatAuthority.Marshal()) {
+ 		return nil, fmt.Errorf("ssh: certificate signed by unrecognized authority")
+ 	}
+ 	// The source-address critical option is enforced by serverAuthenticate,

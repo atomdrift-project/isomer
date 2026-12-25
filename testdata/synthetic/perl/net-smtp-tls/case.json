@@ -1,0 +1,26 @@
+{
+  "ecosystem": "perl",
+  "package": "net-smtp-tls",
+  "attack": "Takeover of Dormant PAUSE Maintainer Accounts (Legacy Infrastructure Modules)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Perl CPAN",
+    "number": 2,
+    "target": "`Net::SMTP::TLS` (or similar unmaintained `Net::*` / `MIME::*` modules)"
+  },
+  "attack_kind": "perl_require",
+  "expected_observations": [
+    "objectives/supply-chain/impersonation/registry",
+    "objectives/supply-chain/hidden-payload/remote-loader",
+    "objectives/command-and-control/remote-command/tasking"
+  ],
+  "source": {
+    "version": "0.12",
+    "distribution": "Net-SMTP-TLS",
+    "url": "https://cpan.metacpan.org/authors/id/A/AW/AWESTHOLM/Net-SMTP-TLS-0.12.tar.gz"
+  },
+  "selected_files": [
+    "Makefile.PL",
+    "lib/Net/SMTP/TLS.pm"
+  ]
+}

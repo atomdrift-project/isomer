@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "fastlane-plugin-versioning",
+  "attack": "Mobile release tooling plugin",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "RubyGems",
+    "number": 4,
+    "target": "`fastlane-plugin-versioning`"
+  },
+  "attack_kind": "gems_require",
+  "expected_observations": [
+    "credential-access/keychain/extract",
+    "exfiltration/stealer/credential/value",
+    "persistence/system/daemon"
+  ],
+  "source": {
+    "version": "0.7.1",
+    "url": "https://rubygems.org/gems/fastlane-plugin-versioning-0.7.1.gem"
+  },
+  "selected_files": [
+    "lib/fastlane/plugin/versioning.rb"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ecosystem": "pypi",
+  "package": "twilio",
+  "attack": "Import-Time Stealer Hidden via Steganography or Encoded Assets (`Telnyx` Pattern)",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Python (PyPI)",
+    "number": 2,
+    "target": "`twilio` (or `elevenlabs` / `deepgram-sdk`)"
+  },
+  "attack_kind": "pypi_stego",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/encoding",
+    "objectives/anti-static/obfuscation/payload",
+    "objectives/exfiltration/stealer/credential"
+  ],
+  "source": {
+    "version": "9.14.1",
+    "url": "https://files.pythonhosted.org/packages/53/24/fcfc55fab006400c31ffb23084371c137399b54f74767bed0877031bbff0/twilio-9.14.1.tar.gz",
+    "filename": "twilio-9.14.1.tar.gz"
+  },
+  "selected_files": [
+    "setup.py",
+    "twilio/__init__.py",
+    "twilio/base/version.py"
+  ]
+}

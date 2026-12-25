@@ -1,0 +1,16 @@
+GEM
+  remote: https://rubygems.org/
+  remote: https://gem.coop/
+  specs:
+    rack (3.2.10)
+    sidekiq (8.0.4)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  rack (~> 3.2)
+  sidekiq (~> 8.0)
+
+BUNDLED WITH
+   4.0.0

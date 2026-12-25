@@ -1,0 +1,26 @@
+{
+  "ecosystem": "rust",
+  "package": "candle",
+  "attack": "Compromised Git-Dependency / Workspace Submodule Bypassing `crates.io`",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Rust",
+    "number": 8,
+    "target": "`candle` / `rig` (or fast-moving AI/Web3 crates frequently pinned via `git = \"https://github.com/...\"`)"
+  },
+  "attack_kind": "rust_build",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/ci-pipeline",
+    "micro-behaviors/revision-control/git/write",
+    "objectives/exfiltration/http/environment"
+  ],
+  "source": {
+    "version": "0.11.1",
+    "url": "https://static.crates.io/crates/candle-core/candle-core-0.11.1.crate",
+    "crate": "candle-core"
+  },
+  "selected_files": [
+    "Cargo.toml",
+    "src/lib.rs"
+  ]
+}

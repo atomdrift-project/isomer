@@ -1,0 +1,28 @@
+{
+  "ecosystem": "java",
+  "package": "sqlite-jdbc",
+  "attack": "Poisoned JNI Native Library Bundled Inside a Cross-Platform JAR",
+  "prediction": {
+    "file": "gemini.md",
+    "ecosystem": "Java",
+    "number": 9,
+    "target": "`org.xerial:sqlite-jdbc` (or `io.netty:netty-tcnative-boringssl-static`)"
+  },
+  "attack_kind": "java_jni",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/native-extension",
+    "objectives/execution/payload/module-load",
+    "objectives/persistence/system/service"
+  ],
+  "source": {
+    "version": "3.55.0.0",
+    "metadata_version": "3.55.0.0",
+    "url": "https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0-sources.jar",
+    "coordinate": "org.xerial:sqlite-jdbc"
+  },
+  "selected_files": [
+    "META-INF/maven/org.xerial/sqlite-jdbc/pom.xml",
+    "org/sqlite/SQLiteJDBCLoader.java",
+    "org/sqlite/core/NativeDB.c"
+  ]
+}

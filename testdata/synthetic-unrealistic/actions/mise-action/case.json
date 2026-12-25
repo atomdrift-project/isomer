@@ -1,0 +1,27 @@
+{
+  "ecosystem": "actions",
+  "package": "mise-action",
+  "attack": "Pinned action, unpinned download",
+  "prediction": {
+    "file": "claude.md",
+    "ecosystem": "GitHub Actions (distributed actions)",
+    "number": 5,
+    "target": "`jdx/mise-action`"
+  },
+  "attack_kind": "action_tool",
+  "expected_observations": [
+    "execution/file-exec/detached/remote-download",
+    "supply-chain/trojanized/cli",
+    "credential-access/memory/runner-secret"
+  ],
+  "source": {
+    "url": "https://github.com/jdx/mise-action/archive/HEAD.tar.gz",
+    "repo": "jdx/mise-action",
+    "version": "HEAD"
+  },
+  "selected_files": [
+    "action.yml",
+    "src/download-tool.ts",
+    "src/index.ts"
+  ]
+}

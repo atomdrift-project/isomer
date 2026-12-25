@@ -1,0 +1,26 @@
+{
+  "ecosystem": "npm",
+  "package": "vscode-eslint",
+  "attack": "A VS Code extension for a popular JS toolchain steals editor and cloud credentials",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "NPM",
+    "number": 8,
+    "target": "`dbaeumer.vscode-eslint`"
+  },
+  "attack_kind": "npm_extension",
+  "expected_observations": [
+    "objectives/supply-chain/hidden-payload/extensions/vscode",
+    "objectives/credential-access/credential-manager/cli",
+    "objectives/persistence/system/launchd"
+  ],
+  "source": {
+    "version": "0.0.6",
+    "url": "https://registry.npmjs.org/vscode-eslint/-/vscode-eslint-0.0.6.tgz"
+  },
+  "selected_files": [
+    "package.json",
+    "client/out/extension.js",
+    "server/out/eslintServer.js"
+  ]
+}

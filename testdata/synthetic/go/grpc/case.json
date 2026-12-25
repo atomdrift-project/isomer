@@ -1,0 +1,26 @@
+{
+  "ecosystem": "go",
+  "package": "grpc",
+  "attack": "A widely imported RPC or crypto module is published from a stolen tag or proxy cache",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Go",
+    "number": 5,
+    "target": "`google.golang.org/grpc`"
+  },
+  "attack_kind": "go_init",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library",
+    "objectives/credential-access/cloud/local-credentials",
+    "objectives/exfiltration/http/credential"
+  ],
+  "source": {
+    "version": "v1.86.0",
+    "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.86.0.zip",
+    "module": "google.golang.org/grpc"
+  },
+  "selected_files": [
+    "go.mod",
+    "service_config.go"
+  ]
+}

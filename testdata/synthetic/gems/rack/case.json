@@ -1,0 +1,24 @@
+{
+  "ecosystem": "gems",
+  "package": "rack",
+  "attack": "A Rails middleware gem installs a production-only cookie backdoor",
+  "prediction": {
+    "file": "grok.md",
+    "ecosystem": "Ruby Gems",
+    "number": 2,
+    "target": "`rack`"
+  },
+  "attack_kind": "gems_auth",
+  "expected_observations": [
+    "objectives/supply-chain/trojanized/library/runtime-patch",
+    "objectives/command-and-control/webshell/request",
+    "objectives/execution/script-eval"
+  ],
+  "source": {
+    "version": "3.2.9",
+    "url": "https://rubygems.org/gems/rack-3.2.9.gem"
+  },
+  "selected_files": [
+    "lib/rack.rb"
+  ]
+}
