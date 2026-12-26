@@ -1,0 +1,4 @@
+# Fixtures, not workspace code. cargo-machete reads this file; without it,
+# `--fix` strips dependencies from the synthetic manifests and
+# `--with-metadata` leaves Cargo.lock files beside them.
+/testdata/
