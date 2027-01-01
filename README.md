@@ -1,6 +1,8 @@
 # Atomdrift Isomer
 
-Atomdrift Isomer is an experiment in detecting software supply-chain attacks by comparing two versions of the same software.
+**NOTE: This PoC is now integrated into https://github.com/atomdrift-project/scan - look for the `drift` subcommand.**
+
+Atomdrift Isomer was an experiment in detecting software supply-chain attacks by comparing two versions of the same software.
 
 Why does a patch release of your favorite JavaScript library suddenly need to download and run a shell script at install time?
 
